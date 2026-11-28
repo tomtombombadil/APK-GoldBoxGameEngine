@@ -279,6 +279,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     Medium, Large, Huge). **All help text exported for Tom to review and edit** - `GoldBox-Menu-Help.txt` (an [ID] a
     block: the menu's MItem, RULEn / FIXn / QUICKn the engine's tables); his edited file, uploaded back, goes into the
     code (the engine's tables in the CYD repo).
+  - **(11:36) Game Sound's list: Off, PC Speaker, Tandy, Gateway, Treasures, Darkness** - a recording greyed without its
+    game; **Game Font's: Original, Clear, Clear CAPS, Darkness** (asked: each in its own font - proposed); **Game Fixes
+    with the games' full names**, wrapped (PM 0.23.2; a list value after 0x02 is greyed in the app).
   - **Built** (0.13.0, PM 0.23.0): `Shell.relayout` pads the scan's page and notices by the cutout; MenuDrawer's
     kinds G (a group's gold title, its T lines indented) and a choice's values (the row's 5th field, 0x1F between ->
     a PopupMenu with the one set ticked; a pick is op 19 with how many places on; `FaceSpan` for Journal Font), a
