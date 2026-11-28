@@ -56,6 +56,7 @@ final class CompLayout {
         String arrangement = "";        // stacked, side, stacked-2col, side-2col, split, single
         String strip = "";              // side, top, bottom, outside
         boolean single;
+        boolean max;                    // the map alone, as large as the room lets it be (the swap button's third)
         Pic[] pics = new Pic[0];
         float scale;                    // the pictures' size: shown width / 208 (split: the two's mean)
         // The strip's buttons: their centres, in order (pin, swap sides, swap the pictures, menu); vertical or not
@@ -85,6 +86,47 @@ final class CompLayout {
      */
     static Result choose(Room[] rooms, Room outside, float dp, Content c, boolean outerLeft, boolean towardLeft,
                          boolean land, String[] edges, boolean phoneLand, int which, boolean swap) {
+        return choose(rooms, outside, dp, c, outerLeft, towardLeft, land, edges, phoneLand, which, swap, false);
+    }
+
+    /**
+     * mapMax (Tom, 2026-11-28: the cluebook maps' markers unreadable on a phone): the map alone, as large as it fits in
+     * the room between the controls and the game - the swap button's third press.
+     */
+    static Result choose(Room[] rooms, Room outside, float dp, Content c, boolean outerLeft, boolean towardLeft,
+                         boolean land, String[] edges, boolean phoneLand, int which, boolean swap, boolean mapMax) {
+        if (mapMax) {
+            Cand best = null;
+            for (Room room : rooms) {
+                if (room == null || room.name.equals("over") || room.w() <= 0 || room.h() <= 0) continue;
+                for (Strip st : strips(room, dp, outerLeft, edges, outside)) {
+                    if (st.room.w() <= 0 || st.room.h() <= 0) continue;
+                    final float sc = fit(st.room, c.mapRows);
+                    if (sc <= 0 || (best != null && sc <= best.scale)) continue;
+                    final Cand k = new Cand();
+                    k.scale = sc;
+                    k.name = "single";
+                    k.pics = new Pic[] {new Pic(0, st.room.x0 + (st.room.w() - SW * sc) / 2, st.room.y0, SW * sc,
+                            c.mapRows * ROW * sc, 0, c.mapRows)};
+                    k.room = st.room;
+                    k.strip = st.name;
+                    k.stripRoom = st.name.equals("outside") ? outside : room;
+                    best = k;
+                }
+            }
+            if (best == null) return null;
+            if (land) {
+                final Pic p = best.pics[0];
+                p.x += towardLeft ? best.room.x0 - p.x : best.room.x1 - (p.x + p.w);
+            } else {
+                // (upright: in the middle of the room's height too - between the game and the controls)
+                final Pic p = best.pics[0];
+                p.y = best.room.y0 + (best.room.h() - p.h) / 2;
+            }
+            final Result r = finish(best, dp, outerLeft, outside, c.lead < 0 ? 10 * dp : c.lead);
+            if (r != null) r.max = true;
+            return r;
+        }
         final float g = 4 * dp;
         Cand both = null, one = null;
         for (Room room : rooms) {

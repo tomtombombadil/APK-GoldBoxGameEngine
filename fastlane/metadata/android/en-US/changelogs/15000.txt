@@ -1,0 +1,1 @@
+The Crystal Ball's swap button now cycles: map and party swapped, then the map alone as large as it fits between the game and the controls (for reading a cluebook map's numbers on a phone), then back.

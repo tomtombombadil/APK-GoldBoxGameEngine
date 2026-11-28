@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.15.0] - 2026-11-28
+
+Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.
+
+- **The Crystal Ball's map maximised** (Tom: a phone's cluebook maps were too small to read their numbers): its swap
+  button now cycles - the map's and the party's places swapped, then the map alone as large as it fits between the
+  game and the controls, then back as laid out.
+
 ## [0.14.0] - 2026-11-28
 
 Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.

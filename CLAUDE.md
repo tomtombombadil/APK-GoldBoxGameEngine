@@ -286,6 +286,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     opens another page, so help on a tap was useless - and a controller / Android TV player needs it); **other pages:
     smart** - a page whose lines and help all fit shows every help line; a longer one shows a line's help when it is
     highlighted or tapped.
+  - **(12:39) The cluebook maps too small on a phone to read the markers** - the Crystal Ball (CB) gets a **maximised
+    map**: **the swap button cycles - map and party swapped, then the map alone as large as fits between the
+    controls and the game, then back**. The markers / key from the cluebook maps next (the tap on a marker for its
+    text stays the idea; Tom unsure how it works in practice). **Built** (0.15.0): `Shell.picMode()` (prefs `pic_mode`: 0 laid out, 1 swapped,
+    2 the map maximised - `CompLayout.choose(..., mapMax)`: the map alone in the largest strip / room candidate,
+    upright centred between the game and the controls; the swap button stays, no "tap for the party").
   - **Built** (0.14.0, PM 0.24.0, engine 0.226.6): the Crystal Ball's tab reads CRYSTAL BALL; Game Font's list shows
     the scan's pictures (the front end's FONT0-3.IMG - a list value's picture after 0x03, an ImageSpan); MenuDrawer's
     `helpAll` (the main menu; another page when `fitHelp` finds it fits with every help line).

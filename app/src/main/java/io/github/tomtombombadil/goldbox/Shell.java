@@ -247,6 +247,12 @@ final class Shell {
      */
     private boolean leftHand() { return prefs.getBoolean("hand_left", false); }
 
+    /** The Crystal Ball's pictures: 0 as laid out, 1 the map's and the party's places swapped, 2 the map maximised. */
+    int picMode() {
+        if (!prefs.contains("pic_mode") && prefs.getBoolean("pic_swap", false)) return 1;      // (before 0.15)
+        return prefs.getInt("pic_mode", 0);
+    }
+
     void swapHands() {
         prefs.edit().putBoolean("hand_left", !leftHand()).apply();
         relayout(false);
@@ -377,7 +383,7 @@ final class Shell {
             content.lead = cr.top <= area.top + 1 ? Math.max(10 * dp, cornerPad()) : 10 * dp;
             lay = CompLayout.choose(rooms.toArray(new CompLayout.Room[0]), outside, dp, content, left, !left, land,
                     land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone, compView == 2 ? 1 : 0,
-                    prefs.getBoolean("pic_swap", false));
+                    picMode() == 1, picMode() == 2);
             // (a room too small for a picture worth seeing: the Companion starts put away there - once, its own default)
             if (lay != null && lay.scale * CompLayout.SW < 150 * dp && !prefs.contains("comp_" + key) && !compChecked) {
                 compChecked = true;
@@ -720,7 +726,7 @@ final class Shell {
             final java.util.List<Integer> k = new java.util.ArrayList<>();
             k.add(-1);
             k.add(0);
-            if (lay != null && !lay.single) k.add(3);
+            if (lay != null && (!lay.single || lay.max)) k.add(3);
             if (menuHere) k.add(2);
             final int[] out = new int[k.size()];
             for (int i = 0; i < out.length; ++i) out[i] = k.get(i);
@@ -739,7 +745,7 @@ final class Shell {
                 if (k[i] < 0) drawPin(c, bx(i), by(i), r(), compPin);
                 else drawRound(c, bx(i), by(i), r(), k[i], false);
             }
-            if (!lay.single) return;
+            if (!lay.single || lay.max) return;
             // (one picture: the words for the tap, on past the strip's last button - turned along a strip down the side)
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
@@ -789,12 +795,13 @@ final class Shell {
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         if (k[i] == 0) swapHands();
                         else if (k[i] == 3) {
-                            prefs.edit().putBoolean("pic_swap", !prefs.getBoolean("pic_swap", false)).apply();
+                            // (Tom, 2026-11-28: map and party swapped, then the map alone maximised, then back)
+                            prefs.edit().putInt("pic_mode", (picMode() + 1) % 3).apply();
                             relayout(false);
                         } else buttonTap(START);
                         return true;
                     }
-                    if (lay.single) {
+                    if (lay.single && !lay.max) {
                         compView = compView == 1 ? 2 : 1;
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         relayout(false);
