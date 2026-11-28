@@ -271,7 +271,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   - **About** (10:59): "Gold Box Game Engine" in its name column broke badly - **"Gold Box" / "Game Engine"** on two
     lines (0x1F in a line's name is the app's line break).
   - **"Companion" is the Gold Box Companion's name, not ours** - a new name for those features in all three repos;
-    names proposed to Tom first.
+    names proposed to Tom first. (11:22: not Info Panel / Adventurer's Panel / Scrying Glass / Map & Party - **"in the
+    spirit of the D&D magic ... implying sight or knowledge beyond the normal"**; nor Spirit View, Clairvoyance,
+    Augury.)
+  - **Device Info: each game's art too** (11:22) - Steam's box art or the GOG logo, found and processed or not
+    (PM 0.23.1); not a release on its own. (11:27) **A choice's list in its values' own order** (Button Size: Small,
+    Medium, Large, Huge). **All help text exported for Tom to review and edit** - `GoldBox-Menu-Help.txt` (an [ID] a
+    block: the menu's MItem, RULEn / FIXn / QUICKn the engine's tables); his edited file, uploaded back, goes into the
+    code (the engine's tables in the CYD repo).
   - **Built** (0.13.0, PM 0.23.0): `Shell.relayout` pads the scan's page and notices by the cutout; MenuDrawer's
     kinds G (a group's gold title, its T lines indented) and a choice's values (the row's 5th field, 0x1F between ->
     a PopupMenu with the one set ticked; a pick is op 19 with how many places on; `FaceSpan` for Journal Font), a

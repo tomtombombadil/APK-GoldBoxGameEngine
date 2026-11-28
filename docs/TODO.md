@@ -3,6 +3,9 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **The help text**: review / edit `GoldBox-Menu-Help.txt` (sent 2026-11-28) and upload it back - Claude puts it in
+      (D-Pad Walks' words to be made clear).
+- [ ] **A name for the Companion's features** (a D&D-ish name for magical sight / knowledge) - Claude's proposals sent.
 - [ ] **0.13.0** on the Pixel 10a (not seen on a device here - the emulator keeps restarting today): the scan's page
       clear of the camera hole (Rescan Game Files); Device Info's layout; a choice line's list (Game Sound, Journal
       Font in its fonts); a line's name tapped shows its words; the X from Device Info; Rescan / Clean Up back to the
