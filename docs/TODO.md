@@ -5,8 +5,9 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 ## Tom
 - [ ] **The help text**: review / edit `GoldBox-Menu-Help.txt` (sent 2026-11-28) and upload it back - Claude puts it in
       (D-Pad Walks' words to be made clear).
-- [ ] **A name for the Companion's features** (a D&D-ish name for magical sight / knowledge) - Claude's proposals sent.
-- [ ] **0.13.0** on the Pixel 10a (not seen on a device here - the emulator keeps restarting today): the scan's page
+- [ ] **A name for the Crystal Ball's features** (a D&D-ish name for magical sight / knowledge) - Claude's proposals sent.
+- [ ] **0.14.0** (and 0.13.0's list) on the Pixel 10a: the Crystal Ball's tab; Game Font's list in its fonts; help under the main menu's lines;
+      0.13.0's (not seen on a device here - the emulator keeps restarting today): the scan's page
       clear of the camera hole (Rescan Game Files); Device Info's layout; a choice line's list (Game Sound, Journal
       Font in its fonts); a line's name tapped shows its words; the X from Device Info; Rescan / Clean Up back to the
       menu; See What's Sent's files open.
@@ -44,18 +45,18 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] 0.9.2 on a device (the emulator's storage wouldn't mount): the icon on the home screen, a Steam text entry's
   paragraphs, Journal › Documents - a spread split in two, swipe / arrows, zoom, Back to the list.
 - [ ] Foldables / split screen: mock-ups shown 2026-11-26 - closed: the phone's rules; open: a tablet upright; split
-  screen: the window's own size; new only tabletop (half open: the game above the hinge, the Companion and pad
+  screen: the window's own size; new only tabletop (half open: the game above the hinge, the Crystal Ball and pad
   below - Jetpack WindowManager's fold posture). Tom to look.
 - [ ] The folder screen's rework: **tabled** (Tom, 2026-11-26) - he will find the 2026-11-25 suggestions in the
       chat.
-- [ ] 0.8.0 on the Pixel 10a, the S8+ and the S2, both ways round: the Companion's layout (the map and the party
+- [ ] 0.8.0 on the Pixel 10a, the S8+ and the S2, both ways round: the Crystal Ball's layout (the map and the party
       as large as they fit, nearest the game; the strip at the hand's side - down the side or across, below the
       pictures upright; the new button swapping the map's and the party's places; the tap only when one picture
       shows); a journal entry - a picture (fitted whole, pinch, drag, double-tap), a text one in each Journal Font,
       a controller's X / B (shown only with one); Menu › System › About (its links open the browser).
 - [x] The journal, Android's own (0.8.0): image viewer, text pop-up, Display › Journal Font, X / B only with a
       controller.
-- [x] The Companion's layout by rule on every device (0.8.0, `CompLayout`; 31,000 random screens checked - nothing
+- [x] The Crystal Ball's layout by rule on every device (0.8.0, `CompLayout`; 31,000 random screens checked - nothing
       overlapping, nothing off the screen).
 - [x] Menu › System › About (0.8.0): the app's, front end's and engine's versions and repos, licence, credits (Tom's
       list was cut off - anything else he wants on it to be added).
@@ -76,15 +77,15 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] 0.3.0: the menu drawer (MENU handle, swipe in) - every page, a switch, a choice's < >, the volume (slider,
       - / +, mute), Back / a tap beside it / a swipe left to close; with a controller: Start, the D-pad, A / B.
 - [ ] 0.2.0 on the Pixel and the Tab S2 (the redesign's first stage): sideways and upright - the pad (the corners
-      light in a fight), the Companion's map / party tap, the three handles (tap and swipe in), both pins (pinned:
+      light in a fight), the Crystal Ball's map / party tap, the three handles (tap and swipe in), both pins (pinned:
       out again after the app restarts; unpinned: swiped away, or a touch on the game puts it away), a controller
-      (the pad goes; a touch brings it back; Y the Companion). Then the button layouts you want cleaned up.
+      (the pad goes; a touch brings it back; Y the Crystal Ball). Then the button layouts you want cleaned up.
       if it wasn't (0.1.3 has everything of 0.1.2).
 - [ ] F-Droid: the submission (docs/FDROID.md) - needs your GitLab account.
 
 ## Claude
 - [ ] **Redesign** (Tom, 2026-11-24; CLAUDE.md "The redesign"), in stages:
-  1. (0.2.0 - seen on the emulator: the layouts, the pad's OK; the rest is Tom's to try) The game screen: the app's pad (8-way + OK, Back, pin), the Companion column / stack, edge handles,
+  1. (0.2.0 - seen on the emulator: the layouts, the pad's OK; the rest is Tom's to try) The game screen: the app's pad (8-way + OK, Back, pin), the Crystal Ball column / stack, edge handles,
      layouts by device and orientation, controller hides the pad (front end: `src/shell.*`).
   2. (0.3.0 - seen on the emulator: the top page, Audio, the volume) The menu drawer from the left, the app's own (the front end's menu through JNI); Audio sliders,
      - / +, mute; Display menu gone.
@@ -103,23 +104,23 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [x] Sideways: two pages side by side (an open book), the cover alone; upright one page. (0.9.3)
 - [x] A scan's first page that is the cover front and back as one spread: detected, put right. (0.9.3)
 - [x] The chooser's tiles sooner after the app opens. (0.9.3)
-- [ ] The Companion's maps from the Cluebooks' maps, with their legends' markers (engine: CYD, PortMaster,
+- [ ] The Crystal Ball's maps from the Cluebooks' maps, with their legends' markers (engine: CYD, PortMaster,
   Android). Tom added the Steam PDFs 2026-11-27 (GOG to follow). First look (Curse, Yulash - cluebook PDF page 12):
   the map is a clean 16 x 16 grid, 300 dpi, found exactly by the ink (cell 60.2 px); walls read from it; it picks
   the game's own map by itself (GEO3 block 16: 93% of sides agree, the next best 65%). Where they differ: every
   side with door code 2 (wall types 3, 5, 10, 12 - 90 of them here) is an ordinary door in the cluebook, and the
-  Companion draws them all red "Locked"; of the engine's three secret doors, two are on the map's outer edge and
+  Crystal Ball draws them all red "Locked"; of the engine's three secret doors, two are on the map's outer edge and
   one is a wall in the cluebook (the key has wall / door / archway only - no secret doors, no locked doors). The
   text layer has the axis numbers and about 60% of the room numbers with their places; the legend's text is there,
   OCR-noisy. Proposed: (1) a checking tool (engine repo, Python, reads the player's cluebooks, ships nothing of
   SSI's) - every cluebook map matched to its game map, the differences listed per game, Steam and GOG; the engine's
   wall / door rules put right from them (every platform gains, no cluebook needed to play); (2) markers at the scan
   from the player's own cluebook: the grid, the numbers on the squares (the text layer, and a digit reader for the
-  rest), the legend's words; (3) the Companion: a marker's number on its square, its words on a tap.
-- [ ] The Companion's map: doors, archways and entrances to another map / area each drawn differently (Tom,
+  rest), the legend's words; (3) the Crystal Ball: a marker's number on its square, its words on a tap.
+- [ ] The Crystal Ball's map: doors, archways and entrances to another map / area each drawn differently (Tom,
   2026-11-27). Archways: engine 0.222.2 (an opening in the wall line). Entrances: the squares whose step script
   leaves for another area - to be found (a dry run of the script, as the secret doors').
 - [ ] The cluebook map pictures (an Enhancements toggle, PortMaster and Android): a table per cluebook PDF (Steam,
   GOG) made by tools/cluebook - each map's page, place and square size - the scan cutting each from the player's
-  PDF; the Companion drawing it with the party's arrow. Area names from the cluebooks.
+  PDF; the Crystal Ball drawing it with the party's arrow. Area names from the cluebooks.
 

@@ -1,0 +1,1 @@
+The map / party panel is now the Crystal Ball. Game Font's list shows each name in its own font. Help shows under the main menu's lines, and under every line of a page that fits. Game Sound and Game Font lists in a better order, unavailable ones greyed; Button Size Small to Huge. Game Fixes shows the games' full names; Device Info shows each game's art.

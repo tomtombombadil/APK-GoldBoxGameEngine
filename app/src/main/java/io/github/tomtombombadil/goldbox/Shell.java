@@ -84,7 +84,7 @@ final class Shell {
         comp = new CompView(a);
         pad = new PadView(a);
         hMenu = new Handle(a, Handle.RIGHT_EDGE, "MENU");
-        hComp = new Handle(a, Handle.RIGHT_EDGE, "COMPANION");
+        hComp = new Handle(a, Handle.RIGHT_EDGE, "CRYSTAL BALL");
         hPad = new Handle(a, Handle.BOTTOM_EDGE, "CONTROLS");
         root.addView(comp, new FrameLayout.LayoutParams(0, 0));
         root.addView(pad, new FrameLayout.LayoutParams(0, 0));
@@ -627,7 +627,7 @@ final class Shell {
             super(c);
             this.edge = edge;
             this.label = label;
-            setContentDescription(label.equals("MENU") ? "Open the menu" : label.equals("COMPANION") ? "Open the Companion"
+            setContentDescription(label.equals("MENU") ? "Open the menu" : label.equals("CRYSTAL BALL") ? "Open the Crystal Ball"
                     : "Open the controls");
         }
 
@@ -690,7 +690,7 @@ final class Shell {
         void open() {
             performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             if (label.equals("MENU")) buttonTap(START);
-            else if (label.equals("COMPANION")) setCompOut(true);
+            else if (label.equals("CRYSTAL BALL")) setCompOut(true);
             else setPadOut(true);
         }
     }
@@ -710,7 +710,7 @@ final class Shell {
 
         CompView(Context c) {
             super(c);
-            setContentDescription("Companion: the map and the party");
+            setContentDescription("Crystal Ball: the map and the party");
         }
 
         private float r() { return 13 * dp; }
@@ -772,7 +772,7 @@ final class Shell {
                 case MotionEvent.ACTION_MOVE:
                     if (!moved && Math.abs(e.getX() - downX) > 48 * dp) {
                         moved = true;
-                        if (compPin) Toast.makeText(act, "The Companion is pinned - tap its pin first", Toast.LENGTH_SHORT).show();
+                        if (compPin) Toast.makeText(act, "The Crystal Ball is pinned - tap its pin first", Toast.LENGTH_SHORT).show();
                         else setCompOut(false);
                     }
                     return true;

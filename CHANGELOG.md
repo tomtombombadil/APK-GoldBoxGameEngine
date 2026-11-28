@@ -3,6 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.14.0] - 2026-11-28
+
+Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.
+
+- **The Crystal Ball** - the new name of the map / party / battle panel and its features ("Crystal Ball Features"),
+  on its tab, in the help and in the documents. "Companion" is the Gold Box Companion's name, someone else's program.
+- **Game Font's list shows each name in its own font** (drawn by the scan: the game's own, Clear, Clear CAPS,
+  Darkness's from your Pools of Darkness).
+- **Help under the menu's lines**: always on the main menu; on another page, every line's when it all fits on the
+  screen, else the highlighted (or tapped) line's.
+- Game Sound's list: Off, PC Speaker, Tandy, Gateway, Treasures, Darkness - a game's recordings greyed when that game
+  isn't there. Game Font's: Original, Clear, Clear CAPS, Darkness. Button Size: Small to Huge.
+- Game Fixes: the games' full names. Device Info: each game's art (box art or logo), found and processed or not.
+
 ## [0.13.0] - 2026-11-28
 
 Built on PM-GoldBoxGameEngine 0.23.0 and the CYD engine 0.226.5. Tom's notes from 0.12.0 on his Pixel 10a.

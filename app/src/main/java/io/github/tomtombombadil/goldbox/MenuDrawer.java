@@ -55,6 +55,9 @@ final class MenuDrawer extends FrameLayout {
     private int sel = -1;
     private final List<Row> rows = new ArrayList<>();
     private boolean dragging = false;     // (the slider: no rebuild under the finger)
+    // Every line's help shown under it (Tom, 2026-11-28): the main menu always; another page when all of it fits
+    private boolean helpAll = false;
+    private boolean topPage = false;
     private final GradientDrawable panelBg;
 
     static final class Item {
@@ -213,7 +216,12 @@ final class MenuDrawer extends FrameLayout {
         back.setVisibility(above ? VISIBLE : INVISIBLE);
         final boolean rebuild = !sh.toString().equals(shape);
         shape = sh.toString();
-        if (rebuild) build(items);
+        topPage = pageTitle.equals("Menu");
+        if (rebuild) {
+            build(items);
+            helpAll = topPage;
+            if (!topPage) scroll.post(this::fitHelp);
+        }
         else if (!dragging) refresh(items);
         select(newSel, rebuild);
         slide(true);
@@ -472,7 +480,8 @@ final class MenuDrawer extends FrameLayout {
                 r.box.setBackground(null);
             }
             // (the volume's controls say it all - its words are a controller's)
-            r.help.setVisibility(on && r.item.kind != 'L' && !r.help.getText().toString().isEmpty() ? VISIBLE : GONE);
+            final boolean has = r.item.kind != 'L' && !r.help.getText().toString().isEmpty();
+            r.help.setVisibility(has && (on || helpAll) ? VISIBLE : GONE);
         }
         if (lit != null && !rebuilt) {
             final View v = lit.box;
@@ -484,9 +493,22 @@ final class MenuDrawer extends FrameLayout {
         }
     }
 
+    /** A page other than the main menu: every help line shown when the page still fits whole with them. */
+    private void fitHelp() {
+        if (scroll.getHeight() <= 0) return;
+        for (Row r : rows)
+            if (r.item.kind != 'L' && !r.help.getText().toString().isEmpty()) r.help.setVisibility(VISIBLE);
+        list.measure(MeasureSpec.makeMeasureSpec(scroll.getWidth(), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        helpAll = list.getMeasuredHeight() <= scroll.getHeight();
+        final int s = sel;
+        sel = -2;
+        select(s, true);
+    }
+
     /** A line's words shown (or hidden again) under it - a tap on its name; the others' put away. */
     private void helpFor(Row r) {
-        if (r.help.getText().toString().isEmpty()) return;
+        if (r.help.getText().toString().isEmpty() || helpAll) return;
         final boolean show = r.help.getVisibility() != VISIBLE;
         for (Row o : rows) if (o != r && o.item.kind != 'L') o.help.setVisibility(GONE);
         r.help.setVisibility(show ? VISIBLE : GONE);
@@ -513,7 +535,17 @@ final class MenuDrawer extends FrameLayout {
         r.value.setContentDescription(it.name + ": " + it.value + ". Choose another");
     }
 
-    private static String plain(String v) { return v.startsWith("\u0002") ? v.substring(1) : v; }
+    /** A list value without its marks: 0x02 before (not to be had here), 0x03 and a picture's path after. */
+    private static String plain(String v) {
+        final String a = v.startsWith("\u0002") ? v.substring(1) : v;
+        final int k = a.indexOf('\u0003');
+        return k < 0 ? a : a.substring(0, k);
+    }
+
+    private static String picture(String v) {
+        final int k = v.indexOf('\u0003');
+        return k < 0 ? null : v.substring(k + 1);
+    }
 
     /** A choice line's list: its values, the one set ticked; a pick tells the front end how far on it is (op 19). */
     private void choices(View anchor, Row r) {
@@ -533,7 +565,20 @@ final class MenuDrawer extends FrameLayout {
             final String v = plain(it.opts[i]);
             CharSequence label = v;
             final Typeface t = faceFor(r, v);
-            if (t != null) {
+            final String pic = picture(it.opts[i]);
+            final android.graphics.Bitmap bm = pic == null ? null : android.graphics.BitmapFactory.decodeFile(pic);
+            if (bm != null) {
+                // (Game Font: the name drawn in its own font - the scan's picture, Tom, 2026-11-28)
+                final android.graphics.drawable.BitmapDrawable d =
+                        new android.graphics.drawable.BitmapDrawable(getResources(), bm);
+                final int hgt = px(18);
+                d.setBounds(0, 0, Math.round(hgt * (float) bm.getWidth() / bm.getHeight()), hgt);
+                d.setFilterBitmap(false);
+                if (!can) d.setAlpha(110);
+                final android.text.SpannableString sp = new android.text.SpannableString(v);
+                sp.setSpan(new android.text.style.ImageSpan(d, android.text.style.ImageSpan.ALIGN_BOTTOM), 0, sp.length(), 0);
+                label = sp;
+            } else if (t != null) {
                 final android.text.SpannableString sp = new android.text.SpannableString(v);
                 sp.setSpan(new FaceSpan(t), 0, sp.length(), 0);
                 sp.setSpan(new android.text.style.RelativeSizeSpan(1.2f), 0, sp.length(), 0);
