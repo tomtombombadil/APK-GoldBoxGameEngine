@@ -513,6 +513,8 @@ final class MenuDrawer extends FrameLayout {
         r.value.setContentDescription(it.name + ": " + it.value + ". Choose another");
     }
 
+    private static String plain(String v) { return v.startsWith("\u0002") ? v.substring(1) : v; }
+
     /** A choice line's list: its values, the one set ticked; a pick tells the front end how far on it is (op 19). */
     private void choices(View anchor, Row r) {
         final Item it = r.item;
@@ -521,20 +523,23 @@ final class MenuDrawer extends FrameLayout {
             return;
         }
         int now = 0;
-        for (int i = 0; i < it.opts.length; ++i) if (it.opts[i].equals(it.value)) now = i;
+        for (int i = 0; i < it.opts.length; ++i) if (plain(it.opts[i]).equals(it.value)) now = i;
         final int cur = now, n = it.opts.length;
         final android.widget.PopupMenu m = new android.widget.PopupMenu(
                 new android.view.ContextThemeWrapper(getContext(), android.R.style.Theme_Material), anchor, Gravity.END);
         for (int i = 0; i < n; ++i) {
-            CharSequence label = it.opts[i];
-            final Typeface t = faceFor(r, it.opts[i]);
+            // (a 0x02 before a value: not to be had here - greyed, e.g. a game's recordings without that game)
+            final boolean can = !it.opts[i].startsWith("\u0002");
+            final String v = plain(it.opts[i]);
+            CharSequence label = v;
+            final Typeface t = faceFor(r, v);
             if (t != null) {
-                final android.text.SpannableString sp = new android.text.SpannableString(it.opts[i]);
+                final android.text.SpannableString sp = new android.text.SpannableString(v);
                 sp.setSpan(new FaceSpan(t), 0, sp.length(), 0);
                 sp.setSpan(new android.text.style.RelativeSizeSpan(1.2f), 0, sp.length(), 0);
                 label = sp;
             }
-            m.getMenu().add(1, i, i, label).setCheckable(true).setChecked(i == cur);
+            m.getMenu().add(1, i, i, label).setCheckable(true).setChecked(i == cur).setEnabled(can);
         }
         m.getMenu().setGroupCheckable(1, true, true);
         m.setOnMenuItemClickListener(mi -> {
