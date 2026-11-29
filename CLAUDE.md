@@ -312,7 +312,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   map's full height or width). **21:55**: the pieces found inside maps already shown (Curse's Shrine of Bane in Zhentil
   Keep's blank corner, the Grand Ruined Temple's Level 2 in Level 1's, Oxam's Tower's seven levels round the Dagger Falls
   Dungeon - Level 2's stem drawn apart from its body) **put in**, and **every game's cluebook reviewed for maps left out
-  the same way** (drawn in pieces, or as parts of another map).
+  the same way** (drawn in pieces, or as parts of another map). **23:00: the rest fixed too** ("They need to be
+  right, or the game will appear incomplete / hacked together") - Secret's Dungeon 3 - 6, Champions' Catacombs and
+  the rest, PoolRad's castles and Sorcerer's Island, Pools of Darkness's quarters, Curse's ruins, Gateway, Treasures.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
