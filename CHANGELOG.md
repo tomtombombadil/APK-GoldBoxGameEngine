@@ -3,6 +3,13 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.21.1] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.30.1 and the CYD engine 0.233.0.
+
+- **Your Games: music marked as missing in all six games that have it** (Tom, 2026-11-29, a fresh install on his
+  phone - the scan had made the songs): the front end's check compared one letter too many (PM 0.30.1).
+
 ## [0.21.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.30.0 and the CYD engine 0.233.0.

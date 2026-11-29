@@ -1,0 +1,1 @@
+Fixed the Your Games page after the scan showing a red cross for music in the six games that have it, even when the music was ready.
