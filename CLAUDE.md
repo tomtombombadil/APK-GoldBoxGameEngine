@@ -326,6 +326,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   otherwise. **The F-Droid build has none of it - nor the INTERNET / install permissions** (a permission is the
   manifest's, fixed when the APK is built: so the updater and its permissions are a build flavour of their own,
   the F-Droid recipe building the one without; the signature check as well, for any other build). Mock-up first.
+- **Tom, 2026-11-29 (09:16 - 09:21)**: the update notice's **What's New** link (mock-up approved) - a page of the
+  release notes from the installed version to the new one, newest first, Back to the notice. **The release notes
+  (fastlane changelogs) in plain, player's words** - "Added maps for Moander in Pools of Darkness", never map files,
+  blocks or code; **every old one rewritten so** (CHANGELOG.md stays the developers' detail). **System › Change Log**:
+  the whole history in a scrolling pop-up (as the scan's page) - every build, F-Droid's too (from the app's own
+  copy of the notes, no network). No switch for the check at start.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
