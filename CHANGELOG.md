@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.22.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.31.0 and the CYD engine 0.239.0.
+
+- **The Dark Queen of Krynn's cluebook maps** (Tom, 2026-11-29: "go ahead with #1"): its Steam cluebook's own maps in
+  the Crystal Ball for 15 of the game's 20 maps, each area's name above it (CYD 0.239.0's `queen.py` tables; PM
+  0.31.0's GEO.GLB maps and pictures of any shape). Every game's cluebook maps are made again once at the first
+  start (the list's stamp moved).
+- From the engine: Treasures' training costs and messages as the original, Champions' Coin Exchange, the Dark
+  Queen's Resist Fire / Cold and colour cycling, Game Fix Blink's Words.
+
 ## [0.21.1] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.30.1 and the CYD engine 0.233.0.

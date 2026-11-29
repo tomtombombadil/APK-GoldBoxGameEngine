@@ -1,0 +1,2 @@
+Added the cluebook maps for The Dark Queen of Krynn: with Cluebook Maps on, the Crystal Ball shows the Steam cluebook's own maps for most of the game's areas, with each area's name. The first start after updating prepares every game's cluebook maps again.
+Treasures of the Savage Frontier's training costs and messages now match the original. Champions of Krynn can use Coin Exchange. Fixes for the Dark Queen's Resist Fire and Resist Cold spells.
