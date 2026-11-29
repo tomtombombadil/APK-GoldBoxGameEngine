@@ -346,6 +346,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   browser installing instead (no permission), a notice only, or keeping it - **Tom: keep the self-install**; a Play
   Protect appeal (https://support.google.com/googleplay/android-developer/contact/protectappeals, the developer's
   to file). Don't propose removing the permission again unless Tom raises it.
+- **Tom, 2026-11-29 (14:48) - the folder screen, step by step** (the first start): remind the player to copy their
+  Steam / GOG game folders; three places - 1. the app's own folder (not recommended: uninstalling deletes the
+  saves), 2. **Documents › GoldBox** on internal storage or an SD card (**recommended** - the saves are safe; needs
+  permission), 3. a folder of their choosing (needs permission). **Never recommend a folder in the root of
+  internal storage** (sloppy, not modern Android practice - the 0.1 default, Internal storage › GoldBox, goes);
+  then where they put them, a scan, the results. Flow and mock-ups to Tom first.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
