@@ -3,6 +3,25 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.20.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.
+
+- **Updates** (Tom, 2026-11-29): the GitHub build checks GitHub's latest release when the app opens (quiet unless
+  there is one) and from System › Check for Updates. Found: "There's an update to Gold Box Game Engine. Would you
+  like to download and install it?" - What's New (the release notes since the installed version, newest first,
+  from the release's own changelogs), Update / Cancel. Update: Android's "allow installs" once, the APK downloaded
+  with a progress bar, checked (our package, newer, signed with the release key), then Android's installer (a
+  PackageInstaller session; Android 12+ may install without asking again). In a game: a reminder to save first.
+  Only an APK signed with the release key offers it (`Updater.KEY`).
+- **Two build flavours**: `github` (the releases' APK: the updater, INTERNET, REQUEST_INSTALL_PACKAGES,
+  UPDATE_PACKAGES_WITHOUT_USER_ACTION) and `fdroid` (none of them; the F-Droid recipe's `gradle: [fdroid]`; its APK
+  GoldBoxGameEngine-<v>-fdroid.apk, a CI artifact only).
+- **System › Change Log**: every version's release notes in a scrolling card (the app's own copy - the fastlane
+  changelogs copied into assets/changelogs by the build).
+- **Every release note rewritten in plain, player's words** (Tom: no map files or blocks), the fastlane
+  changelogs 1000 - 19000.
+
 ## [0.19.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.28.0 and the CYD engine 0.233.0.

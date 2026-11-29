@@ -1,1 +1,1 @@
-Display > Cluebook Map Colors: Dark (white-paper maps shown light on dark) or As Printed. The cluebook maps keep their row and column numbers. Gateway's Steam cluebook is now recognised (18 maps).
+Cluebook maps can be shown light-on-dark to match the game, or as printed (Display › Cluebook Map Colors). They keep their row and column numbers. Cluebook Maps now work for Gateway to the Savage Frontier's Steam cluebook.

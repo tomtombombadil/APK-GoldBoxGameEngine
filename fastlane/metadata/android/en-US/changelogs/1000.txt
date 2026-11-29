@@ -1,1 +1,1 @@
-First version: the engine and the handheld port's front end on Android. The folder screen (Internal storage › GoldBox › games, or a folder of your own). Controls any mix: a controller, on-screen buttons, touch on every screen (tap to pick, tap again to choose, swipe to scroll, two fingers = the menu).
+The first version of Gold Box Game Engine for Android. Put your games in Internal storage › GoldBox › games, or choose a folder of your own. Play with a controller, the on-screen buttons or touch, in any mix.

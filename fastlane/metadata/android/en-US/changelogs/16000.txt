@@ -1,1 +1,1 @@
-Cluebook maps the book draws in pieces are put together: Curse's Tilverton City and Thieves' Guild, the Sewers, the Pit of Moander, Haptooth and the Dracolich's cave, the Wizard's Tower and Dagger Falls now show the cluebook's picture (13 of Curse's maps). The numbers round them are the map's own; the name is the piece the party is in.
+Curse of the Azure Bonds' cluebook maps that are drawn in pieces are now put together: Tilverton, the Thieves' Guild, the Sewers, the Pit of Moander, Haptooth, the Dracolich's cave, the Wizard's Tower and Dagger Falls.

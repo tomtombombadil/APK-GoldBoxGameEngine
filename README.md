@@ -79,7 +79,15 @@ The first start shows the **folder screen**:
   managers can't open it, and Android deletes it - saved games too - when
   the app is uninstalled.
 
-The app never uses the internet (it has no Internet permission). **Start ›
+**Updates.** The APK from this repo's Releases checks GitHub for a newer
+release when it opens, and **Start › System › Check for Updates** checks any
+time. That is all it uses the internet for: it asks GitHub for the latest
+release and, when you tap Update, downloads its APK and hands it to Android's
+installer. Android asks once for your permission to install updates from the
+app. The F-Droid build has no updater and no Internet permission - F-Droid
+updates it. **Start › System › Change Log** shows every version's notes.
+
+**Start ›
 System › Report a Problem** asks what went wrong, then opens your own email app
 with your answers and one zip attached - the app's log, its settings, the
 engine's notes on your games and the device's details (make and model, Android

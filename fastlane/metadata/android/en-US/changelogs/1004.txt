@@ -1,1 +1,1 @@
-New: Start - Clean Up Game Files frees space - DOSBox, installer and launcher files the engine never reads are removed from the games folder; game files, saves and every PDF stay.
+Added Clean Up Game Files: it frees space by removing files the games don't need (DOSBox, installers, launchers). Your game files, saves and PDFs are never touched.

@@ -332,6 +332,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   blocks or code; **every old one rewritten so** (CHANGELOG.md stays the developers' detail). **System › Change Log**:
   the whole history in a scrolling pop-up (as the scan's page) - every build, F-Droid's too (from the app's own
   copy of the notes, no network). No switch for the check at start.
+- **Built** (0.20.0, PM 0.29.0): flavours `github` / `fdroid` (app/build.gradle; `src/github` - `Updater`,
+  `UpdateReceiver`, the permissions; `src/fdroid` - a stub `Updater`); `Notes` (the notes, Change Log, the card the
+  What's New page uses); the front end's System page asks `canUpdate` and calls `checkUpdate` / `showChangeLog`.
+  Release notes from now on: plain words, as the rewritten ones. A debug build tests the updater with a versionCode
+  in Android/data/<app>/files/update-test.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

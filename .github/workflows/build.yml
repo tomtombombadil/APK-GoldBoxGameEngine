@@ -78,13 +78,14 @@ jobs:
           chmod +x gradlew
           # (Maven Central answers 429 at busy times: a pause and again, up to four times)
           for i in 1 2 3 4; do
-            ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee build.log && break
+            ./gradlew --no-daemon assembleGithubDebug assembleGithubRelease assembleFdroidRelease 2>&1 | tee build.log && break
             grep -q "429" build.log || exit 1
             [ $i = 4 ] && exit 1
             echo "::warning::Maven Central said 429 - again in $((i * 60)) s"; sleep $((i * 60))
           done
           mkdir -p dist
-          cp app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk dist/
+          # (the github flavour is the releases' APK; the fdroid one is built to prove F-Droid's recipe builds - an artifact only)
+          cp app/build/outputs/apk/github/debug/*.apk app/build/outputs/apk/github/release/*.apk app/build/outputs/apk/fdroid/release/*.apk dist/
           ls -la dist
       - uses: actions/upload-artifact@v4
         with:

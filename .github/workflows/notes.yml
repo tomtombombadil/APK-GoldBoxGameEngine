@@ -1,0 +1,29 @@
+# Every GitHub release's notes made the same as its fastlane changelog (Tom, 2026-11-29: the release notes in the
+# player's plain words, the old ones rewritten). Run by hand (Actions > Release Notes > Run workflow) after the
+# changelogs change; a release's own build sets its notes from the same file.
+name: Release Notes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" -q '.[] | "\(.id) \(.tag_name)"' | while read id tag; do
+            v=${tag#v}; IFS=. read a b c <<< "$v"
+            f=fastlane/metadata/android/en-US/changelogs/$((a * 1000000 + b * 1000 + c)).txt
+            if [ -f "$f" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -f body="$(cat "$f")" > /dev/null && echo "$tag: notes set"
+            else
+              echo "$tag: no changelog"
+            fi
+          done

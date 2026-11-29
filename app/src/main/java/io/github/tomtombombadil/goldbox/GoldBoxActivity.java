@@ -47,6 +47,42 @@ public class GoldBoxActivity extends SDLActivity {
         updateBack();
         mLayout.addView(shell.root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        // (the update check when the app opens - quiet, the GitHub build's alone; a moment after, the chooser up)
+        if (saved == null) mLayout.postDelayed(() -> safely(() -> Updater.check(this, true, false)), 4000);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        safely(() -> Updater.resume(this));
+    }
+
+    /** (the updater never takes the app down with it) */
+    private static void safely(Runnable r) {
+        try {
+            r.run();
+        } catch (Throwable t) {
+            android.util.Log.w("GoldBox", "updater: " + t);
+        }
+    }
+
+    /** Menu › System: Check for Updates is there (the front end asks: the GitHub build signed with our key). */
+    public boolean canUpdate() {
+        try {
+            return Updater.available(this);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Menu › System › Check for Updates (the front end calls this; `playing`: a game is open). */
+    public void checkUpdate(boolean playing) {
+        runOnUiThread(() -> safely(() -> Updater.check(this, false, playing)));
+    }
+
+    /** Menu › System › Change Log (the front end calls this): every version's notes. */
+    public void showChangeLog() {
+        runOnUiThread(() -> safely(() -> Notes.changeLog(this)));
     }
 
     /** The front end: what it has on screen changed (its game thread). */

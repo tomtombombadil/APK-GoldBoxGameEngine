@@ -108,3 +108,10 @@ before step 3 - the recipe builds that tag.
 - F-Droid needs nothing from you for each new version: a new tag is enough.
 - Players can also install straight from GitHub with **Obtainium**, which
   follows the Releases page.
+
+## The fdroid flavour (0.20.0 on)
+
+The app has two build flavours: `github` (the releases' APK, with the updater and its INTERNET / install
+permissions) and `fdroid` (none of them). The recipe builds `fdroid` - `gradle: [fdroid]` - so F-Droid's
+listing shows no network permission and F-Droid updates the app itself. A recipe for a version before 0.20.0
+has no flavours (`gradle: [yes]`).

@@ -1,0 +1,1 @@
+The app can now update itself: it checks for a new version when it opens, and System › Check for Updates checks any time. Each update shows what's new before you install it. System › Change Log shows everything added and fixed in every version, in plain words.
