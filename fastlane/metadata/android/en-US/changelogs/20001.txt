@@ -1,0 +1,1 @@
+Fixed Check for Updates saying there was no internet connection when there was. If a check ever fails now, it says why.

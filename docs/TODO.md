@@ -84,7 +84,9 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] F-Droid: the submission (docs/FDROID.md) - needs your GitLab account.
 
 ## Claude
-- [ ] **Updates** (built 0.20.0): **not yet tried on a device** - the emulator here (2 CPUs) kept losing its system
+- [ ] **Play Protect appeal** (Tom's to file - the developer): 0.20.x warned as "may be harmful" for the install
+      permission; appeal at https://support.google.com/googleplay/android-developer/contact/protectappeals.
+- [ ] **Updates** (built 0.20.0; 0.20.1 the check without GitHub's API): **not yet tried on a device** - the emulator here (2 CPUs) kept losing its system
       process. Tom's first real test is 0.20.0 -> the next release (Check for Updates, What's New, Allow Updates,
       the download, Android's installer). The F-Droid recipe's build entry moves to a 0.20.0+ commit at the
       resubmission (`gradle: [fdroid]`).

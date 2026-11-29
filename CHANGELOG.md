@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.20.1] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.
+
+- **The update check no longer uses GitHub's API** (Tom, 2026-11-29: 0.20.0 on his Pixel said it couldn't reach
+  GitHub, with the internet working). The API allows 60 requests an hour per internet address, and a carrier shares
+  one address among many phones. Now: github.com/<repo>/releases/latest's redirect gives the tag, the APK is
+  releases/download/<tag>/GoldBoxGameEngine-<version>.apk, What's New takes the versions from the releases' feed
+  (releases.atom) and each note from raw.githubusercontent.com at its tag (the feed missing: the new version's note
+  alone). A failed check or download says why (the exception, under "Details") and logs it.
+
 ## [0.20.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.

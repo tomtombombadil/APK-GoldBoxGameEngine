@@ -20,8 +20,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -80,8 +78,16 @@ final class Updater {
             try {
                 f = latest(installed(a));
             } catch (Throwable e) {
-                error = "Gold Box Game Engine couldn't reach GitHub to check for updates. Check your internet "
-                        + "connection and try again.";
+                android.util.Log.w("GoldBox", "update check: " + e);
+                error = (e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException
+                        || e instanceof java.net.SocketTimeoutException
+                        ? "Gold Box Game Engine couldn't reach GitHub to check for updates. Check your internet "
+                          + "connection and try again."
+                        : e instanceof SecurityException
+                        ? "Android isn't letting Gold Box Game Engine use the internet. In Android's Settings › Apps "
+                          + "› Gold Box Game Engine, allow it network access, then try again."
+                        : "Gold Box Game Engine couldn't check GitHub for updates. Try again later.")
+                        + "\n\nDetails: " + e;
             }
             busy = false;
             final Found found = f;
@@ -111,53 +117,70 @@ final class Updater {
 
     // ---- what GitHub has
 
-    /** GitHub's API (a debug build's test may point it at a server of its own: update-test's second word). */
-    private static String api = "https://api.github.com";
+    /**
+     * GitHub's web pages, never its API (0.20.1: the API allows 60 asks an hour per internet address, and a phone's
+     * carrier shares one address among many phones - 0.20.0 said "couldn't reach GitHub" on Tom's Pixel). A debug
+     * build's test may point both at a server of its own: update-test's second word.
+     */
+    private static String web = "https://github.com", raw = "https://raw.githubusercontent.com";
 
     private static Found latest(int mine) throws Exception {
-        final JSONObject rel = new JSONObject(get(api + "/repos/" + REPO + "/releases/latest"));
-        final String tag = rel.getString("tag_name");
+        // the latest release: github.com/<repo>/releases/latest answers with a redirect to its tag's page
+        final HttpURLConnection c = open(web + "/" + REPO + "/releases/latest");
+        c.setInstanceFollowRedirects(false);
+        final String to;
+        try {
+            final int rc = c.getResponseCode();
+            to = c.getHeaderField("Location");
+            if (rc / 100 != 3 || to == null) throw new java.io.IOException("GitHub answered " + rc);
+        } finally {
+            c.disconnect();
+        }
+        final String tag = to.substring(to.lastIndexOf('/') + 1);
         final int code = Notes.code(tag);
+        if (code < 0) throw new java.io.IOException("no release found (" + tag + ")");
         if (code <= mine) return null;
         final Found f = new Found();
         f.code = code;
         f.tag = tag;
-        final JSONArray assets = rel.getJSONArray("assets");
-        for (int i = 0; i < assets.length(); ++i) {
-            final JSONObject as = assets.getJSONObject(i);
-            if (as.getString("name").endsWith(".apk")) {
-                f.apk = as.getString("browser_download_url");
-                f.size = as.optLong("size", 0);
-            }
-        }
-        if (f.apk == null) return null;         // (a release still being built: next time)
+        // its APK: the name app/build.gradle gives it
+        f.apk = web + "/" + REPO + "/releases/download/" + tag + "/GoldBoxGameEngine-" + tag.substring(1) + ".apk";
+        // What's New: the releases since this version (the releases' feed lists the latest ten), each one's note
+        // from the release's own copy; the feed missing, the new version's note alone
+        final List<Integer> codes = new ArrayList<>();
         try {
-            final JSONArray files = new JSONArray(get(api + "/repos/" + REPO + "/contents/" + NOTES
-                    + "?ref=" + tag));
-            final List<Notes.Note> l = new ArrayList<>();
-            for (int i = 0; i < files.length(); ++i) {
-                final JSONObject n = files.getJSONObject(i);
-                final String name = n.getString("name");
-                if (!name.endsWith(".txt")) continue;
-                final int c = Integer.parseInt(name.substring(0, name.length() - 4));
-                if (c > mine && c <= code) l.add(new Notes.Note(c, get(n.getString("download_url"))));
+            final java.util.regex.Matcher m = java.util.regex.Pattern.compile("/releases/tag/(v\\d+\\.\\d+\\.\\d+)")
+                    .matcher(get(web + "/" + REPO + "/releases.atom"));
+            while (m.find()) {
+                final int k = Notes.code(m.group(1));
+                if (k > mine && k <= code && !codes.contains(k)) codes.add(k);
             }
-            Notes.sort(l);
-            f.notes = l.isEmpty() ? null : l;
         } catch (Exception ignored) {
-            // (no What's New then)
         }
+        if (!codes.contains(code)) codes.add(code);
+        final List<Notes.Note> l = new ArrayList<>();
+        for (int k : codes)
+            try {
+                l.add(new Notes.Note(k, get(raw + "/" + REPO + "/" + Notes.name(k) + "/" + NOTES + "/" + k + ".txt")));
+            } catch (Exception ignored) {
+            }
+        Notes.sort(l);
+        f.notes = l.isEmpty() ? null : l;
         return f;
     }
 
-    private static String get(String url) throws Exception {
+    private static HttpURLConnection open(String url) throws Exception {
         final HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setConnectTimeout(10000);
-        c.setReadTimeout(15000);
-        c.setRequestProperty("Accept", "application/vnd.github+json");
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(20000);
         c.setRequestProperty("User-Agent", "GoldBoxGameEngine-Android");
+        return c;
+    }
+
+    private static String get(String url) throws Exception {
+        final HttpURLConnection c = open(url);
         try {
-            if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
+            if (c.getResponseCode() != 200) throw new java.io.IOException("GitHub answered " + c.getResponseCode());
             try (InputStream in = c.getInputStream()) {
                 return Notes.read(in);
             }
@@ -279,10 +302,8 @@ final class Updater {
             String fail = null;
             try {
                 dir.mkdirs();
-                final HttpURLConnection c = (HttpURLConnection) new URL(f.apk).openConnection();
-                c.setConnectTimeout(10000);
-                c.setReadTimeout(30000);
-                c.setRequestProperty("User-Agent", "GoldBoxGameEngine-Android");
+                final HttpURLConnection c = open(f.apk);
+                if (c.getResponseCode() != 200) throw new java.io.IOException("GitHub answered " + c.getResponseCode());
                 final long total = c.getContentLength() > 0 ? c.getContentLength() : f.size;
                 long got = 0;
                 try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(apk)) {
@@ -311,7 +332,8 @@ final class Updater {
                 }
                 fail = verify(a, apk, f.code);
             } catch (Exception e) {
-                fail = "The download didn't finish. Check your internet connection and try again.";
+                android.util.Log.w("GoldBox", "update download: " + e);
+                fail = "The download didn't finish. Check your internet connection and try again.\n\nDetails: " + e;
             }
             final String why = fail;
             a.runOnUiThread(() -> {
@@ -385,7 +407,7 @@ final class Updater {
         if (!f.isFile()) return 0;
         try (InputStream in = new FileInputStream(f)) {
             final String[] w = Notes.read(in).trim().split("\\s+");
-            if (w.length > 1) api = w[1];
+            if (w.length > 1) web = raw = w[1];
             return Integer.parseInt(w[0]);
         } catch (Exception e) {
             return 0;

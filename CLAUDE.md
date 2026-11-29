@@ -336,7 +336,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `UpdateReceiver`, the permissions; `src/fdroid` - a stub `Updater`); `Notes` (the notes, Change Log, the card the
   What's New page uses); the front end's System page asks `canUpdate` and calls `checkUpdate` / `showChangeLog`.
   Release notes from now on: plain words, as the rewritten ones. A debug build tests the updater with a versionCode
-  in Android/data/<app>/files/update-test.
+  in Android/data/<app>/files/update-test. **0.20.1: never GitHub's API** (60 asks an hour per address - a carrier's
+  shared address ran out; Tom's Pixel said "couldn't reach GitHub"): the releases/latest redirect, the APK by its
+  name, releases.atom and raw.githubusercontent.com for the notes.
+- **Tom, 2026-11-29 (13:54 - 14:00)**: 0.20.0 drew Play Protect's "may be harmful" on his tablet (0.19.0 had been
+  scanned and approved) - the install permission (REQUEST_INSTALL_PACKAGES) on a side-loaded app. Offered: the
+  browser installing instead (no permission), a notice only, or keeping it - **Tom: keep the self-install**; a Play
+  Protect appeal (https://support.google.com/googleplay/android-developer/contact/protectappeals, the developer's
+  to file). Don't propose removing the permission again unless Tom raises it.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
