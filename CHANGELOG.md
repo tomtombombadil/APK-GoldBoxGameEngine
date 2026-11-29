@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.16.0] - 2026-11-28
+
+Built on PM-GoldBoxGameEngine 0.25.0 and the CYD engine 0.228.0.
+
+- **Cluebook maps drawn in pieces put together** (Tom): Curse's Tilverton City and Thieves' Guild (the two halves of
+  one map), the Tilverton Sewers (three strips), the Pit of Moander's two levels, Haptooth and the Cave of the
+  Dracolich, the Wizard's Tower's five levels and the Dagger Falls Dungeon and Caverns now show as the cluebook's
+  picture - 13 of Curse's maps (7 before). Their row and column numbers are the map's own, and the name above the
+  map is the piece the party is in. A folder scanned before makes its cluebook maps again at the next start.
+
 ## [0.15.0] - 2026-11-28
 
 Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.

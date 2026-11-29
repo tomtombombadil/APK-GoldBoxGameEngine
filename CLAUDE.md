@@ -304,6 +304,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     tap on a choice's / switch's name shows its help, the switch alone flips; the foot's version; ChooserView's version
     hidden when it doesn't fit; `Report.device` (DEVICE.TXT's and Device Info's device lines -
     `GoldBoxActivity.deviceInfo` for the front end); ReportDialog's file rows open a viewer.
+- **Tom, 2026-11-28 (19:15) - before the markers: Curse's cluebook maps drawn in pieces** (Tilverton City the left half
+  of the 16 x 16 map whose right half is the Thieves' Guild; the Sewers three strips side by side, the book's Sections
+  1 - 3, its rows numbered on down the strips): found in the game's maps and **put together into the one 16 x 16
+  picture**, the area's name the piece's the party is in; "Curse has several of these partial maps ... figure out
+  which ones go where". Showing a piece alone and larger: Claude to decide, by testing.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
