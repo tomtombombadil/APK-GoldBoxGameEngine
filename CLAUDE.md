@@ -373,6 +373,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `default` / `chosen` kept for players set up before (never moved; their settings.cfg copied along on a change);
   prefs `setup=copy` brings the player back to step 4; the scan's page ends on **Your Games** (`ScanView`, the
   front end's 0x02 lines).
+- **Tom, 2026-11-29 (17:06 - 17:10)**: Your Games' red Queen cluebook - the cluebook maps never covered The Dark
+  Queen (no table; its maps are HLIB, the tools read DAX only). **Build the Queen's cluebook maps** (#1); **no amber
+  "maps coming" mark** (#2 skipped - the summary stays ticks and crosses). His phone's report: still app 0.21.0 /
+  PM 0.30.0 after he "updated" - the music crosses were 0.21.0's miscount.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
