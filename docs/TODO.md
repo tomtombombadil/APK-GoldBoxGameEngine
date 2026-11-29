@@ -84,6 +84,10 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] F-Droid: the submission (docs/FDROID.md) - needs your GitLab account.
 
 ## Claude
+- [ ] **Updates** (Tom, 2026-11-29; CLAUDE.md): mock-up of the notice to Tom; then a `github` flavour (updater,
+      INTERNET, REQUEST_INSTALL_PACKAGES) and an `fdroid` one (none); the check at start and Check for Updates
+      (GitHub's latest release, its versionCode against ours); PackageInstaller session; signature check; README
+      (what the network is used for); fdroid recipe builds the `fdroid` flavour; tried as an upgrade.
 - [ ] **Redesign** (Tom, 2026-11-24; CLAUDE.md "The redesign"), in stages:
   1. (0.2.0 - seen on the emulator: the layouts, the pad's OK; the rest is Tom's to try) The game screen: the app's pad (8-way + OK, Back, pin), the Crystal Ball column / stack, edge handles,
      layouts by device and orientation, controller hides the pad (front end: `src/shell.*`).

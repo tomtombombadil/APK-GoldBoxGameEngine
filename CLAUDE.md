@@ -317,6 +317,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the rest, PoolRad's castles and Sorcerer's Island, Pools of Darkness's quarters, Curse's ruins, Gateway, Treasures.
   **2026-11-29 00:06: "Solve those maps!"** - 139 of the 199 game maps had a cluebook picture; the ~40 the books draw
   but the search missed (Pools of Darkness, Gateway, Treasures first) to be solved.
+- **Tom, 2026-11-29 (09:11) - updates on Android, the app's own** (as the handhelds' auto-update; Obtainium not
+  supported, never mentioned): **a check when the app starts** (quiet - nothing said when there's none or no network)
+  and **System › Check for Updates** in the menu (says so when it's up to date). Found: **"There's an update to Gold
+  Box Game Engine. Would you like to download and install it?"** - **Update** / **Cancel**; Update downloads the
+  release's APK and installs it by Android's installer (the player confirms; "Install unknown apps" allowed once).
+  **Only in our own build**: the GitHub releases' APK, signed with our key - the menu line and the check absent
+  otherwise. **The F-Droid build has none of it - nor the INTERNET / install permissions** (a permission is the
+  manifest's, fixed when the APK is built: so the updater and its permissions are a build flavour of their own,
+  the F-Droid recipe building the one without; the signature check as well, for any other build). Mock-up first.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
