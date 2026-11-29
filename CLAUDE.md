@@ -315,6 +315,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the same way** (drawn in pieces, or as parts of another map). **23:00: the rest fixed too** ("They need to be
   right, or the game will appear incomplete / hacked together") - Secret's Dungeon 3 - 6, Champions' Catacombs and
   the rest, PoolRad's castles and Sorcerer's Island, Pools of Darkness's quarters, Curse's ruins, Gateway, Treasures.
+  **2026-11-29 00:06: "Solve those maps!"** - 139 of the 199 game maps had a cluebook picture; the ~40 the books draw
+  but the search missed (Pools of Darkness, Gateway, Treasures first) to be solved.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

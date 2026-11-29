@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.19.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.28.0 and the CYD engine 0.233.0.
+
+- **More cluebook maps** (Tom: "Solve those maps!"): 153 of the games' 199 maps now show their cluebook's picture
+  (139 before) - Pools of Darkness's Tower of Marcus, Overland Minis, Temple of Tyr and Zhentil Keep with Mulmaster;
+  Secret's Dungeon Levels 7 - 10; Pool of Radiance's Valjevo inner tower and Nomad Camp; Champions' Gargath Keep;
+  Death Knights' Vingaard Keep and Fun House; Gateway's Port Llast and Secomber.
+
 ## [0.18.0] - 2026-11-28
 
 Built on PM-GoldBoxGameEngine 0.27.0 and the CYD engine 0.231.0.
