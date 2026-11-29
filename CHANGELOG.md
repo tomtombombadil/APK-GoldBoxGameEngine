@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.20.2] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.
+
+- **"Couldn't reach GitHub" says where to look** (Tom, 2026-11-29: 0.20.0's failed check was his phone's network
+  switch for the app - Settings › Apps - off for a permission an update added; turned on, it worked): the message
+  now points there when the internet itself is working. (0.20.1's move off GitHub's API stays: it was not the cause,
+  but the API's hourly limit could still be met on a shared address.)
+
 ## [0.20.1] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.

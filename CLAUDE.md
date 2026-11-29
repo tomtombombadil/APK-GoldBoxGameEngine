@@ -338,7 +338,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Release notes from now on: plain words, as the rewritten ones. A debug build tests the updater with a versionCode
   in Android/data/<app>/files/update-test. **0.20.1: never GitHub's API** (60 asks an hour per address - a carrier's
   shared address ran out; Tom's Pixel said "couldn't reach GitHub"): the releases/latest redirect, the APK by its
-  name, releases.atom and raw.githubusercontent.com for the notes.
+  name, releases.atom and raw.githubusercontent.com for the notes. **Tom, 14:16: the real cause was his phone's own network switch for the app**
+  (Settings › Apps - the permission added by an update came in turned off); 0.20.2's "couldn't reach GitHub" message
+  says to check it.
 - **Tom, 2026-11-29 (13:54 - 14:00)**: 0.20.0 drew Play Protect's "may be harmful" on his tablet (0.19.0 had been
   scanned and approved) - the install permission (REQUEST_INSTALL_PACKAGES) on a side-loaded app. Offered: the
   browser installing instead (no permission), a notice only, or keeping it - **Tom: keep the self-install**; a Play

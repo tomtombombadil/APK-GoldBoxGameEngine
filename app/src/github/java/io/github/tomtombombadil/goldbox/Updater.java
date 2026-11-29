@@ -82,7 +82,8 @@ final class Updater {
                 error = (e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException
                         || e instanceof java.net.SocketTimeoutException
                         ? "Gold Box Game Engine couldn't reach GitHub to check for updates. Check your internet "
-                          + "connection and try again."
+                          + "connection. If it's working, Android may not be letting the app use it: in Android's "
+                          + "Settings › Apps › Gold Box Game Engine, allow network access, then try again."
                         : e instanceof SecurityException
                         ? "Android isn't letting Gold Box Game Engine use the internet. In Android's Settings › Apps "
                           + "› Gold Box Game Engine, allow it network access, then try again."

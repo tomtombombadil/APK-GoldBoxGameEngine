@@ -1,0 +1,1 @@
+If Check for Updates can't reach the internet, it now tells you where to look: some phones switch off an app's network access after an update. You can turn it on in your phone's Settings, under Apps › Gold Box Game Engine.
