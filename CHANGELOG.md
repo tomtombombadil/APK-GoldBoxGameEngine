@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.17.0] - 2026-11-28
+
+Built on PM-GoldBoxGameEngine 0.26.0 and the CYD engine 0.229.0.
+
+- **More cluebook maps put together** (Tom): the pieces a cluebook draws on their own that belong inside another
+  map - Curse's Shrine of Bane (in Zhentil Keep), the Grand Ruined Temple's Level 2 and Oxam's Tower (round the Dagger
+  Falls Dungeon); Champions' Throtl Temple and Kernen Base; Death Knights' Cekos; Pool of Radiance's Sorcerer's
+  Island; Secret's Dungeon Levels 2 and 1 (a map more). The numbers round them in the cluebook's own ink.
+
 ## [0.16.0] - 2026-11-28
 
 Built on PM-GoldBoxGameEngine 0.25.0 and the CYD engine 0.228.0.

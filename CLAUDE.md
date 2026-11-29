@@ -308,7 +308,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   of the 16 x 16 map whose right half is the Thieves' Guild; the Sewers three strips side by side, the book's Sections
   1 - 3, its rows numbered on down the strips): found in the game's maps and **put together into the one 16 x 16
   picture**, the area's name the piece's the party is in; "Curse has several of these partial maps ... figure out
-  which ones go where". Showing a piece alone and larger: Claude to decide, by testing.
+  which ones go where". Showing a piece alone and larger: Claude to decide, by testing (not built: the strips are the
+  map's full height or width). **21:55**: the pieces found inside maps already shown (Curse's Shrine of Bane in Zhentil
+  Keep's blank corner, the Grand Ruined Temple's Level 2 in Level 1's, Oxam's Tower's seven levels round the Dagger Falls
+  Dungeon - Level 2's stem drawn apart from its body) **put in**, and **every game's cluebook reviewed for maps left out
+  the same way** (drawn in pieces, or as parts of another map).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
