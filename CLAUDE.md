@@ -352,6 +352,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   permission), 3. a folder of their choosing (needs permission). **Never recommend a folder in the root of
   internal storage** (sloppy, not modern Android practice - the 0.1 default, Internal storage › GoldBox, goes);
   then where they put them, a scan, the results. Flow and mock-ups to Tom first.
+- **Tom, 2026-11-29 (15:41) - the first-start screens' mock-up, his changes**: screen 1 "you will copy those game
+  folders to this device in a later step" (never "in a moment"), no "Nothing from the games comes with this app";
+  screen 2 **Internal Storage and SD Card shown alike** (the player decides); screen 3 short - "... This app needs
+  your permission to read and write those files.", the detail behind **an (i) button** (what is where, what has
+  permission to what); screen 4 titled **"Copy Your Game Files"**, its buttons questioned (Copy path, Open in Files,
+  a Look for My Games before anything is copied); the last screen **all nine games, never cut short** - each title
+  a heading, under it one line of ticks / crosses: Steam / GOG / Unknown Version, Art / Logo, Adv. Journal,
+  Cluebook, Music (where the game has it) - Device Info's, more compact. **Keep the words few** ("make this simple
+  for people, not hit them with a wall of text").
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
