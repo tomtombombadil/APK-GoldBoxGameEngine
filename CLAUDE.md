@@ -361,6 +361,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   a heading, under it one line of ticks / crosses: Steam / GOG / Unknown Version, Art / Logo, Adv. Journal,
   Cluebook, Music (where the game has it) - Device Info's, more compact. **Keep the words few** ("make this simple
   for people, not hit them with a wall of text").
+- **Tom, 2026-11-29 (15:50)**: screen 2 titled **"Where to Put Your Games"**; About This Permission also says **the
+  app won't work without it** (beside "turn it off any time"); screen 4's button **"Copy Complete. Scan for My
+  Games"** (in place of Copy / Open in Files / Look for My Games). Asked: the work for one-folder access (Android's
+  Storage Access Framework) in place of All Files Access.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
