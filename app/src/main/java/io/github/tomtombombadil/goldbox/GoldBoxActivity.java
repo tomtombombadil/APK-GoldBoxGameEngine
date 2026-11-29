@@ -229,10 +229,9 @@ public class GoldBoxActivity extends SDLActivity {
         String log = i != null ? i.getStringExtra(SetupActivity.EXTRA_LOG) : null;
         if (games == null || conf == null || log == null) {
             // (started again by Android without the folder screen: the same folder)
-            final File folder = SetupActivity.folder(this);
-            games = SetupActivity.games(folder).getAbsolutePath();
-            conf = new File(folder, "conf").getAbsolutePath();
-            log = new File(folder, "log.txt").getAbsolutePath();
+            games = SetupActivity.gamesDir(this).getAbsolutePath();
+            conf = SetupActivity.confDir(this).getAbsolutePath();
+            log = SetupActivity.logFile(this).getAbsolutePath();
         }
         final String game = i != null ? i.getStringExtra(SetupActivity.EXTRA_GAME) : null;
         if (game != null && !game.isEmpty())

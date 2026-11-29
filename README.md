@@ -64,20 +64,42 @@ The game's own picture is shown as "Game Displayed Here", and the Crystal Ball's
 
 **GitHub or F-Droid - pick one.** The APK on the Releases page is signed with the developer's key, F-Droid's
 with F-Droid's, so one can't update the other. To switch, uninstall first, then install the other. Your games,
-saved games and settings in **Internal storage › GoldBox** stay (only the App's Private Folder is removed with
-the app).
+saved games in **Documents › GoldBox** (or the folder you chose) stay; the app's own folder - its settings, and
+your games if you chose to keep them there - is removed with the app.
 
 ## Where the games go
 
-The first start shows the **folder screen**:
+The first start walks you through it, a step a screen:
 
-- **Play** uses the default folder: **Internal storage › GoldBox**. The app
-  asks for **All Files Access** - it reads and writes only in that folder.
-- **Choose Folder…** points the app at a folder of your own: anywhere on
-  the device's storage, or an SD card (Android 11 and later).
-- **Use the App's Private Folder** needs no permission, but most file
-  managers can't open it, and Android deletes it - saved games too - when
-  the app is uninstalled.
+1. **Welcome** - you need the games installed from Steam or GOG on a PC.
+2. **Where to Put Your Games**:
+   - **Documents › GoldBox** (recommended) - on the device's storage or an SD card. Your saves stay safe even if
+     you uninstall the app. Needs your permission (**All Files Access**).
+   - **A Folder You Choose** - anywhere on the device or an SD card. Needs your permission.
+   - **The App's Own Folder** - no permission, but most file managers can't open it, and uninstalling the app
+     deletes it, saved games too.
+3. **Allow Access** (the first two) - Android's All Files Access screen. The app reads your game folders and
+   writes your saves next to them; nothing else, and none of your files are sent anywhere.
+4. **Copy Your Game Files** - copy each game's **whole folder**, as Steam or GOG installed it, into the folder
+   shown, then tap **Copy Complete. Scan for My Games**. The scan makes each game's picture, journal, cluebook
+   maps and music once, then shows what it found for all nine games.
+
+```
+Internal storage
+└── Documents
+    └── GoldBox
+        ├── Pool of Radiance
+        ├── Curse of the Azure Bonds
+        ├── Launcher            (the Steam release's - its box art)
+        └── _CYD                (what the scan makes - the app's)
+```
+
+**From a Windows PC:** connect the phone with a USB cable, and on the phone choose **File Transfer** (the USB
+notification). In File Explorer the phone shows under This PC: open it, then **Internal storage › Documents ›
+GoldBox**, and copy the game folders in.
+
+Another folder later: in the app, **Start › System › Games Folder**. (Set up before version 0.21? Your folder -
+Internal storage › GoldBox - stays as it is.)
 
 **Updates.** The APK from this repo's Releases checks GitHub for a newer
 release when it opens, and **Start › System › Check for Updates** checks any
@@ -94,31 +116,6 @@ engine's notes on your games and the device's details (make and model, Android
 version, screen, memory), plus a save of the game as it was if you tick that box.
 No personal information, never your game files. You see the email before it goes,
 and you send it.
-
-Copy each game's **whole folder** into the folder's **`games`** folder, one
-folder a game:
-
-```
-Internal storage
-└── GoldBox
-    ├── games
-    │   ├── Pool of Radiance
-    │   ├── Curse of the Azure Bonds
-    │   └── Launcher            (the Steam release's - its box art)
-    ├── conf                    (settings - the app makes it)
-    └── log.txt
-```
-
-**From a Windows PC:** connect the phone with a USB cable, and on the phone
-choose **File Transfer** (the USB notification). In File Explorer the phone
-shows under This PC: open it, then **Internal storage › GoldBox › games**,
-and copy the game folders in. Then open the app - the first start with new
-games makes each game's picture, journal and music once ("the scan").
-
-Another folder later: in the app, **Start › System › Games Folder**.
-
-If you choose a folder that holds the game folders themselves (no `games`
-folder inside), the app uses it as the games folder.
 
 ## Controls
 

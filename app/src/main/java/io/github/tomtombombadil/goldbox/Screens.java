@@ -241,8 +241,47 @@ final class Screens {
             setVisibility(VISIBLE);
             title.setText(head.length > 1 ? head[1] : "");
             final boolean done = head.length > 2 && head[2].equals("1");
+            final String word = head.length > 3 && !head[3].isEmpty() ? head[3] : "Continue";
             final Context c = getContext();
             final float dp = dp(c);
+            // A game scan done: the nine games' state in place of its lines (Tom, 2026-11-29 - the first-start
+            // screens' last page): each title a heading, under it a line of ticks and crosses
+            final java.util.List<String[]> games = new java.util.ArrayList<>();
+            for (int i = 1; i < lines.length; ++i)
+                if (lines[i].startsWith("\u0002")) games.add(lines[i].substring(1).split("\t", -1));
+            if (done && !games.isEmpty()) {
+                title.setText("Your Games");
+                list.removeAllViews();
+                for (String[] g : games) {
+                    final boolean here = g.length > 1 && !g[1].equals("Not Present");
+                    final TextView h = text(c, 16, here ? GOLD : MUTED, false);
+                    h.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                    h.setText(g[0]);
+                    h.setPadding(0, Math.round(10 * dp), 0, 0);
+                    list.addView(h);
+                    final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+                    if (!here) mark(b, false, "Not Found");
+                    else {
+                        mark(b, !g[1].startsWith("Unknown"), g[1]);
+                        if (g.length > 2) mark(b, !g[2].equals("0"), g[2].equals("L") ? "Logo" : "Art");
+                        if (g.length > 3) mark(b, g[3].equals("1"), "Adv. Journal");
+                        if (g.length > 4) mark(b, g[4].equals("1"), "Cluebook");
+                        if (g.length > 5 && !g[5].isEmpty()) mark(b, g[5].equals("1"), "Music");
+                    }
+                    final TextView l = text(c, 13, CREAM, false);
+                    l.setText(b);
+                    l.setPadding(Math.round(8 * dp), Math.round(2 * dp), 0, 0);
+                    list.addView(l);
+                }
+                scroll.post(() -> scroll.scrollTo(0, 0));
+                if (go == null) {
+                    foot.setVisibility(GONE);
+                    go = button(c, word, true, v -> press(Shell.A));
+                    footBox.addView(go, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END));
+                }
+                return;
+            }
             // (the lines as the scan wrote them: "Found ..." gold, what is made for it under it, indented)
             final int have = list.getChildCount();
             for (int i = 1; i < lines.length; ++i) {
@@ -267,7 +306,7 @@ final class Screens {
             scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
             if (done && go == null) {
                 foot.setVisibility(GONE);
-                go = button(c, "Continue", true, v -> press(Shell.A));
+                go = button(c, word, true, v -> press(Shell.A));
                 footBox.addView(go, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END));
             } else if (!done && go != null) {
@@ -275,6 +314,16 @@ final class Screens {
                 go = null;
                 foot.setVisibility(VISIBLE);
             }
+        }
+
+        /** "✓ what" in green, "✗ what" in red, a dot between. */
+        private static void mark(android.text.SpannableStringBuilder b, boolean ok, String what) {
+            if (b.length() > 0) b.append("  ·  ");
+            final int at = b.length();
+            b.append(ok ? "✓" : "✗");
+            b.setSpan(new android.text.style.ForegroundColorSpan(ok ? 0xFF7FD67F : 0xFFE86A5A), at, at + 1,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.append('\u00A0').append(what.replace(' ', '\u00A0'));     // (a mark and its words never apart)
         }
     }
 }

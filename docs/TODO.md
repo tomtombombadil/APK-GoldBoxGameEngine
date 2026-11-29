@@ -47,14 +47,6 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] Foldables / split screen: mock-ups shown 2026-11-26 - closed: the phone's rules; open: a tablet upright; split
   screen: the window's own size; new only tabletop (half open: the game above the hinge, the Crystal Ball and pad
   below - Jetpack WindowManager's fold posture). Tom to look.
-- [ ] The folder screen's rework: tabled 2026-11-26, **back on 2026-11-29**. The suggestions (made 2026-11-26,
-      commit 5ece13f): 1. the Material 3 look of the chooser (cards, rounded buttons, the gold accents); 2. the
-      games found listed by name, each with GOG / Steam and whether its journal PDF is there, in place of the bare
-      count; 3. a status line with an icon (ready / needs permission / no games yet); 4. the three folder kinds as
-      choice cards (Default / Your own folder / Private), the one in use ticked, each with its one-line trade-off;
-      5. "Copying from a Windows PC" as numbered steps that fold open; 6. "Open in Files" (the folder in the
-      phone's file manager) and a copy button for the path; 7. a refresh button (look again without leaving);
-      8. the free space on the device shown.
 - [ ] 0.8.0 on the Pixel 10a, the S8+ and the S2, both ways round: the Crystal Ball's layout (the map and the party
       as large as they fit, nearest the game; the strip at the hand's side - down the side or across, below the
       pictures upright; the new button swapping the map's and the party's places; the tap only when one picture
@@ -90,6 +82,16 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] F-Droid: the submission (docs/FDROID.md) - needs your GitLab account.
 
 ## Claude
+- [ ] **One-folder access in place of All Files Access** (Tom, 2026-11-29: later): Android's Storage Access
+      Framework - a bridge in the app (list / open / create / rename / delete through the granted folder, a real
+      file descriptor per open) and the front end's Android file layer (platform_sdl.cpp, plus library.cpp's and
+      main.cpp's direct fopen / opendir) on it; the PDF viewer, Report, the folder check, shortcuts; the screens
+      round Android's folder picker (Documents › New Folder › GoldBox › Use This Folder); players on All Files
+      Access asked once. The scan slower (listing through Android). Sized 2026-11-29: ~600 - 700 lines, two releases.
+- [ ] **The first-start screens (0.21.0) on a device**: a fresh install (or Clear Storage) - each step, the (i), an
+      SD card if one, Back through the steps, leaving to copy and coming back (step 4), the scan's Your Games page;
+      System › Games Folder from a game; an upgrade from 0.20 keeps Internal storage › GoldBox. Store screenshot 4
+      (the folder screen) to be retaken.
 - [ ] **Play Protect appeal** (Tom's to file - the developer): 0.20.x warned as "may be harmful" for the install
       permission; appeal at https://support.google.com/googleplay/android-developer/contact/protectappeals.
 - [ ] **Updates** (built 0.20.0; 0.20.1 the check without GitHub's API): **not yet tried on a device** - the emulator here (2 CPUs) kept losing its system

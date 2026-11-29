@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.21.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.30.0 and the CYD engine 0.233.0.
+
+- **The first-start screens** (Tom, 2026-11-29 - mock-ups approved with his changes): `SetupActivity` as four steps -
+  Welcome; Where to Put Your Games (Documents › GoldBox recommended, on internal storage or an SD card shown alike;
+  A Folder You Choose; The App's Own Folder); Allow Access (All Files Access) with an (i) on what is read and
+  written; Copy Your Game Files (the folder as a PC shows it, the steps from Windows, "Copy Complete. Scan for My
+  Games" - refused with a word while the folder holds no game). Leaving to copy and coming back returns to that
+  step. The default is no longer a folder at the top of internal storage.
+- **Your Games**: the scan's page ends on the nine games - version, art / logo, journal, cluebook, music - with
+  ticks and crosses (the front end's 0x02 lines; Device Info's facts, compact).
+- New kinds `documents` / `picked`: the game folders straight in the player's folder; settings and log in the app's
+  own folder. Players set up before keep their folder (Internal storage › GoldBox) - nothing moved.
+- One-folder access (the Storage Access Framework) in place of All Files Access: on the to-do list for later.
+
 ## [0.20.2] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.29.0 and the CYD engine 0.233.0.

@@ -365,6 +365,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   app won't work without it** (beside "turn it off any time"); screen 4's button **"Copy Complete. Scan for My
   Games"** (in place of Copy / Open in Files / Look for My Games). Asked: the work for one-folder access (Android's
   Storage Access Framework) in place of All Files Access.
+- **Tom, 2026-11-29 (15:56)**: **All Files Access stays for now**; one-folder access (Android's Storage Access
+  Framework) is a later project (docs/TODO.md). Build the screens. **Built** (0.21.0, PM 0.30.0): `SetupActivity`
+  as four steps (Welcome, Where to Put Your Games, Allow Access with the (i), Copy Your Game Files - "Copy Complete.
+  Scan for My Games" checks the folder holds games first); kinds `documents` / `picked` (the game folders in the
+  player's folder, conf and log in the app's own - `gamesDir` / `confDir` / `logFile`), `private`; the old
+  `default` / `chosen` kept for players set up before (never moved; their settings.cfg copied along on a change);
+  prefs `setup=copy` brings the player back to step 4; the scan's page ends on **Your Games** (`ScanView`, the
+  front end's 0x02 lines).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
@@ -419,12 +427,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   step 1). The same key forever - a new key means players must uninstall.
 
 ## The app
-- `SetupActivity` - the folder screen (its own process, `:setup`); the
-  first start, a folder gone or unreadable, or the game's Games Folder line.
-  Folder kinds: default (Internal storage › GoldBox), chosen (any path; the
-  picker's tree URI turned into a path - All Files Access reads it), private
-  (the app's own). A chosen folder with no `games` folder but game folders in
-  it is the games folder itself.
+- `SetupActivity` - the first-start screens (its own process, `:setup`); the first start, a folder gone or
+  unreadable, or the game's Games Folder line (from step 2). Folder kinds: documents (Documents › GoldBox on a
+  volume), picked (any path; the picker's tree URI turned into a path - All Files Access reads it) - the game
+  folders in them, conf and log in the app's own folder; private (the app's own: games/, conf/, log.txt); before
+  0.21 default (Internal storage › GoldBox) and chosen (games/, conf/, log.txt in them) - kept, never offered.
 - The redesign's views over SDL's surface (`Shell` lays them out): `Shell` (the pad, the Crystal Ball's room, the
   edge handles), `MenuDrawer` (the menu and its pages, Device Info, the Button Guide, the journal list, Quick
   Actions), `Screens` (notices / messages, the scan's page), `ChooserView` (the game chooser). Their words come
