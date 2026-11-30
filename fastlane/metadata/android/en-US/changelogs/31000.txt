@@ -1,0 +1,1 @@
+A hidden Developer Mode for testing: jump to any map and square, walk through walls, skip fights, and send the game as it is to the developer. Your own game is put aside first and comes back exactly as it was when Developer Mode is turned off; saving is off meanwhile.

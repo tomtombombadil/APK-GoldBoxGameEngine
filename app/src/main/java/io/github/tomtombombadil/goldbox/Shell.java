@@ -14,6 +14,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.Collections;
@@ -59,6 +60,9 @@ final class Shell {
     private final JournalView journal;
     private final PdfView pdf;              // (a game's PDF, from the Journal list's Documents)
     private final EditorView editor;        // (Menu › Cheats › Character Editor)
+    private final JumpView jump;            // (Developer Mode: the square picker - channel 7)
+    private final TextView badge;           // (Developer Mode: DEV MODE and Where Am I - channel 8)
+    boolean devOn;
     private final ChooserView chooser;
     private final Screens.ScanView scan;
     private final Screens.NoticeView notice;
@@ -110,6 +114,18 @@ final class Shell {
         editor = new EditorView(a);
         root.addView(editor, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
+        jump = new JumpView(a);
+        root.addView(jump, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
+        badge = new TextView(a);
+        badge.setTextColor(0xFFFFFFFF);
+        badge.setTextSize(11);
+        badge.setBackgroundColor(0xCC000000);
+        badge.setPadding(Math.round(6 * dp), Math.round(3 * dp), Math.round(6 * dp), Math.round(3 * dp));
+        badge.setVisibility(View.GONE);
+        badge.setClickable(false);
+        root.addView(badge, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT));
         notice = new Screens.NoticeView(a);
         root.addView(notice, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
@@ -134,6 +150,8 @@ final class Shell {
             case 4: companion(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
             case 5: journal.update(t); break;
             case 6: editor.update(t); break;
+            case 7: jump.update(t); break;
+            case 8: dev(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
             default: break;
         }
         act.updateBack();
@@ -159,6 +177,28 @@ final class Shell {
             // (not ours)
         }
     }
+
+    /** Developer Mode's badge ("" off; "dev\t<Where Am I>" on - DEV MODE in bold white on red, Tom 2026-11-30). */
+    private void dev(String s) {
+        final boolean on = s.startsWith("dev");
+        final String where = on && s.indexOf('\t') >= 0 ? s.substring(s.indexOf('\t') + 1) : "";
+        if (on) {
+            final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(" DEV MODE ");
+            b.setSpan(new android.text.style.BackgroundColorSpan(0xFFD21F1F), 0, b.length(), 0);
+            b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, b.length(), 0);
+            if (!where.isEmpty()) b.append("\n").append(where);
+            badge.setText(b);
+        }
+        badge.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (on != devOn) {
+            devOn = on;
+            CompLayout.shown = on ? 6 : 5;
+            relayout(false);
+        }
+    }
+
+    /** Developer Mode's square picker is up. */
+    JumpView jump() { return jump; }
 
     /** A journal entry is up (Android's own viewer): its keys are its own. */
     JournalView journal() { return journal; }
@@ -305,6 +345,9 @@ final class Shell {
         journal.setPadding(ins[0], ins[1], ins[2], ins[3]);     // (a journal entry clear of the cutout too)
         pdf.setPadding(ins[0], ins[1], ins[2], ins[3]);
         editor.setPadding(ins[0], ins[1], ins[2], ins[3]);
+        jump.setPadding(ins[0], ins[1], ins[2], ins[3]);
+        badge.setTranslationX(ins[0] + Math.round(4 * dp));
+        badge.setTranslationY(ins[1] + Math.round(4 * dp));
         // (every page of the app's clear of the camera hole too - the scan's page wasn't: Tom, 2026-11-28)
         scan.setPadding(ins[0], ins[1], ins[2], ins[3]);
         notice.setPadding(ins[0], ins[1], ins[2], ins[3]);
@@ -418,7 +461,7 @@ final class Shell {
         if (lay != null && lay.single && lay.stripVertical && land && phone && showPad) {
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
-            final float need = 10 * dp + (content.key ? 4 : 3) * (26 * dp + 12 * dp) + t.measureText("tap for the party") + 8 * dp;
+            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0)) * (26 * dp + 12 * dp) + t.measureText("tap for the party") + 8 * dp;
             menuInStrip = cr.height() >= need;
         }
         comp.menuHere = menuInStrip;
@@ -541,7 +584,20 @@ final class Shell {
 
     /** A small round button's glyph: the swap arrows (0), down - put away (1), the menu (2, gold), the key (4, gold star). */
     private void drawRound(Canvas c, float cx, float cy, float r, int kind, boolean down) {
-        c.drawCircle(cx, cy, r, paint(down ? 0xFF3A4680 : 0x33465C96));
+        c.drawCircle(cx, cy, r, paint(kind == 5 ? 0xFFD21F1F : down ? 0xFF3A4680 : 0x33465C96));
+        if (kind == 5) {
+            // (Developer Mode's Jump Here: a crosshair, white on red)
+            final Paint w = paint(0xFFFFFFFF);
+            w.setStyle(Paint.Style.STROKE);
+            w.setStrokeWidth(1.6f * dp);
+            final float u = r / 10f;
+            c.drawCircle(cx, cy, 5 * u, w);
+            c.drawLine(cx, cy - 8.5f * u, cx, cy - 3 * u, w);
+            c.drawLine(cx, cy + 3 * u, cx, cy + 8.5f * u, w);
+            c.drawLine(cx - 8.5f * u, cy, cx - 3 * u, cy, w);
+            c.drawLine(cx + 3 * u, cy, cx + 8.5f * u, cy, w);
+            return;
+        }
         if (kind == 2 || kind == 4) {
             final Paint rim = paint(GOLD);
             rim.setStyle(Paint.Style.STROKE);
@@ -754,6 +810,7 @@ final class Shell {
             k.add(0);
             if (lay != null && (!lay.single || lay.max)) k.add(3);
             if (content.key) k.add(4);
+            if (devOn) k.add(5);
             if (menuHere) k.add(2);
             final int[] out = new int[k.size()];
             for (int i = 0; i < out.length; ++i) out[i] = k.get(i);
@@ -821,7 +878,8 @@ final class Shell {
                         }
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         if (k[i] == 0) swapHands();
-                        else if (k[i] == 4) GoldBoxActivity.nativeMenu(OP_KEY, 0, 0);     // (the map's key: the front end opens it in the journal's viewer)
+                        else if (k[i] == 4) GoldBoxActivity.nativeMenu(OP_KEY, 0, 0);
+                        else if (k[i] == 5) GoldBoxActivity.nativeMenu(24, 0, 0);     // (Developer Mode's Jump Here)     // (the map's key: the front end opens it in the journal's viewer)
                         else if (k[i] == 3) {
                             // (Tom, 2026-11-28: map and party swapped, then the map alone maximised, then back)
                             prefs.edit().putInt("pic_mode", (picMode() + 1) % 3).apply();

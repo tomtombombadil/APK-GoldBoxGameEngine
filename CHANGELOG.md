@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.31.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.41.0 and the CYD engine 0.253.0.
+
+- **Developer Mode** (Tom, 2026-11-30; mock-up approved 12:25 with the overview map and the dragged drop point):
+  seven taps on the version at the main menu's foot (a countdown after three - op 23) unlock System › Developer (the
+  front end's page in the drawer). `JumpView` (channel 7): the whole map as large as fits, the drop point tapped or
+  dragged, N / E / S / W, Jump (op 21) / Cancel (op 22, also Back) - for Jump to Map and Jump Here. The Crystal Ball's
+  strip gets a red crosshair button while it is on (Jump Here, op 24; `CompLayout.shown` 6). The DEV MODE badge, bold
+  white on red, with Where Am I under it (channel 8), top left clear of the cutout. `ExportDialog` ("What's wrong
+  here?", Send via Email) - `Report`'s export kind: the game state, Where Am I, the log and screenshot.bmp in one zip.
+
 ## [0.30.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.40.0 and the CYD engine 0.252.0.

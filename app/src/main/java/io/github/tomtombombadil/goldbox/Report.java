@@ -43,6 +43,10 @@ final class Report {
     String where = "", happened = "", expected = "", other = "";
     boolean withSave;
 
+    // Developer Mode's Export Game State (Tom, 2026-11-30): the game state, Where Am I and a screenshot
+    boolean export;
+    String devWhere = "", shot = "";
+
     static Report parse(String info, String games, String conf, String log, String app) {
         final Report r = new Report();
         r.gamesDir = games;
@@ -50,6 +54,7 @@ final class Report {
         r.logFile = log;
         r.app = app;
         for (String line : (info == null ? "" : info).split("\n")) {
+            if (line.equals("export")) r.export = r.withSave = true;
             final int t = line.indexOf('\t');
             if (t < 0) continue;
             final String k = line.substring(0, t), v = line.substring(t + 1);
@@ -61,6 +66,8 @@ final class Report {
                 case "save": r.save = v; break;
                 case "front": r.front = v; break;
                 case "engine": r.engine = v; break;
+                case "where": r.devWhere = v; break;
+                case "shot": r.shot = v; break;
                 default: break;
             }
         }
@@ -106,6 +113,7 @@ final class Report {
                 }
             }
         }
+        if (export && !shot.isEmpty() && new File(shot).isFile()) out.add(new String[] {shot, "screenshot.bmp"});
         if (withSave && saveAvailable()) {
             final File[] in = new File(save).listFiles();
             if (in != null) {
@@ -181,6 +189,13 @@ final class Report {
 
     String reportText() {
         final StringBuilder b = new StringBuilder();
+        if (export) {
+            b.append("Game state export (Developer Mode)\n");
+            b.append("Game: ").append(game.isEmpty() ? "(none)" : game).append('\n');
+            b.append("Where Am I: ").append(devWhere).append('\n');
+            b.append("\nWhat's wrong here?\n").append(happened.isEmpty() ? "(not given)" : happened).append('\n');
+            return b.toString();
+        }
         b.append("Game: ").append(game.isEmpty() ? "(none chosen)" : game).append('\n');
         b.append("Where in the game: ").append(where.isEmpty() ? "(not given)" : where).append('\n');
         b.append("\nWhat happened?\n").append(happened.isEmpty() ? "(not given)" : happened).append('\n');
@@ -190,6 +205,7 @@ final class Report {
     }
 
     String subject() {
+        if (export) return "Gold Box Game Engine game state - " + (game.isEmpty() ? "" : game + ", ") + "app " + app;
         return "Gold Box Game Engine problem report - app " + app + ", " + Build.MANUFACTURER + " " + Build.MODEL
                 + ", Android " + Build.VERSION.RELEASE;
     }
@@ -200,7 +216,7 @@ final class Report {
         final File[] old = dir.listFiles();
         if (old != null) for (File f : old) f.delete();       // (an earlier report's - mailed or not, it's done)
         final String stamp = new SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(new Date());
-        final File zip = new File(dir, "GoldBox-Report-" + stamp + ".zip");
+        final File zip = new File(dir, (export ? "GoldBox-State-" : "GoldBox-Report-") + stamp + ".zip");
         try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(zip))) {
             put(z, "REPORT.TXT", reportText().getBytes(StandardCharsets.UTF_8));
             put(z, "DEVICE.TXT", deviceText(c).getBytes(StandardCharsets.UTF_8));

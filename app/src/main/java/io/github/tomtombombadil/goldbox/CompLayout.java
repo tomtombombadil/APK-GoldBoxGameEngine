@@ -20,7 +20,9 @@ final class CompLayout {
     static final int SW = 208, SH = 200;
     static final float ROW = 1.2f;
     // The strip: buttons 26dp round, 12dp apart, 36dp across
-    static final int NB = 5;      // (pin, swap sides, swap the pictures, the key - its legend button, the menu)
+    static final int NB = 6;      // (pin, swap sides, swap the pictures, the key - its legend button, the menu, Jump Here)
+    // The buttons the strip makes room for: 5; 6 while Developer Mode is on (its Jump Here - Tom, 2026-11-30)
+    static int shown = 5;
 
     static final class Room {
         final String name;
@@ -216,7 +218,7 @@ final class CompLayout {
         return null;
     }
 
-    private static float stripLength(float dp) { return NB * (26 + 12) * dp + 16 * dp; }
+    private static float stripLength(float dp) { return shown * (26 + 12) * dp + 16 * dp; }
 
     private static java.util.List<Strip> strips(Room room, float dp, boolean outerLeft, String[] edges, Room outside) {
         final java.util.List<Strip> out = new java.util.ArrayList<>();
@@ -354,7 +356,7 @@ final class CompLayout {
             x1 = Math.max(x1, p.x + p.w);
             y1 = Math.max(y1, p.y + p.h);
         }
-        for (int i = 0; i < NB; ++i) {
+        for (int i = 0; i < shown; ++i) {
             x0 = Math.min(x0, r.bx[i] - rr - 6 * dp);
             y0 = Math.min(y0, r.by[i] - rr - 6 * dp);
             x1 = Math.max(x1, r.bx[i] + rr + 6 * dp);

@@ -48,6 +48,8 @@ final class MenuDrawer extends FrameLayout {
     private final LinearLayout panel, list;
     private final ScrollView scroll;
     private final TextView title, foot;
+    private int devTaps;
+    private long devTapAt;
     private final Icon back;
 
     private boolean shown = false;
@@ -131,6 +133,19 @@ final class MenuDrawer extends FrameLayout {
         }
         foot.setText("Gold Box Game Engine v" + ver);
         foot.setVisibility(GONE);
+        // (Developer Mode's unlock - Tom, 2026-11-30: seven taps on the version, a countdown after three)
+        foot.setOnClickListener(v -> {
+            final long now = android.os.SystemClock.uptimeMillis();
+            if (now - devTapAt > 2500) devTaps = 0;
+            devTapAt = now;
+            if (++devTaps >= 7) {
+                devTaps = 0;
+                GoldBoxActivity.nativeMenu(23, 0, 0);
+                android.widget.Toast.makeText(c, "Developer Mode unlocked: System › Developer", android.widget.Toast.LENGTH_SHORT).show();
+            } else if (devTaps >= 3) {
+                android.widget.Toast.makeText(c, (7 - devTaps) + " more taps to Developer Mode", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
         panel.addView(foot, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 

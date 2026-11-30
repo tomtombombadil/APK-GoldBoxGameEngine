@@ -3,6 +3,10 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.31.0's Developer Mode**: seven taps on the version at the menu's foot, then System › Developer - On (in a
+      game, exploring), Jump to Map (a map, then drag the gold square, a facing, Jump), the strip's red Jump Here, Doors
+      That Move You, a save (it says No Saving In Developer Mode!), Export Game State (your email app), then Off (the
+      game back as it was). Not run on an emulator here - the badge's place and the picker's look unseen on a device.
 - [ ] **0.30.0's Teshwave ruins** (Curse): the app prepares the cluebook maps again at its first start; then in the
       ruins (Hillsfar's graveyard ruins) the Crystal Ball's map - Cluebook Maps on: the book's whole picture, the
       arrow where the party is; off: the drawn map in the book's shape. Walk through a few doors between the parts:

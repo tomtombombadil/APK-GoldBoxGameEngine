@@ -462,6 +462,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   loaded in Developer Mode). Mock-up: https://claude.ai/artifact/GiZX88Ezb5jqJ76rJvNbAA - **12:25 Tom: good; build it**,
   with **Jump to Map's map zoomed out to an overview** (more of the map in view) and **the drop point dragged** on it
   (tap, or tap and drag).
+  **Built** (0.31.0, PM 0.41.0, engine 0.253.0): `JumpView` (channel 7 - Jump to Map's second step and Jump Here: the
+  whole map, the drop point tapped / dragged, the facing, Jump op 21 / Cancel op 22), the strip's red crosshair
+  (op 24; `CompLayout.shown` 6 while on), the badge with Where Am I (channel 8), `ExportDialog` (Report's export
+  kind); the version's seven taps (op 23). Jump Here opens the picker rather than taking taps on the Crystal Ball's
+  map itself; No Random Encounters skips every fight (scripted ones too) - Tom told 0.31.0.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

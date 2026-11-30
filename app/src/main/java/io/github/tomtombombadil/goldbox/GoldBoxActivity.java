@@ -200,6 +200,10 @@ public class GoldBoxActivity extends SDLActivity {
             shell.editor().back();
             return;
         }
+        if (shell.jump().isUp()) {
+            shell.jump().cancel();
+            return;
+        }
         if (shell.journal().isUp()) {
             shell.journal().back();
             return;
@@ -221,7 +225,7 @@ public class GoldBoxActivity extends SDLActivity {
         // (a PDF or a journal entry up: Back, B and the rest are its own - not the game's)
         if (shell != null && shell.pdf().key(event)) return true;
         // (the Character Editor: Back closes it, its changes kept - its typing box is a window of its own)
-        if (shell != null && shell.editor().isUp() && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+        if (shell != null && (shell.editor().isUp() || shell.jump().isUp()) && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             if (event.getAction() == KeyEvent.ACTION_UP) back();
             return true;
         }
@@ -290,6 +294,20 @@ public class GoldBoxActivity extends SDLActivity {
         }
         final Report r = Report.parse(info, games, conf, log, appVersion());
         runOnUiThread(() -> ReportDialog.show(this, r));
+    }
+
+    /** Developer Mode's Export Game State (the front end calls this: "export", then the save's folder, Where Am I,
+     *  the screenshot, the versions). */
+    public void exportState(String info) {
+        final String[] a = getArguments();
+        String games = null, conf = null, log = null;
+        for (int i = 0; i + 1 < a.length; ++i) {
+            if (a[i].equals("--games")) games = a[i + 1];
+            else if (a[i].equals("--conf")) conf = a[i + 1];
+            else if (a[i].equals("--log")) log = a[i + 1];
+        }
+        final Report r = Report.parse(info, games, conf, log, appVersion());
+        runOnUiThread(() -> ExportDialog.show(this, r));
     }
 
     /** The Journal list's Documents: a game's PDF (its device path), a page at a time (the front end calls this). */
