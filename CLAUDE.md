@@ -472,6 +472,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   main tower, the towers' 2 x 2 floors, the Second Citadel's four parts); **shown at the game's places** - one 16 x 16
   picture, each drawing / box cut out and put where that part lies in the game's map (the book's stair icons say which
   squares are stairs), as the maps drawn in pieces.
+  **Built** (0.33.0, PM 0.43.0, engine 0.257.0): 13 pieces of GEO3:96 on page 25; the seventeen tower levels are three
+  boxes in the game (the stairs' script's tables), shown as "Tower Levels" and the Wind Captain's Chamber.
 - **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
   app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
   0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).

@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.33.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.43.0 and the CYD engine 0.257.0.
+
+- **Champions' Flying Citadel in the Cluebook Maps** (Tom, 2026-11-30: "Game's places"): the cluebook's separate
+  drawings of the Citadel and the Second Citadel put together at the game's places - one picture, the party's arrow on
+  it, each part's name (the tower levels' boxes "Tower Levels": the game sends every tower's levels through three
+  boxes). The cluebook maps are made again once at the next start (CLUEMAPS.TXT 14).
+- **Cheats: Auto-Identify and Weak Enemies** (engine 0.256.0) - two new switches in the drawer's Cheats page, off by
+  default. The Crystal Ball's party card has the engine's experience bar (0.255.0).
+
 ## [0.32.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.42.0 and the CYD engine 0.254.0.
