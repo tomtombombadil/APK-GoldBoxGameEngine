@@ -384,6 +384,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-11-29 (19:29)**: the update to 0.21.1 installed and worked (how - in-app or by hand - he isn't sure); the
   first-start screens tried on his phone and tablet after an uninstall - **they work**; the Play Protect appeal not a
   concern now (he'd need guiding through it - later). **Next: the cluebook markers.**
+- **Tom, 2026-11-29 (19:50) - the cluebook keys (the markers' first step)**: each map's key (its numbered entries,
+  read from the player's own cluebook PDF). **A handheld: the Key view scrolls like the port's other text windows.**
+  **Android: on a phone sideways a tap on the map flips to the party, as before; a legend button - a star in a
+  circle - in the Crystal Ball's strip brings up the key** (a scrolling pop-up).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
