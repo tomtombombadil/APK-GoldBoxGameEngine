@@ -472,6 +472,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   main tower, the towers' 2 x 2 floors, the Second Citadel's four parts); **shown at the game's places** - one 16 x 16
   picture, each drawing / box cut out and put where that part lies in the game's map (the book's stair icons say which
   squares are stairs), as the maps drawn in pieces.
+- **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
+  app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
+  0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
