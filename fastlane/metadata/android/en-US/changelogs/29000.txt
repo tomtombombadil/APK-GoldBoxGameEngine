@@ -1,0 +1,1 @@
+The Character Editor can now change a wand's or staff's charges, and Duplicate makes a copy of any item a party member carries.

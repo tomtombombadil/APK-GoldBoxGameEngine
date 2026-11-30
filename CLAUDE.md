@@ -433,6 +433,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `play::map_portal` finds them (each door's step script run dry). Next: their symbols (stairs up / down, portal,
   exit - options shown to Tom 08:5x), and those maps' cluebook pictures from their pieces. Tom's idea for checking
   where the party is: DOSBox's Area map in the original.
+- **Tom, 2026-11-30 (09:39) - the answers**: **stairs: option A's rungs** (up / down - not its portal ring); his worry:
+  the details may be lost at the maps' size. **No portal symbol unless it is a portal in the game's story.** **The
+  maps laid out as the cluebooks lay them out** ("much better for human readability") - to try: the party's arrow
+  placed on that layout, and a map wider / taller than 16 x 16 shown well. Option B's paired letters (two A's for the
+  two ends) the fallback idea, not as good as the book's layout. **Charges and Duplicate Item in the editor: yes** -
+  built 0.29.0 (PM 0.39.0, engine 0.251.0: ItemAct ChargeUp / ChargeDown / Duplicate).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

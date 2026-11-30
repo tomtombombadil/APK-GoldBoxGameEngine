@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.29.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.39.0 and the CYD engine 0.251.0.
+
+- **The Character Editor's items: Charges and Duplicate** (Tom, 2026-11-30 - "yes, please add charges and duplicate
+  item"): a wand's, a staff's or the like's charges − n + in its card ("Charges: never runs out" for one that
+  doesn't); Duplicate beside Remove - a copy of the item, not readied. The item actions' op arg is item * 16 + action.
+
 ## [0.28.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.38.0 and the CYD engine 0.249.0.

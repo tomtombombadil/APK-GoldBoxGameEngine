@@ -52,7 +52,7 @@ final class EditorView extends FrameLayout {
     private static final String[] TABS = {"Stats", "Items", "Add Item", "Spells", "Effects"};
     private static final int ST = 0, IT = 1, ADD = 2, SP = 3, EF = 4;
     private static final int A_READY = 0, A_REMOVE = 1, A_ID = 2, A_UNCURSE = 3, A_LESS = 4, A_MORE = 5,
-            A_PLUS = 6, A_MINUS = 7;          // (6 / 7: the magic bonus - the app's alone, play::ItemAct PlusUp / PlusDown)
+            A_PLUS = 6, A_MINUS = 7, A_CHG_UP = 8, A_CHG_DOWN = 9, A_DUP = 10;   // (the op's arg: item * 16 + action)          // (6 / 7: the magic bonus - the app's alone, play::ItemAct PlusUp / PlusDown)
 
     private static final int NAVY = Shell.NAVY, SURFACE = Shell.SURFACE, KEY = Shell.KEY, GOLD = Shell.GOLD,
             CREAM = Shell.CREAM, LINE = 0xFF3A4570, SOFT = 0xFFC9C0A6, DIM = 0xFF8F96B8, RULE = 0xFF1F2850;
@@ -70,8 +70,8 @@ final class EditorView extends FrameLayout {
     /** An item carried (play::EditItem). */
     private static final class Item {
         String name;
-        boolean readied, cursed, unknown, pile, bonus;
-        int count, plus;
+        boolean readied, cursed, unknown, pile, bonus, charged;
+        int count, plus, charges;
     }
 
     private final Activity act;
@@ -232,6 +232,8 @@ final class EditorView extends FrameLayout {
                     x.pile = f.length > 6 ? f[6].equals("1") : x.count > 0;
                     x.bonus = f.length > 7 && f[7].equals("1");
                     x.plus = f.length > 8 ? num(f[8], 0) : 0;
+                    x.charged = f.length > 9 && f[9].equals("1");
+                    x.charges = f.length > 10 ? num(f[10], 0) : 0;
                     items.add(x);
                     rows.append(lines[i]).append('\n');
                     break;
@@ -685,7 +687,7 @@ final class EditorView extends FrameLayout {
             rd.setGravity(Gravity.CENTER);
             rd.setPadding(px(8), px(5), px(8), px(5));
             rd.setContentDescription(it.readied ? "Readied: tap to put it away" : "Not equipped: tap to ready it");
-            rd.setOnClickListener(v -> { tap(v); send(ITEM, k * 8 + A_READY, null); });
+            rd.setOnClickListener(v -> { tap(v); send(ITEM, k * 16 + A_READY, null); });
             if (on && actSel == A_READY) {
                 final GradientDrawable rb = Screens.round(it.readied ? 0xFF2F4A2C : 0xFF262E52, 10 * dp);
                 rb.setStroke(px(2), CREAM);
@@ -709,14 +711,26 @@ final class EditorView extends FrameLayout {
             if (open) {
                 final FlowRow acts = new FlowRow(act, px(6));
                 acts.addView(action("Remove", false, k, A_REMOVE, on));
+                acts.addView(action("Duplicate", false, k, A_DUP, on));
                 if (it.unknown || on && actSel == A_ID) acts.addView(action("Identify", false, k, A_ID, on));
                 if (it.cursed || on && actSel == A_UNCURSE) acts.addView(action("Uncurse", false, k, A_UNCURSE, on));
                 // (a pile's quantity - a single item never piles: none shown)
                 if (it.pile) acts.addView(stepper("Quantity", Integer.toString(it.count), it.count > 1, it.count < 255,
-                        k * 8 + A_LESS, k * 8 + A_MORE, on && actSel == A_LESS, on && actSel == A_MORE));
+                        k * 16 + A_LESS, k * 16 + A_MORE, on && actSel == A_LESS, on && actSel == A_MORE));
                 // (a weapon's, a shield's or armour's magic bonus)
                 if (it.bonus) acts.addView(stepper("Magic Bonus", it.plus > 0 ? "+" + it.plus : Integer.toString(it.plus),
-                        true, true, k * 8 + A_MINUS, k * 8 + A_PLUS, false, false));
+                        true, true, k * 16 + A_MINUS, k * 16 + A_PLUS, false, false));
+                // (a wand's, a staff's ... charges - one that never runs out says so)
+                if (it.charged && it.charges > 0) acts.addView(stepper("Charges", Integer.toString(it.charges),
+                        it.charges > 1, it.charges < 255, k * 16 + A_CHG_DOWN, k * 16 + A_CHG_UP, false, false));
+                else if (it.charged) {
+                    final TextView u = Screens.text(act, 14, SOFT, false);
+                    u.setText("Charges: never runs out");
+                    u.setGravity(Gravity.CENTER_VERTICAL);
+                    u.setMinHeight(px(36));
+                    u.setPadding(px(4), 0, px(4), 0);
+                    acts.addView(u);
+                }
                 final LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT);
                 al.topMargin = px(8);
@@ -813,7 +827,7 @@ final class EditorView extends FrameLayout {
         b.setOnClickListener(v -> {
             tap(v);
             if (a == A_REMOVE) itemOpen = -1;       // (the cards below move up: none left open by it)
-            send(ITEM, k * 8 + a, null);
+            send(ITEM, k * 16 + a, null);
         });
         if (ctl && actSel == a) {
             final GradientDrawable d = Screens.round(filled ? GOLD : 0x00000000, 18 * dp);
