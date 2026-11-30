@@ -3,6 +3,13 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.24.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.33.0 and the CYD engine 0.242.0.
+
+- **The cluebook keys of Pools of Darkness and Champions of Krynn**; a map holding several places shows the key of
+  the place the party is in (PM 0.33.0).
+
 ## [0.23.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.32.0 and the CYD engine 0.241.0.

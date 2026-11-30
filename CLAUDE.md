@@ -393,6 +393,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-11-29 (20:04)**: after a first start on his Tab S2, **Back at the chooser brought the first-start screens
   back - it must leave the app** (0.23.0: SetupActivity starts the game with its own task cleared and
   `finishAndRemoveTask`; Back at the chooser `finishAndRemoveTask` too).
+- **0.24.0** (PM 0.33.0, engine 0.242.0): Pools of Darkness's and Champions' keys; a key for part of a map (the place
+  the party is in). Curse, PoolRad, Secret, Treasures, Gateway and Death Knights lay their keys out otherwise - next.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

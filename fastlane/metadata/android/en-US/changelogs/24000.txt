@@ -1,0 +1,1 @@
+Added the cluebook keys for Pools of Darkness and Champions of Krynn: the gold star button in the Crystal Ball opens the map's numbered entries, read from your own cluebook. Where one map holds several places, such as Zhentil Keep and Mulmaster, the key shown is for the place your party is in.
