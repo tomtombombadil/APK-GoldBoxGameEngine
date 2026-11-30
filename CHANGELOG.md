@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.26.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.36.0 and the CYD engine 0.247.0.
+
+- **The cluebook keys of Secret of the Silver Blades, Curse of the Azure Bonds and Gateway to the Savage Frontier** -
+  every game's cluebook keyed (PM 0.36.0; the GOG cluebooks are the same scans - but GOG Secret's and GOG Gateway's,
+  with no text and no maps yet).
+- From PM 0.35.0: the scan's item list line ("Its item list is ready.") - the engine's item list for its Character
+  Editor (the editor itself is on the handhelds; the app's own page is still to come).
+
 ## [0.25.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.34.0 and the CYD engine 0.246.0.

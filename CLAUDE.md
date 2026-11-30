@@ -397,7 +397,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the party is in). Curse, PoolRad, Secret, Treasures, Gateway and Death Knights lay their keys out otherwise - next.
 - **Tom, 2026-11-29 (22:12)**: an update's start that made the cluebook maps again went straight to the chooser
   - **it stops at Your Games with its button** (PM 0.34.0, Android only). **0.25.0** (PM 0.34.0, engine 0.246.0):
-  Death Knights', Pool of Radiance's and Treasures' keys. Secret, Curse, Gateway and the GOG books' keys: next.
+  Death Knights', Pool of Radiance's and Treasures' keys. **Tom, 22:51: "finish the keys for all the games"** -
+  **0.26.0** (PM 0.36.0, engine 0.247.0): Secret's, Curse's and Gateway's; the GOG books are the Steam scans (keyed
+  too) but GOG Secret / GOG Gateway (no text layer, no maps yet). Keys read but not shown (no map in the table yet):
+  the engine's docs/TODO.md.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
