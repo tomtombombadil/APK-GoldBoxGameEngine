@@ -468,6 +468,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   kind); the version's seven taps (op 23). Jump Here opens the picker rather than taking taps on the Crystal Ball's
   map itself; No Random Encounters skips every fight (scripted ones too) - Tom told 0.31.0.
   **Tom, 13:32: a brief function check in PoolRad - "everything worked as expected".** Next: the Flying Citadel's map.
+- **Tom, 2026-11-30 (13:4x) - the Flying Citadel (Champions, GEO3:96)**: its book page is separate drawings (the hall and
+  main tower, the towers' 2 x 2 floors, the Second Citadel's four parts); **shown at the game's places** - one 16 x 16
+  picture, each drawing / box cut out and put where that part lies in the game's map (the book's stair icons say which
+  squares are stairs), as the maps drawn in pieces.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
