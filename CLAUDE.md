@@ -405,8 +405,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   docs/character_editor.md; the handhelds' page is PM 0.35.0's): an interface of the app's own. Mock-up made
   (https://claude.ai/artifact/3tF1ZYrdRgDb4X6Z8JLUtP - a full-screen page from Cheats: member ‹ name ▾ ›, Game's Limits
   switch, Undo All, tabs Stats / Items / Add Item / Spells / Effects; − / + and tap-to-type values, Condition a
-  drop-down, item cards with their actions, Add Item's search, Magic / All and A-Z rail, Give); waiting for Tom.
-  Planned: the front end's channel 6 (the editor's state as text) and an op for each action (PM, Android only).
+  drop-down, item cards with their actions, Add Item's search, Magic / All and A-Z rail, Give). **06:44 Tom: "Go ahead
+  and build it."** **Built** (0.27.0, PM 0.37.0, engine 0.248.0): `EditorView` (channel 6, the front end's
+  `android_editor_text`; taps by `GoldBoxActivity.nativeEditor(op, arg, text)` -> `android_editor_op`, each done as the
+  handhelds' page's buttons do it; a value / the name typed in Android's box when the front end's "kb" line says so;
+  Condition's words from `play::edit_choice_word`; a controller's row outlined only with a controller in use; Back
+  keeps the changes). No race / class under the member (the engine doesn't give them).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

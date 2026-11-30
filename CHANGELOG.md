@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.27.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.37.0 and the CYD engine 0.248.0.
+
+- **The Character Editor** (Tom, 2026-11-30 - the mock-up he approved): Menu › Cheats › Character Editor, while the
+  party is exploring - `EditorView`, a full-screen page of the app's own over the game (clear of the camera cutout).
+  The bar: Back (the changes kept, back to the Cheats page - Android's Back too), the member (‹ Name ▾ › and "1 of
+  6"), Game's Limits, Undo All. The tabs (a rail at the left sideways, a bar upright): Stats (− value +, a tap on a
+  value or the name types it in Android's box; Condition a drop-down of the game's words; two columns where they fit),
+  Items (cards with Readied / Cursed / Not Identified; a tap opens Ready / Unready, Remove, Identify, Uncurse and the
+  count's − / +), Add Item (a search, Magic / All, the game's items A-Z with Give and an A-Z rail), Spells (Learn),
+  Effects (Remove). The front end's line under them says what each change did (else: save your game first). The
+  front end's channel 6 holds it all; taps go back by `nativeEditor` (PM 0.37.0) - the handhelds' page's own words
+  and checks. A controller drives it as on a handheld, its row outlined here. The member's race and class aren't
+  shown (the engine's editor doesn't give them).
+
 ## [0.26.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.36.0 and the CYD engine 0.247.0.

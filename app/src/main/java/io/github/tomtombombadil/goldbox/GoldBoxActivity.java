@@ -37,6 +37,9 @@ public class GoldBoxActivity extends SDLActivity {
     /** The Companion's pictures as the app placed them (view 4): groups of 7 - which, x, y, w, h, top row, rows. */
     static native void nativePictures(int[] v);
 
+    /** The Character Editor page's taps (EditorView; the front end's android_editor_op): an op, a number, a text. */
+    static native void nativeEditor(int op, int arg, String text);
+
     private Shell shell;
 
     @Override
@@ -193,6 +196,10 @@ public class GoldBoxActivity extends SDLActivity {
             shell.pdf().close();
             return;
         }
+        if (shell.editor().isUp()) {
+            shell.editor().back();
+            return;
+        }
         if (shell.journal().isUp()) {
             shell.journal().back();
             return;
@@ -213,6 +220,11 @@ public class GoldBoxActivity extends SDLActivity {
                 && fromController(event.getDevice(), event.getSource())) shell.controller(true);
         // (a PDF or a journal entry up: Back, B and the rest are its own - not the game's)
         if (shell != null && shell.pdf().key(event)) return true;
+        // (the Character Editor: Back closes it, its changes kept - its typing box is a window of its own)
+        if (shell != null && shell.editor().isUp() && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (event.getAction() == KeyEvent.ACTION_UP) back();
+            return true;
+        }
         if (shell != null && shell.journal().key(event)) return true;
         return super.dispatchKeyEvent(event);
     }

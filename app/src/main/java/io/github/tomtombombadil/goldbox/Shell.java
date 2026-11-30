@@ -58,6 +58,7 @@ final class Shell {
     private final MenuDrawer drawer;
     private final JournalView journal;
     private final PdfView pdf;              // (a game's PDF, from the Journal list's Documents)
+    private final EditorView editor;        // (Menu › Cheats › Character Editor)
     private final ChooserView chooser;
     private final Screens.ScanView scan;
     private final Screens.NoticeView notice;
@@ -106,6 +107,9 @@ final class Shell {
         drawer = new MenuDrawer(a);
         root.addView(drawer, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
+        editor = new EditorView(a);
+        root.addView(editor, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
         notice = new Screens.NoticeView(a);
         root.addView(notice, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
@@ -129,6 +133,7 @@ final class Shell {
             case 3: scan.update(t); relayout(false); break;
             case 4: companion(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
             case 5: journal.update(t); break;
+            case 6: editor.update(t); break;
             default: break;
         }
         act.updateBack();
@@ -161,6 +166,9 @@ final class Shell {
     /** A game's PDF, a page at a time (over the menu: closing it goes back to the Journal list). */
     PdfView pdf() { return pdf; }
 
+    /** The Character Editor's page (over the menu: closing it goes back to the Cheats page). */
+    EditorView editor() { return editor; }
+
     /** Android's Back here leaves the app (Tom, 2026-11-24): the chooser up, nothing over it. */
     boolean backLeaves() { return chooser.isUp() && !scan.isUp() && !drawer.isOpen() && !notice.isUp(); }
 
@@ -185,6 +193,7 @@ final class Shell {
     /** A controller's button or stick (true) / a touch (false). */
     void controller(boolean on) {
         journal.controller(on);
+        editor.controller(on);
         if (controller == on) return;
         controller = on;
         relayout(false);
@@ -295,6 +304,7 @@ final class Shell {
         final Rect area = new Rect(ins[0], ins[1], W - ins[2], H - ins[3]);
         journal.setPadding(ins[0], ins[1], ins[2], ins[3]);     // (a journal entry clear of the cutout too)
         pdf.setPadding(ins[0], ins[1], ins[2], ins[3]);
+        editor.setPadding(ins[0], ins[1], ins[2], ins[3]);
         // (every page of the app's clear of the camera hole too - the scan's page wasn't: Tom, 2026-11-28)
         scan.setPadding(ins[0], ins[1], ins[2], ins[3]);
         notice.setPadding(ins[0], ins[1], ins[2], ins[3]);
