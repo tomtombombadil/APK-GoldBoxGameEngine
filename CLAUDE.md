@@ -415,6 +415,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   numbered list**: each item's first line flush left with its number, its following lines slightly indented (a
   hanging indent). **Built** (0.27.1): `JournalView.numbered` for a title "Key: <area>" / "Map Key"; journal entries
   keep `paragraphs`.
+- **Tom, 2026-11-30 (07:58 - 08:05) - the Character Editor's items and spells, the key's title**: **Readied shown
+  first, before the name** (as the game's list); **the Readied tag is the toggle** (no Ready button in the card);
+  the not-readied word **"Not Equipped"** (never "Unready"); **"Quantity" before the count's − / +, and none at all
+  for an item that doesn't pile**; **a weapon's / armour's magic bonus can change** ("Plate Mail" -> "Plate Mail
+  +5"); the Spells tab "doesn't appear to do anything" - it shows the spell book too now. **The key's pop-up titled
+  "Map Markers"** (the star button's meaning). **Built** (0.28.0, PM 0.38.0, engine 0.249.0): EditItem pile / bonus /
+  plus, ItemAct PlusUp / PlusDown (only to a plus the game's words name); channel 6's "b" lines.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

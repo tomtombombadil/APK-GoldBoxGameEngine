@@ -51,7 +51,8 @@ final class EditorView extends FrameLayout {
     // The tabs (main.cpp's EdTab) and an item's actions (its kEdAct)
     private static final String[] TABS = {"Stats", "Items", "Add Item", "Spells", "Effects"};
     private static final int ST = 0, IT = 1, ADD = 2, SP = 3, EF = 4;
-    private static final int A_READY = 0, A_REMOVE = 1, A_ID = 2, A_UNCURSE = 3, A_LESS = 4, A_MORE = 5;
+    private static final int A_READY = 0, A_REMOVE = 1, A_ID = 2, A_UNCURSE = 3, A_LESS = 4, A_MORE = 5,
+            A_PLUS = 6, A_MINUS = 7;          // (6 / 7: the magic bonus - the app's alone, play::ItemAct PlusUp / PlusDown)
 
     private static final int NAVY = Shell.NAVY, SURFACE = Shell.SURFACE, KEY = Shell.KEY, GOLD = Shell.GOLD,
             CREAM = Shell.CREAM, LINE = 0xFF3A4570, SOFT = 0xFFC9C0A6, DIM = 0xFF8F96B8, RULE = 0xFF1F2850;
@@ -69,8 +70,8 @@ final class EditorView extends FrameLayout {
     /** An item carried (play::EditItem). */
     private static final class Item {
         String name;
-        boolean readied, cursed, unknown;
-        int count;
+        boolean readied, cursed, unknown, pile, bonus;
+        int count, plus;
     }
 
     private final Activity act;
@@ -85,7 +86,8 @@ final class EditorView extends FrameLayout {
     private String msgText = "", kbText = "";
     private final List<Field> fields = new ArrayList<>();
     private final List<Item> items = new ArrayList<>();
-    private final List<String> plain = new ArrayList<>();         // (Add Item's, Spells', Effects' names)
+    private final List<String> plain = new ArrayList<>();         // (Add Item's, Spells' to learn, Effects' names)
+    private final List<String> book = new ArrayList<>();          // (Spells: the spell book as it is)
     private String rowsWere = "", shapeWas = "";
     private int itemOpen = -1;                  // (the item card opened by a tap)
     private String find = "";                   // (Add Item's search)
@@ -181,6 +183,7 @@ final class EditorView extends FrameLayout {
         fields.clear();
         items.clear();
         plain.clear();
+        book.clear();
         for (int i = 1; i < lines.length; ++i) {
             final String[] f = lines[i].split("\t", -1);
             if (f[0].isEmpty()) continue;
@@ -226,6 +229,9 @@ final class EditorView extends FrameLayout {
                     x.cursed = f.length > 3 && f[3].equals("1");
                     x.unknown = f.length > 4 && f[4].equals("1");
                     x.count = f.length > 5 ? num(f[5], 0) : 0;
+                    x.pile = f.length > 6 ? f[6].equals("1") : x.count > 0;
+                    x.bonus = f.length > 7 && f[7].equals("1");
+                    x.plus = f.length > 8 ? num(f[8], 0) : 0;
                     items.add(x);
                     rows.append(lines[i]).append('\n');
                     break;
@@ -234,6 +240,10 @@ final class EditorView extends FrameLayout {
                 case "s":
                 case "e":
                     plain.add(f.length > 1 ? f[1] : "");
+                    rows.append(lines[i]).append('\n');
+                    break;
+                case "b":
+                    book.add(f.length > 1 ? f[1] : "");
                     rows.append(lines[i]).append('\n');
                     break;
                 default: break;
@@ -519,8 +529,7 @@ final class EditorView extends FrameLayout {
         switch (tab) {
             case ST: chosen = fillStats(col); break;
             case IT: chosen = fillItems(col); break;
-            case SP: chosen = fillNames(col, "Learn", LEARN,
-                    "No spells to learn just now: the levels with slots, the spells the classes may use, not known yet."); break;
+            case SP: chosen = fillSpells(col); break;
             default: chosen = fillNames(col, "Remove", UNAFFECT, "No effects the game names."); break;
         }
         s.post(() -> s.scrollTo(0, y));
@@ -670,10 +679,24 @@ final class EditorView extends FrameLayout {
             card.setBackground(cb);
             final LinearLayout top = new LinearLayout(act);
             top.setGravity(Gravity.CENTER_VERTICAL);
+            // (Readied / Not Equipped first, as the game's own list has it - a tap readies or puts it away)
+            final TextView rd = it.readied ? tag("Readied", 0xFF2F4A2C, 0xFFBFE3B4) : tag("Not Equipped", 0xFF262E52, SOFT);
+            rd.setMinWidth(px(96));
+            rd.setGravity(Gravity.CENTER);
+            rd.setPadding(px(8), px(5), px(8), px(5));
+            rd.setContentDescription(it.readied ? "Readied: tap to put it away" : "Not equipped: tap to ready it");
+            rd.setOnClickListener(v -> { tap(v); send(ITEM, k * 8 + A_READY, null); });
+            if (on && actSel == A_READY) {
+                final GradientDrawable rb = Screens.round(it.readied ? 0xFF2F4A2C : 0xFF262E52, 10 * dp);
+                rb.setStroke(px(2), CREAM);
+                rd.setBackground(rb);
+            }
+            top.addView(rd);
             final TextView n = Screens.text(act, 15, CREAM, false);
             n.setText(it.name);
-            top.addView(n, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            if (it.readied) top.addView(tag("Readied", 0xFF2F4A2C, 0xFFBFE3B4), wrap(px(6), 0));
+            final LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+            nl.leftMargin = px(10);
+            top.addView(n, nl);
             if (it.cursed) top.addView(tag("Cursed", 0xFF5A2430, 0xFFF2B8C2), wrap(px(6), 0));
             if (it.unknown) top.addView(tag("Not Identified", 0xFF3A3F60, 0xFFD0D4EE), wrap(px(6), 0));
             card.addView(top);
@@ -685,28 +708,15 @@ final class EditorView extends FrameLayout {
             });
             if (open) {
                 final FlowRow acts = new FlowRow(act, px(6));
-                acts.addView(action(it.readied ? "Unready" : "Ready", true, k, A_READY, on));
                 acts.addView(action("Remove", false, k, A_REMOVE, on));
                 if (it.unknown || on && actSel == A_ID) acts.addView(action("Identify", false, k, A_ID, on));
                 if (it.cursed || on && actSel == A_UNCURSE) acts.addView(action("Uncurse", false, k, A_UNCURSE, on));
-                final LinearLayout cnt = new LinearLayout(act);
-                cnt.setGravity(Gravity.CENTER_VERTICAL);
-                final TextView less = round("−", it.count > 0);
-                less.setContentDescription("Fewer");
-                less.setOnClickListener(v -> { tap(v); send(ITEM, k * 8 + A_LESS, null); });
-                if (on && actSel == A_LESS) ring(less, true);
-                final TextView c = Screens.text(act, 14, SOFT, false);
-                c.setText(Integer.toString(it.count));
-                c.setGravity(Gravity.CENTER);
-                c.setMinWidth(px(40));
-                final TextView more = round("+", it.count < 255);
-                more.setContentDescription("More");
-                more.setOnClickListener(v -> { tap(v); send(ITEM, k * 8 + A_MORE, null); });
-                if (on && actSel == A_MORE) ring(more, true);
-                cnt.addView(less, new LinearLayout.LayoutParams(px(36), px(36)));
-                cnt.addView(c);
-                cnt.addView(more, new LinearLayout.LayoutParams(px(36), px(36)));
-                acts.addView(cnt);
+                // (a pile's quantity - a single item never piles: none shown)
+                if (it.pile) acts.addView(stepper("Quantity", Integer.toString(it.count), it.count > 1, it.count < 255,
+                        k * 8 + A_LESS, k * 8 + A_MORE, on && actSel == A_LESS, on && actSel == A_MORE));
+                // (a weapon's, a shield's or armour's magic bonus)
+                if (it.bonus) acts.addView(stepper("Magic Bonus", it.plus > 0 ? "+" + it.plus : Integer.toString(it.plus),
+                        true, true, k * 8 + A_MINUS, k * 8 + A_PLUS, false, false));
                 final LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT);
                 al.topMargin = px(8);
@@ -722,6 +732,81 @@ final class EditorView extends FrameLayout {
     }
 
     private boolean controllerUsed() { return ctl; }
+
+    /** "Quantity  − 20 +", "Magic Bonus  − +2 +": a name, then the value between its steps. */
+    private View stepper(String name, String value, boolean canLess, boolean canMore, int lessArg, int moreArg,
+            boolean ringLess, boolean ringMore) {
+        final LinearLayout r = new LinearLayout(act);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView t = Screens.text(act, 14, SOFT, false);
+        t.setText(name);
+        t.setPadding(px(4), 0, px(8), 0);
+        r.addView(t);
+        final TextView less = round("−", canLess);
+        less.setContentDescription(name + " down");
+        less.setOnClickListener(v -> { tap(v); send(ITEM, lessArg, null); });
+        if (ringLess) ring(less, true);
+        final TextView c = Screens.text(act, 15, CREAM, true);
+        c.setText(value);
+        c.setGravity(Gravity.CENTER);
+        c.setMinWidth(px(44));
+        final TextView more = round("+", canMore);
+        more.setContentDescription(name + " up");
+        more.setOnClickListener(v -> { tap(v); send(ITEM, moreArg, null); });
+        if (ringMore) ring(more, true);
+        r.addView(less, new LinearLayout.LayoutParams(px(36), px(36)));
+        r.addView(c);
+        r.addView(more, new LinearLayout.LayoutParams(px(36), px(36)));
+        return r;
+    }
+
+    /** Spells: the ones the member can learn now (Learn), then the spell book as it is - a learnt one moves there. */
+    private View fillSpells(LinearLayout col) {
+        View chosen = null;
+        col.addView(heading("Can Learn Now"));
+        if (plain.isEmpty()) {
+            col.addView(note(book.isEmpty()
+                    ? "None - this member has no spells to learn at their level (no magic-user levels yet, or a class "
+                    + "that doesn't learn spells from a book)."
+                    : "None - every spell this member can learn at their level is in the book already."));
+        } else {
+            final LinearLayout panel = new LinearLayout(act);
+            panel.setOrientation(LinearLayout.VERTICAL);
+            panel.setBackground(Screens.round(SURFACE, 12 * dp));
+            col.addView(panel);
+            for (int i = 0; i < plain.size(); ++i) {
+                final int k = i;
+                final View r = nameRow(plain.get(i), "Learn", ctl && row == i, v -> { tap(v); send(LEARN, k, null); });
+                panel.addView(r, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(52)));
+                if (ctl && row == i) chosen = r;
+            }
+        }
+        col.addView(heading("In the Spell Book"));
+        if (book.isEmpty()) {
+            col.addView(note("Empty."));
+        } else {
+            final LinearLayout panel = new LinearLayout(act);
+            panel.setOrientation(LinearLayout.VERTICAL);
+            panel.setBackground(Screens.round(SURFACE, 12 * dp));
+            col.addView(panel);
+            for (String b : book) {
+                final TextView n = Screens.text(act, 15, CREAM, false);
+                n.setText(b);
+                n.setGravity(Gravity.CENTER_VERTICAL);
+                n.setPadding(px(14), 0, px(14), 0);
+                n.setBackground(new Underline(RULE, Math.max(1, px(1))));
+                panel.addView(n, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(44)));
+            }
+        }
+        return chosen;
+    }
+
+    private TextView heading(String s) {
+        final TextView t = Screens.text(act, 13, GOLD, true);
+        t.setText(s);
+        t.setPadding(px(6), px(12), px(6), px(6));
+        return t;
+    }
 
     private TextView action(String label, boolean filled, int k, int a, boolean ctl) {
         final TextView b = pill(label, filled);

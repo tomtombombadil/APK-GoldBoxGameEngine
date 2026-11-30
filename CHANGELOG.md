@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.28.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.38.0 and the CYD engine 0.249.0.
+
+- **The Character Editor's items** (Tom, 2026-11-30, 07:58): **Readied / Not Equipped** first on each item's row (as the
+  game's list), a tap on it readies the item or puts it away - the expanded card's Ready / Unready button gone; the
+  card's actions Remove, Identify (not identified), Uncurse (cursed), **Quantity − n +** for a pile only (a single item
+  never piles - the engine refuses it, PM 0.38.0) and **Magic Bonus − +n +** for a weapon, a shield or armour
+  (engine 0.249.0: the bonus and the name's plus word; −5 .. +5 with Game's Limits).
+- **The Spells tab**: Can Learn Now (Learn) and In the Spell Book - a spell learnt moves to the book; plain words when
+  there is nothing to learn.
+- **The map key's title: "Map Markers: <area>"** (Tom, 08:05 - what the star button is for).
+
 ## [0.27.1] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.37.0 and the CYD engine 0.248.0.

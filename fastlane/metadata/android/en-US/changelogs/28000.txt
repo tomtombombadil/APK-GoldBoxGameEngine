@@ -1,0 +1,1 @@
+The Character Editor's items are easier to use: tap Readied / Not Equipped at the start of a row to ready an item or put it away, change the quantity of arrows, potions and other piles, and change a weapon's or armour's magic bonus (Plate Mail to Plate Mail +5). The Spells tab now shows the spell book as well. The map key opened by the star button is titled Map Markers.

@@ -3,6 +3,9 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.28.0's item rows**: the Readied / Not Equipped tag as the toggle, Quantity only on piles (arrows,
+      potions), Magic Bonus on a weapon / armour (the name follows: "Plate Mail +3"), the Spells tab's book; the key
+      titled Map Markers.
 - [ ] **0.27.0's Character Editor** (not seen on a device here - the emulator's system kept dying on this machine's two
       cores): a save first, then Menu › Cheats › Character Editor while exploring. Sideways and upright: each tab; a
       value's − / + and a typed one (Experience); the name; Condition's list; an item readied and its count; Add Item's

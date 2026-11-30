@@ -180,7 +180,7 @@ final class JournalView extends FrameLayout {
         final Typeface face = typeface(font);
         // (a cluebook map's key - the front end's "Key: <area>" / "Map Key": a numbered list, not a book's page)
         final String name = head.length > 1 ? head[1] : "";
-        final boolean key = name.equals("Map Key") || name.startsWith("Key: ");
+        final boolean key = name.equals("Map Key") || name.startsWith("Key: ") || name.startsWith("Map Markers");
         int texts = 0;
         final List<String[]> parts = new ArrayList<>();
         for (int i = 1; i < lines.length; ++i) {
