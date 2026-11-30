@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.32.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.42.0 and the CYD engine 0.254.0.
+
+- **Gateway in VGA** (the engine's VGA mode for Gateway, 0.254.0): the app's screen is 256 colours, so Gateway now
+  draws as the original with VGA chosen - each picture's own colours 16-31, the wilderness water flowing. Nothing in
+  the app changed for it: the front end's canvas is a byte a pixel for Gateway (`play::canvas_depth`) and its
+  palette sync takes the engine's 256 colours; PM 0.42.0 puts a fight's colour swap back over each palette write.
+
 ## [0.31.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.41.0 and the CYD engine 0.253.0.
