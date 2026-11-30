@@ -3,6 +3,11 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.27.0's Character Editor** (not seen on a device here - the emulator's system kept dying on this machine's two
+      cores): a save first, then Menu › Cheats › Character Editor while exploring. Sideways and upright: each tab; a
+      value's − / + and a typed one (Experience); the name; Condition's list; an item readied and its count; Add Item's
+      search, Magic / All, the A-Z rail and Give; Learn; Undo All; Back (the Cheats page, the changes kept); then save,
+      load - are they there? And with a controller (L1 / R1, L2 / R2, the row outlined). Anything that looks off.
 - [ ] **The help text**: review / edit `GoldBox-Menu-Help.txt` (sent 2026-11-28) and upload it back - Claude puts it in
       (D-Pad Walks' words to be made clear).
 - [ ] **A name for the Crystal Ball's features** (a D&D-ish name for magical sight / knowledge) - Claude's proposals sent.
