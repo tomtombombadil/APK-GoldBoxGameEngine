@@ -88,13 +88,13 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
       main.cpp's direct fopen / opendir) on it; the PDF viewer, Report, the folder check, shortcuts; the screens
       round Android's folder picker (Documents › New Folder › GoldBox › Use This Folder); players on All Files
       Access asked once. The scan slower (listing through Android). Sized 2026-11-29: ~600 - 700 lines, two releases.
-- [ ] **The first-start screens (0.21.0) on a device**: a fresh install (or Clear Storage) - each step, the (i), an
+- [x] (Tom, 2026-11-29: tried on his phone and tablet after an uninstall - they work.) **The first-start screens (0.21.0) on a device**: a fresh install (or Clear Storage) - each step, the (i), an
       SD card if one, Back through the steps, leaving to copy and coming back (step 4), the scan's Your Games page;
       System › Games Folder from a game; an upgrade from 0.20 keeps Internal storage › GoldBox. Store screenshot 4
       (the folder screen) to be retaken.
-- [ ] **Play Protect appeal** (Tom's to file - the developer): 0.20.x warned as "may be harmful" for the install
+- [ ] **Play Protect appeal** (Tom, 2026-11-29: not a concern now; when it is, Claude guides him through the form step by step) (Tom's to file - the developer): 0.20.x warned as "may be harmful" for the install
       permission; appeal at https://support.google.com/googleplay/android-developer/contact/protectappeals.
-- [ ] **Updates** (built 0.20.0; 0.20.1 the check without GitHub's API): **not yet tried on a device** - the emulator here (2 CPUs) kept losing its system
+- [ ] **Updates** (Tom, 2026-11-29: 0.21.0 -> 0.21.1 updated and worked - in-app or by hand, he isn't sure; 0.21.1 -> 0.22.0 is the next chance to watch it) (built 0.20.0; 0.20.1 the check without GitHub's API): **not yet tried on a device** - the emulator here (2 CPUs) kept losing its system
       process. Tom's first real test is 0.20.0 -> the next release (Check for Updates, What's New, Allow Updates,
       the download, Android's installer). The F-Droid recipe's build entry moves to a 0.20.0+ commit at the
       resubmission (`gradle: [fdroid]`).

@@ -381,6 +381,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `tools/cluebook/queen.py`, `pieces_QUEEN.json`; `cluebook::Map::w / h`, `kGlb`); the levels not found (Naulidis,
   Hulderfolk Wood, Aldinanachru's Ground / Guest Room, the Tower of Flame's 0 / 3, the Abyss, Hawkbluff's Level Three
   / Dungeon) drawn from the game's map - in the engine's docs/TODO.md.
+- **Tom, 2026-11-29 (19:29)**: the update to 0.21.1 installed and worked (how - in-app or by hand - he isn't sure); the
+  first-start screens tried on his phone and tablet after an uninstall - **they work**; the Play Protect appeal not a
+  concern now (he'd need guiding through it - later). **Next: the cluebook markers.**
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
