@@ -459,7 +459,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Export Game State with a "What's wrong here?" note and a screenshot (the zip: the save, Where Am I, the log, the
   screenshot - to the logs inbox, never a repo; Android by email as Report a Problem, the handhelds by the relay,
   the save encoded as text by the port); **Import Game State** (a state Claude sends, dropped in the GoldBox folder,
-  loaded in Developer Mode). Mock-up next.
+  loaded in Developer Mode). Mock-up: https://claude.ai/artifact/GiZX88Ezb5jqJ76rJvNbAA (to Tom 12:13).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
