@@ -20,7 +20,7 @@ final class CompLayout {
     static final int SW = 208, SH = 200;
     static final float ROW = 1.2f;
     // The strip: buttons 26dp round, 12dp apart, 36dp across
-    static final int NB = 4;
+    static final int NB = 5;      // (pin, swap sides, swap the pictures, the key - its legend button, the menu)
 
     static final class Room {
         final String name;
@@ -59,7 +59,7 @@ final class CompLayout {
         boolean max;                    // the map alone, as large as the room lets it be (the swap button's third)
         Pic[] pics = new Pic[0];
         float scale;                    // the pictures' size: shown width / 208 (split: the two's mean)
-        // The strip's buttons: their centres, in order (pin, swap sides, swap the pictures, menu); vertical or not
+        // The strip's buttons: their centres, in order (pin, swap sides, swap the pictures, the key, menu); vertical or not
         float[] bx = new float[NB], by = new float[NB];
         boolean stripVertical;
         float stepX, stepY;     // from one button to the next (the words for the tap go on past the last)
@@ -71,6 +71,7 @@ final class CompLayout {
     static final class Content {
         int mapRows = 180;      // the map to its legend (a fight's field: all 200)
         int members = 6, pitch = 26;
+        boolean key;            // the map has a cluebook key (the legend button - Tom, 2026-11-29)
         float lead = -1;        // the first button's edge from the strip's outer end, px (-1: 10dp; more clear of a rounded corner)
         int partyRows() { return members > 0 ? 1 + members * pitch : 12; }
     }

@@ -752,8 +752,11 @@ public class SetupActivity extends Activity {
         i.putExtra(EXTRA_LOG, logFile(this).getAbsolutePath());
         final String game = getIntent() != null ? getIntent().getStringExtra(EXTRA_GAME) : null;
         if (game != null && !game.isEmpty()) i.putExtra(EXTRA_GAME, game);
+        // (the game in a task of its own, these screens' task gone with them: Back at the chooser leaves the app -
+        // Tom, 2026-11-29, his Tab S2 after a first start: Back there brought these screens back)
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(i);
-        finish();
+        finishAndRemoveTask();
     }
 
     private int waited;

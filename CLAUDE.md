@@ -388,6 +388,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   read from the player's own cluebook PDF). **A handheld: the Key view scrolls like the port's other text windows.**
   **Android: on a phone sideways a tap on the map flips to the party, as before; a legend button - a star in a
   circle - in the Crystal Ball's strip brings up the key** (a scrolling pop-up).
+  **Built** (0.23.0, PM 0.32.0, engine 0.241.0): the Dark Queen's keys; a handheld's Y Map > Key > Party (the key in
+  the journal's text viewer); the app's legend button (comp's 6th field, op 20 -> the journal viewer).
+- **Tom, 2026-11-29 (20:04)**: after a first start on his Tab S2, **Back at the chooser brought the first-start screens
+  back - it must leave the app** (0.23.0: SetupActivity starts the game with its own task cleared and
+  `finishAndRemoveTask`; Back at the chooser `finishAndRemoveTask` too).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

@@ -171,6 +171,14 @@ public class GoldBoxActivity extends SDLActivity {
         backTaken = take;
     }
 
+    /**
+     * Out of the app (Back at the chooser): this task gone from Recents too, so nothing of the app - not the first-start
+     * screens - comes back after it (Tom, 2026-11-29, his Tab S2).
+     */
+    private void leave() {
+        finishAndRemoveTask();
+    }
+
     /** Back as the app takes it: a journal entry closed, else the game's B (as the Back key's). */
     private void back() {
         final long now = android.os.SystemClock.uptimeMillis();
@@ -178,7 +186,7 @@ public class GoldBoxActivity extends SDLActivity {
         lastBack = now;
         if (shell == null) return;
         if (shell.backLeaves()) {
-            finish();
+            leave();
             return;
         }
         if (shell.pdf().isUp()) {
@@ -197,7 +205,7 @@ public class GoldBoxActivity extends SDLActivity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         // (Back at the game chooser closes the app - Tom, 2026-11-24; elsewhere it is the game's B)
         if (shell != null && event.getKeyCode() == KeyEvent.KEYCODE_BACK && shell.backLeaves()) {
-            if (event.getAction() == KeyEvent.ACTION_UP) finish();
+            if (event.getAction() == KeyEvent.ACTION_UP) leave();
             return true;
         }
         // (a controller in use: no pad - a touch brings it back)

@@ -134,13 +134,18 @@ final class Shell {
         act.updateBack();
     }
 
-    /** What the Companion's pictures hold ("comp\t<map rows>\t<members>\t<pitch>\t<fight>"): their rows in use. */
+    /**
+     * What the Companion's pictures hold ("comp\t<map rows>\t<members>\t<pitch>\t<fight>\t<key>"): their rows in use;
+     * key 1: the map has a cluebook key (the strip's legend button - Tom, 2026-11-29).
+     */
     private void companion(String s) {
         final String[] f = s.split("\t");
         if (f.length < 5 || !f[0].equals("comp")) return;
         try {
             final int mapRows = Integer.parseInt(f[1]), n = Integer.parseInt(f[2]), pitch = Integer.parseInt(f[3]);
-            if (mapRows == content.mapRows && n == content.members && pitch == content.pitch) return;
+            final boolean key = f.length > 5 && f[5].trim().equals("1");
+            if (mapRows == content.mapRows && n == content.members && pitch == content.pitch && key == content.key) return;
+            content.key = key;
             content.mapRows = Math.max(1, Math.min(CompLayout.SH, mapRows));
             content.members = Math.max(0, n);
             content.pitch = Math.max(1, pitch);
@@ -403,7 +408,7 @@ final class Shell {
         if (lay != null && lay.single && lay.stripVertical && land && phone && showPad) {
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
-            final float need = 10 * dp + 3 * (26 * dp + 12 * dp) + t.measureText("tap for the party") + 8 * dp;
+            final float need = 10 * dp + (content.key ? 4 : 3) * (26 * dp + 12 * dp) + t.measureText("tap for the party") + 8 * dp;
             menuInStrip = cr.height() >= need;
         }
         comp.menuHere = menuInStrip;
@@ -524,16 +529,16 @@ final class Shell {
         if (!pinned) c.drawLine(cx - 7 * u, cy - 7 * u, cx + 7 * u, cy + 7 * u, ink);
     }
 
-    /** A small round button's glyph: the swap arrows (0), down - put away (1), the menu (2, gold). */
+    /** A small round button's glyph: the swap arrows (0), down - put away (1), the menu (2, gold), the key (4, gold star). */
     private void drawRound(Canvas c, float cx, float cy, float r, int kind, boolean down) {
         c.drawCircle(cx, cy, r, paint(down ? 0xFF3A4680 : 0x33465C96));
-        if (kind == 2) {
+        if (kind == 2 || kind == 4) {
             final Paint rim = paint(GOLD);
             rim.setStyle(Paint.Style.STROKE);
             rim.setStrokeWidth(1.2f * dp);
             c.drawCircle(cx, cy, r, rim);
         }
-        final Paint ink = paint(kind == 2 ? GOLD : CREAM);
+        final Paint ink = paint(kind == 2 || kind == 4 ? GOLD : CREAM);
         ink.setStyle(Paint.Style.STROKE);
         ink.setStrokeWidth(1.8f * dp);
         ink.setStrokeCap(Paint.Cap.ROUND);
@@ -569,6 +574,16 @@ final class Shell {
             p.moveTo(cx - 2.5f * u, cy + 2.8f * u);
             p.lineTo(cx - 4 * u, cy + 1.5f * u);
             p.lineTo(cx - 5.5f * u, cy + 2.8f * u);
+        } else if (kind == 4) {
+            // (the map's key, the cluebook's legend: a star in the circle - Tom, 2026-11-29)
+            for (int i = 0; i < 10; ++i) {
+                final double a = -Math.PI / 2 + i * Math.PI / 5;
+                final float rad = (i % 2 == 0 ? 6.5f : 2.7f) * u;
+                final float px = cx + (float) Math.cos(a) * rad, py = cy + 0.4f * u + (float) Math.sin(a) * rad;
+                if (i == 0) p.moveTo(px, py);
+                else p.lineTo(px, py);
+            }
+            p.close();
         } else if (kind == 2) {
             // (the menu: three lines)
             for (int i = -1; i <= 1; ++i) {
@@ -709,6 +724,7 @@ final class Shell {
      * the party (one shown); a sideways swipe puts it away (unpinned).
      */
     final class CompView extends View {
+        static final int OP_KEY = 20;       // (the front end's kOpKey)
         CompLayout.Result lay;
         boolean menuHere = true;
         float downX, downY;
@@ -721,12 +737,13 @@ final class Shell {
 
         private float r() { return 13 * dp; }
 
-        /** The strip's buttons as shown: the pin, swap sides, swap the pictures (both shown), the menu. */
+        /** The strip's buttons as shown: the pin, swap sides, swap the pictures (both shown), the key, the menu. */
         private int[] kinds() {
             final java.util.List<Integer> k = new java.util.ArrayList<>();
             k.add(-1);
             k.add(0);
             if (lay != null && (!lay.single || lay.max)) k.add(3);
+            if (content.key) k.add(4);
             if (menuHere) k.add(2);
             final int[] out = new int[k.size()];
             for (int i = 0; i < out.length; ++i) out[i] = k.get(i);
@@ -794,6 +811,7 @@ final class Shell {
                         }
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         if (k[i] == 0) swapHands();
+                        else if (k[i] == 4) GoldBoxActivity.nativeMenu(OP_KEY, 0, 0);     // (the map's key: the front end opens it in the journal's viewer)
                         else if (k[i] == 3) {
                             // (Tom, 2026-11-28: map and party swapped, then the map alone maximised, then back)
                             prefs.edit().putInt("pic_mode", (picMode() + 1) % 3).apply();

@@ -3,6 +3,21 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.23.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.32.0 and the CYD engine 0.241.0.
+
+- **The cluebook maps' keys** (Tom, 2026-11-29: the markers' first step): the Crystal Ball's strip has a legend
+  button - a gold star in a circle - when the map has a key (the front end's "comp" line, its 6th field); a tap
+  (op 20) opens the key in the journal viewer. The Dark Queen's keys first (read from the player's own cluebook PDF;
+  CYD 0.241.0's `cluebook_keys.cpp`). `CompLayout.NB` 5.
+- **Back at the chooser leaves the app after a first start** (Tom, 2026-11-29, his Tab S2: Back there brought the
+  first-start screens back): SetupActivity starts the game in a task of its own with its own task cleared
+  (`FLAG_ACTIVITY_CLEAR_TASK`, `finishAndRemoveTask`), and Back at the chooser removes the app's task
+  (`GoldBoxActivity.leave`).
+- From the engine: the Dark Queen's Scroll Bundles and table delay; its Baldric's-mother map piece trimmed (Blackwater
+  Glade's picture no longer takes in the page's text).
+
 ## [0.22.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.31.0 and the CYD engine 0.239.0.
