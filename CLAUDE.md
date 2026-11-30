@@ -467,6 +467,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   (op 24; `CompLayout.shown` 6 while on), the badge with Where Am I (channel 8), `ExportDialog` (Report's export
   kind); the version's seven taps (op 23). Jump Here opens the picker rather than taking taps on the Crystal Ball's
   map itself; No Random Encounters skips every fight (scripted ones too) - Tom told 0.31.0.
+  **Tom, 13:32: a brief function check in PoolRad - "everything worked as expected".** Next: the Flying Citadel's map.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
