@@ -442,6 +442,16 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **Built** (0.30.0, PM 0.40.0, engine 0.252.0): Curse's Teshwave ruins laid out as the book draws them (24 x 15) -
   the engine's `cluebook::layout` (tools/cluebook/layout), the picture's arrow and the drawn map by it; a square
   the book doesn't draw there: the plain map. The other packed maps (the Flying Citadel first) next.
+- **Tom, 2026-11-30 (11:55 - 12:05) - Developer Mode** (hidden; for checking maps without playing there): turned on
+  by seven taps on the version line at the main menu's foot (Android; a countdown note after three) / seven Selects
+  in System › Device Info (handhelds) / `developer=1` in settings.cfg; a switch on its page turns it off. System ›
+  Developer: Jump to Map (the game's maps by cluebook name, a square and facing picked on the drawn map), Jump Here
+  (a strip button: tap a square of this map), Doors That Move You (each with Go Through), Where Am I (area, map,
+  square, facing, the book's place), No Random Encounters, Walk Through Walls. Android and the handhelds; not the CYD
+  boards. **Turning it on makes an engine save in a hidden slot of its own; while it is on the game's saves refuse
+  ("No Saving In Developer Mode!"); turning it off restores the game as it was** - Developer Mode can't corrupt a
+  game. **Export Game State** (its page): a Developer Mode save zipped and emailed to the logs address, for Claude to
+  see exactly what Tom saw. Claude's additions proposed to Tom (12:05) - to be settled before the mock-up.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

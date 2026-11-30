@@ -95,6 +95,9 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] F-Droid: the submission (docs/FDROID.md) - needs your GitLab account.
 
 ## Claude
+- [ ] **Developer Mode** (Tom, 2026-11-30 - CLAUDE.md has the decisions): the additions' answers, then a mock-up,
+      then the engine (a jump; the hidden save and its restore; saves refused), PM (the page, both kinds of device),
+      the app (its page, Jump Here, Export Game State by email).
 - [ ] **One-folder access in place of All Files Access** (Tom, 2026-11-29: later): Android's Storage Access
       Framework - a bridge in the app (list / open / create / rename / delete through the granted folder, a real
       file descriptor per open) and the front end's Android file layer (platform_sdl.cpp, plus library.cpp's and
