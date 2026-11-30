@@ -1,0 +1,1 @@
+Curse of the Azure Bonds: the Teshwave ruins' map now looks like the cluebook's - the ruins laid out as they really are, on the cluebook's picture and on the drawn map, with your party's place shown on it. The cluebook maps are prepared again the first time the app starts.

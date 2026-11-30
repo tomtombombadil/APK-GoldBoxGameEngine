@@ -439,6 +439,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   placed on that layout, and a map wider / taller than 16 x 16 shown well. Option B's paired letters (two A's for the
   two ends) the fallback idea, not as good as the book's layout. **Charges and Duplicate Item in the editor: yes** -
   built 0.29.0 (PM 0.39.0, engine 0.251.0: ItemAct ChargeUp / ChargeDown / Duplicate).
+  **Built** (0.30.0, PM 0.40.0, engine 0.252.0): Curse's Teshwave ruins laid out as the book draws them (24 x 15) -
+  the engine's `cluebook::layout` (tools/cluebook/layout), the picture's arrow and the drawn map by it; a square
+  the book doesn't draw there: the plain map. The other packed maps (the Flying Citadel first) next.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

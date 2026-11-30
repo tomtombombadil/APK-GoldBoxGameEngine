@@ -3,6 +3,11 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.30.0's Teshwave ruins** (Curse): the app prepares the cluebook maps again at its first start; then in the
+      ruins (Hillsfar's graveyard ruins) the Crystal Ball's map - Cluebook Maps on: the book's whole picture, the
+      arrow where the party is; off: the drawn map in the book's shape. Walk through a few doors between the parts:
+      does the arrow land where the book says? (Checked on the PC at the rubbled room: game 9,10 -> book 5,14.) The
+      book's 2,7 - 2,8, its east room and its low room have no game squares placed yet.
 - [ ] **0.28.0's item rows**: the Readied / Not Equipped tag as the toggle, Quantity only on piles (arrows,
       potions), Magic Bonus on a weapon / armour (the name follows: "Plate Mail +3"), the Spells tab's book; the key
       titled Map Markers.

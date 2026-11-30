@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.30.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.40.0 and the CYD engine 0.252.0.
+
+- **A map laid out as its cluebook draws it** (Tom, 2026-11-30 - "Let's try to lay out the maps the way the cluebook
+  has them"): Curse's Teshwave ruins, which the game packs into one 16 x 16 map joined by doors that move the party,
+  are shown as the book draws them (24 x 15) - the cluebook's picture with the party's arrow placed by the engine's
+  layout, and the drawn map in the same shape. The scan makes the cluebook maps again (CLUEMAPS.TXT 13).
+
 ## [0.29.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.39.0 and the CYD engine 0.251.0.
