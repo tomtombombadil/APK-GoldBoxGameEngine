@@ -451,7 +451,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   boards. **Turning it on makes an engine save in a hidden slot of its own; while it is on the game's saves refuse
   ("No Saving In Developer Mode!"); turning it off restores the game as it was** - Developer Mode can't corrupt a
   game. **Export Game State** (its page): a Developer Mode save zipped and emailed to the logs address, for Claude to
-  see exactly what Tom saw. Claude's additions proposed to Tom (12:05) - to be settled before the mock-up.
+  see exactly what Tom saw. **12:10 - all of Claude's additions, yes**: every write to a game's save folder refused
+  (Save Current Game, Modify, Drop, Remove, Add Character's files - the engine guards the folder), Continue from Last
+  Save ignores Developer Mode; turned on only at the exploring menu (at the chooser it unlocks the page, the hidden
+  save made when a game opens); it stays on across a restart, the hidden save kept, until turned off; **Restore Now**
+  (back to the hidden save, Developer Mode left on); **a "DEV MODE" badge - bold white on red** - while it is on;
+  Export Game State with a "What's wrong here?" note and a screenshot (the zip: the save, Where Am I, the log, the
+  screenshot - to the logs inbox, never a repo; Android by email as Report a Problem, the handhelds by the relay,
+  the save encoded as text by the port); **Import Game State** (a state Claude sends, dropped in the GoldBox folder,
+  loaded in Developer Mode). Mock-up next.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
