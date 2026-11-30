@@ -422,6 +422,17 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   +5"); the Spells tab "doesn't appear to do anything" - it shows the spell book too now. **The key's pop-up titled
   "Map Markers"** (the star button's meaning). **Built** (0.28.0, PM 0.38.0, engine 0.249.0): EditItem pile / bonus /
   plus, ItemAct PlusUp / PlusDown (only to a plus the game's words name); channel 6's "b" lines.
+- **Tom, 2026-11-30 (08:27 - 08:43)**: **goldbox.robotlions.com** (source github.com/robotlions/gold-box-next, no
+  licence - ideas only, nothing copied) edits items by their raw fields: type, bonus (0x32), "Effect1 (charges)"
+  (0x3C - a wand's charges; a scroll's spell), Effect2 / 3, weight, ammo (0x39, shown only when above 0), the three
+  name words from lists, Duplicate Item - ideas for the editor, Tom's choice. **The "one-way doors" are mostly
+  portals / stairs**: the games pack a place's parts into one 16 x 16 map and a door's (or stair's) step jumps the
+  party elsewhere on it - Champions' Flying Citadel (5,15 E / 8,15 W the towers' stairs; the cluebook's Main Tower is
+  the map's bottom, the Second Citadel's four parts the rest, the tower levels 2 x 2 boxes), Curse's Teshwave ruins
+  (GEO6:69 - its book's 24 x 15 map; the "Exit" arrow is 6,10 W), and other maps of the series. Engine 0.250.0's
+  `play::map_portal` finds them (each door's step script run dry). Next: their symbols (stairs up / down, portal,
+  exit - options shown to Tom 08:5x), and those maps' cluebook pictures from their pieces. Tom's idea for checking
+  where the party is: DOSBox's Area map in the original.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
