@@ -474,6 +474,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   squares are stairs), as the maps drawn in pieces.
   **Built** (0.33.0, PM 0.43.0, engine 0.257.0): 13 pieces of GEO3:96 on page 25; the seventeen tower levels are three
   boxes in the game (the stairs' script's tables), shown as "Tower Levels" and the Wind Captain's Chamber.
+- **Tom, 2026-11-30 (17:11)**, 0.33.0 on the Tab S2 upright: **the swap button must never vanish** - a mode the room can't
+  show is passed over (`Shell.relayout`), the button stays while a mode other than the first is set; **the Map Markers'
+  wrapped lines the same indent for every item** (`JournalView.numbered`: spans set after the text). Built 0.33.1.
 - **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
   app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
   0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).

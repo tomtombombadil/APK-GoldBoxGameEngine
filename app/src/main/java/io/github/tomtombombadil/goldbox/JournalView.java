@@ -316,26 +316,32 @@ final class JournalView extends FrameLayout {
             cur.append(l);
         }
         if (cur.length() > 0) items.add(cur.toString());
+        // (the text first, the spans after: a paragraph span ending at the text's end grows over whatever is appended
+        // after it - each item's hang was carried on into every item below, adding up to the page's right side; Tom,
+        // 2026-11-30)
         final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        final int[] from = new int[items.size()], to = new int[items.size()], hang = new int[items.size()];
+        final List<Integer> gaps = new ArrayList<>();
         for (int i = 0; i < items.size(); ++i) {
             final String it = items.get(i);
-            final int from = b.length();
+            from[i] = b.length();
             b.append(it);
-            final int to = b.length() + (i + 1 < items.size() ? 1 : 0);
             if (i + 1 < items.size()) b.append('\n');
+            to[i] = b.length();
             // (the hang: the number and the space after it, so a wrapped line starts under the item's words)
             final int gap = it.indexOf("  ");
             final String label = gap > 0 && gap <= 8 ? it.substring(0, gap + 2) : "";
-            final int hang = label.isEmpty() ? Math.round(paint.measureText("00  "))
-                    : Math.round(paint.measureText(label));
-            b.setSpan(new android.text.style.LeadingMarginSpan.Standard(0, hang), from, to,
-                    android.text.Spanned.SPAN_PARAGRAPH);
+            hang[i] = label.isEmpty() ? Math.round(paint.measureText("00  ")) : Math.round(paint.measureText(label));
             if (i + 1 < items.size()) {
                 b.append('\n');            // (the space between: an empty line, its type small)
-                b.setSpan(new android.text.style.RelativeSizeSpan(0.45f), b.length() - 1, b.length(),
-                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                gaps.add(b.length() - 1);
             }
         }
+        for (int i = 0; i < items.size(); ++i)
+            b.setSpan(new android.text.style.LeadingMarginSpan.Standard(0, hang[i]), from[i], to[i],
+                    android.text.Spanned.SPAN_PARAGRAPH);
+        for (int g : gaps)
+            b.setSpan(new android.text.style.RelativeSizeSpan(0.45f), g, g + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return b;
     }
 

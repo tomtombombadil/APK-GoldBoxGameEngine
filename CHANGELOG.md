@@ -3,6 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.33.1] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.43.0 and the CYD engine 0.257.0.
+
+- **The Crystal Ball's swap button stayed away** (Tom, the Tab S2 upright, 0.33.0): where the room can show both pictures
+  only one way round, the swap's second mode (the pictures swapped) came out as one picture - and the button is shown
+  only with both pictures or the maximised map, so it went and the player was stuck. `Shell.relayout` now passes over
+  a mode the room can't show (swapped with one picture, or no room for the map alone) to the next one, and the button
+  stays whenever a mode other than the first is set.
+- **Map Markers' hanging indent grew item by item** (Tom): each item's indent span, set while the text was still being
+  built, ran on over every item appended after it, so the margins added up toward the page's right side.
+  `JournalView.numbered` builds the text first and sets the spans after - every item's wrapped lines indented the
+  same, by its number's width.
+
 ## [0.33.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.43.0 and the CYD engine 0.257.0.

@@ -442,6 +442,15 @@ final class Shell {
             lay = CompLayout.choose(rooms.toArray(new CompLayout.Room[0]), outside, dp, content, left, !left, land,
                     land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone, compView == 2 ? 1 : 0,
                     picMode() == 1, picMode() == 2);
+            // (a mode this room can't show - the pictures swapped but only one of them fits, or no room for the map alone:
+            // the next one, so the swap button always stays and the cycle goes on - Tom, 2026-11-30, the S2 upright: the
+            // swap left one picture and the button with it)
+            for (int tries = 0; tries < 2 && picMode() != 0 && (lay == null || (lay.single && !lay.max)); ++tries) {
+                prefs.edit().putInt("pic_mode", (picMode() + 1) % 3).apply();
+                lay = CompLayout.choose(rooms.toArray(new CompLayout.Room[0]), outside, dp, content, left, !left, land,
+                        land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone,
+                        compView == 2 ? 1 : 0, picMode() == 1, picMode() == 2);
+            }
             // (a room too small for a picture worth seeing: the Companion starts put away there - once, its own default)
             if (lay != null && lay.scale * CompLayout.SW < 150 * dp && !prefs.contains("comp_" + key) && !compChecked) {
                 compChecked = true;
@@ -808,7 +817,7 @@ final class Shell {
             final java.util.List<Integer> k = new java.util.ArrayList<>();
             k.add(-1);
             k.add(0);
-            if (lay != null && (!lay.single || lay.max)) k.add(3);
+            if (lay != null && (!lay.single || lay.max || picMode() != 0)) k.add(3);
             if (content.key) k.add(4);
             if (devOn) k.add(5);
             if (menuHere) k.add(2);
