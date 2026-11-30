@@ -411,6 +411,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   handhelds' page's buttons do it; a value / the name typed in Android's box when the front end's "kb" line says so;
   Condition's words from `play::edit_choice_word`; a controller's row outlined only with a controller in use; Back
   keeps the changes). No race / class under the member (the engine doesn't give them).
+- **Tom, 2026-11-30 (07:44) - the map key's pop-up**: **left justified, never centred or first-line indented - a
+  numbered list**: each item's first line flush left with its number, its following lines slightly indented (a
+  hanging indent). **Built** (0.27.1): `JournalView.numbered` for a title "Key: <area>" / "Map Key"; journal entries
+  keep `paragraphs`.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.27.1] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.37.0 and the CYD engine 0.248.0.
+
+- **A map's key as a numbered list** (Tom, 2026-11-30: "it should all be left justified, not centered, or tab
+  indented"): the key's pop-up (the journal viewer with a "Key: <area>" / "Map Key" title) no longer sets its text as
+  a book's page - `JournalView.numbered`: every item flush left, its number first, the item's wrapped lines indented
+  under its words (a hanging indent the width of its number), half a line between items; no centred lines, no
+  first-line indent. Journal entries are set as before.
+
 ## [0.27.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.37.0 and the CYD engine 0.248.0.

@@ -178,6 +178,9 @@ final class JournalView extends FrameLayout {
             font = 0;
         }
         final Typeface face = typeface(font);
+        // (a cluebook map's key - the front end's "Key: <area>" / "Map Key": a numbered list, not a book's page)
+        final String name = head.length > 1 ? head[1] : "";
+        final boolean key = name.equals("Map Key") || name.startsWith("Key: ");
         int texts = 0;
         final List<String[]> parts = new ArrayList<>();
         for (int i = 1; i < lines.length; ++i) {
@@ -207,10 +210,11 @@ final class JournalView extends FrameLayout {
             for (String[] f : parts) {
                 if (f[0].equals("T")) {
                     final TextView tv = new TextView(getContext());
-                    tv.setText(paragraphs(f[1].replace('\u001f', '\n').trim(), px(28)));
                     tv.setTextColor(INK);
                     tv.setTypeface(face);
                     tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, font == 0 ? 19 : 18);
+                    final String words = f[1].replace('\u001f', '\n').trim();
+                    tv.setText(key ? numbered(words, tv.getPaint()) : paragraphs(words, px(28)));
                     tv.setLineSpacing(0, 1.2f);
                     tv.setTextIsSelectable(false);
                     page.addView(tv);
@@ -288,6 +292,48 @@ final class JournalView extends FrameLayout {
                 // (the first paragraph, and the first after a heading, start flush, as a book's)
                 b.setSpan(new android.text.style.LeadingMarginSpan.Standard(indent, 0), from[i], to[i],
                         android.text.Spanned.SPAN_PARAGRAPH);
+            }
+        }
+        return b;
+    }
+
+    /**
+     * A map's key as a numbered list (Tom, 2026-11-30): every item flush left - nothing centred, no first-line
+     * indent - its number first, and the item's following lines indented under its words (a hanging indent the
+     * width of its number), half a line between items. Items come a blank line apart ("12  The words ...").
+     */
+    static CharSequence numbered(String text, android.text.TextPaint paint) {
+        final List<String> items = new ArrayList<>();
+        final StringBuilder cur = new StringBuilder();
+        for (String line : text.split("\n", -1)) {
+            final String l = line.trim();
+            if (l.isEmpty()) {
+                if (cur.length() > 0) items.add(cur.toString());
+                cur.setLength(0);
+                continue;
+            }
+            if (cur.length() > 0) cur.append(' ');
+            cur.append(l);
+        }
+        if (cur.length() > 0) items.add(cur.toString());
+        final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        for (int i = 0; i < items.size(); ++i) {
+            final String it = items.get(i);
+            final int from = b.length();
+            b.append(it);
+            final int to = b.length() + (i + 1 < items.size() ? 1 : 0);
+            if (i + 1 < items.size()) b.append('\n');
+            // (the hang: the number and the space after it, so a wrapped line starts under the item's words)
+            final int gap = it.indexOf("  ");
+            final String label = gap > 0 && gap <= 8 ? it.substring(0, gap + 2) : "";
+            final int hang = label.isEmpty() ? Math.round(paint.measureText("00  "))
+                    : Math.round(paint.measureText(label));
+            b.setSpan(new android.text.style.LeadingMarginSpan.Standard(0, hang), from, to,
+                    android.text.Spanned.SPAN_PARAGRAPH);
+            if (i + 1 < items.size()) {
+                b.append('\n');            // (the space between: an empty line, its type small)
+                b.setSpan(new android.text.style.RelativeSizeSpan(0.45f), b.length() - 1, b.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
         return b;

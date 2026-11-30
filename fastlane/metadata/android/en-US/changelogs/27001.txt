@@ -1,0 +1,1 @@
+Map keys in the Crystal Ball now read as a numbered list: every entry starts at the left with its number, and an entry's further lines are indented under its words. Nothing is centred or indented as a book's page any more.
