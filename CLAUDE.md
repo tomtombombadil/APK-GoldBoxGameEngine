@@ -401,6 +401,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **0.26.0** (PM 0.36.0, engine 0.247.0): Secret's, Curse's and Gateway's; the GOG books are the Steam scans (keyed
   too) but GOG Secret / GOG Gateway (no text layer, no maps yet). Keys read but not shown (no map in the table yet):
   the engine's docs/TODO.md.
+- **Tom, 2026-11-30 (06:38) - the Character Editor on Android** (the engine's `play::edit_*`, its brief the CYD repo's
+  docs/character_editor.md; the handhelds' page is PM 0.35.0's): an interface of the app's own. Mock-up made
+  (https://claude.ai/artifact/3tF1ZYrdRgDb4X6Z8JLUtP - a full-screen page from Cheats: member ‹ name ▾ ›, Game's Limits
+  switch, Undo All, tabs Stats / Items / Add Item / Spells / Effects; − / + and tap-to-type values, Condition a
+  drop-down, item cards with their actions, Add Item's search, Magic / All and A-Z rail, Give); waiting for Tom.
+  Planned: the front end's channel 6 (the editor's state as text) and an op for each action (PM, Android only).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
