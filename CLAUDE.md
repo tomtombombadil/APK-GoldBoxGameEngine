@@ -377,6 +377,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Queen (no table; its maps are HLIB, the tools read DAX only). **Build the Queen's cluebook maps** (#1); **no amber
   "maps coming" mark** (#2 skipped - the summary stays ticks and crosses). His phone's report: still app 0.21.0 /
   PM 0.30.0 after he "updated" - the music crosses were 0.21.0's miscount.
+  **Built** (0.22.0, PM 0.31.0, engine 0.239.0): 15 of the Queen's 20 maps from its Steam cluebook (the engine's
+  `tools/cluebook/queen.py`, `pieces_QUEEN.json`; `cluebook::Map::w / h`, `kGlb`); the levels not found (Naulidis,
+  Hulderfolk Wood, Aldinanachru's Ground / Guest Room, the Tower of Flame's 0 / 3, the Abyss, Hawkbluff's Level Three
+  / Dungeon) drawn from the game's map - in the engine's docs/TODO.md.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
