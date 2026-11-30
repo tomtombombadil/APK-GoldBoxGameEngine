@@ -1,0 +1,1 @@
+Added the cluebook keys for Death Knights of Krynn, Pool of Radiance and Treasures of the Savage Frontier: the gold star button in the Crystal Ball opens the map's numbered entries, read from your own cluebook. After an update that remakes the cluebook maps, the app now stops on the Your Games summary with its button instead of skipping straight to the game list.

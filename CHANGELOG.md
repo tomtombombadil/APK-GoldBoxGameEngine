@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.25.0] - 2026-11-29
+
+Built on PM-GoldBoxGameEngine 0.34.0 and the CYD engine 0.246.0.
+
+- **The cluebook keys of Death Knights of Krynn, Pool of Radiance and Treasures of the Savage Frontier** (PM 0.34.0;
+  the cluebook maps made again once).
+- **A start that makes the cluebook maps again (after an update) stops at Your Games** with its button, as a scan
+  does - it went straight to the game list (Tom, 2026-11-29).
+- The scan makes each game's own files (the engine's `play::prepare_game`: GOG Secret's SAVE folder, the item
+  catalogue).
+
 ## [0.24.0] - 2026-11-29
 
 Built on PM-GoldBoxGameEngine 0.33.0 and the CYD engine 0.242.0.

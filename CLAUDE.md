@@ -395,6 +395,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `finishAndRemoveTask`; Back at the chooser `finishAndRemoveTask` too).
 - **0.24.0** (PM 0.33.0, engine 0.242.0): Pools of Darkness's and Champions' keys; a key for part of a map (the place
   the party is in). Curse, PoolRad, Secret, Treasures, Gateway and Death Knights lay their keys out otherwise - next.
+- **Tom, 2026-11-29 (22:12)**: an update's start that made the cluebook maps again went straight to the chooser
+  - **it stops at Your Games with its button** (PM 0.34.0, Android only). **0.25.0** (PM 0.34.0, engine 0.246.0):
+  Death Knights', Pool of Radiance's and Treasures' keys. Secret, Curse, Gateway and the GOG books' keys: next.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
