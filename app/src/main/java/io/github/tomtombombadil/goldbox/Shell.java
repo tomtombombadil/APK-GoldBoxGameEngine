@@ -451,6 +451,19 @@ final class Shell {
                         land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone,
                         compView == 2 ? 1 : 0, picMode() == 1, picMode() == 2);
             }
+            // (the map alone only where it makes the map larger - Tom, 2026-12-01: on the S2 upright it can't grow, so
+            // the third press only hid the party; there the button goes from the swap straight back to the first)
+            if (lay != null && lay.max) {
+                final CompLayout.Result l0 = CompLayout.choose(rooms.toArray(new CompLayout.Room[0]), outside, dp, content,
+                        left, !left, land, land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone,
+                        0, false, false);
+                float w0 = 0;
+                if (l0 != null) for (CompLayout.Pic p : l0.pics) if (p.which == 0) w0 = Math.max(w0, p.w);
+                if (l0 != null && lay.pics[0].w < w0 * 1.05f) {
+                    prefs.edit().putInt("pic_mode", 0).apply();
+                    lay = l0;
+                }
+            }
             // (a room too small for a picture worth seeing: the Companion starts put away there - once, its own default)
             if (lay != null && lay.scale * CompLayout.SW < 150 * dp && !prefs.contains("comp_" + key) && !compChecked) {
                 compChecked = true;

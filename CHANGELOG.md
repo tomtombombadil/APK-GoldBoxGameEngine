@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.34.3] - 2026-12-01
+
+Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.
+
+- **The swap button's third press (the map alone) only where the map grows** (Tom, 2026-12-01: "Skip where no
+  bigger"): `Shell.relayout` sets the map-alone layout beside the first one's and, the map not 5 % wider or more,
+  goes straight back to the first. Simulated: the Tab S2 and S8+ upright and the tablets sideways (the map no bigger
+  alone) - the button toggles laid out / swapped; a phone upright (the map 535 -> 983 px) keeps all three.
+
 ## [0.34.2] - 2026-12-01
 
 Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.
