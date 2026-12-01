@@ -107,18 +107,29 @@ final class JumpView extends FrameLayout {
             setVisibility(GONE);
             return;
         }
+        // (all of it read before anything changes, and a map's size kept to what a map can be: a malformed line is
+        // ignored, never a crash on the UI thread - the code review's m15)
+        final int nw, nh, nx, ny, nd;
+        final int[] nsq;
         try {
-            w = Integer.parseInt(f[2]);
-            h = Integer.parseInt(f[3]);
-            x = Integer.parseInt(f[4]);
-            y = Integer.parseInt(f[5]);
-            dir = Integer.parseInt(f[6]) & 6;
+            nw = Integer.parseInt(f[2]);
+            nh = Integer.parseInt(f[3]);
+            nx = Integer.parseInt(f[4]);
+            ny = Integer.parseInt(f[5]);
+            nd = Integer.parseInt(f[6]) & 6;
+            if (nw < 1 || nh < 1 || nw > 255 || nh > 255) return;     // (the engine's map: a byte each way)
+            nsq = new int[nw * nh];
+            for (int i = 0; i < nw * nh && 2 * i + 2 <= f[7].length(); ++i)
+                nsq[i] = Integer.parseInt(f[7].substring(2 * i, 2 * i + 2), 16);
         } catch (NumberFormatException e) {
             return;
         }
-        sq = new int[w * h];
-        for (int i = 0; i < w * h && 2 * i + 2 <= f[7].length(); ++i)
-            sq[i] = Integer.parseInt(f[7].substring(2 * i, 2 * i + 2), 16);
+        w = nw;
+        h = nh;
+        x = nx;
+        y = ny;
+        dir = nd;
+        sq = nsq;
         title.setText(f[1].isEmpty() ? "Jump Here" : "Jump Here: " + f[1]);
         up = true;
         setVisibility(VISIBLE);

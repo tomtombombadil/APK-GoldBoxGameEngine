@@ -3,6 +3,43 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.35.1] - 2026-12-01
+
+Built on PM-GoldBoxGameEngine 0.44.3 and the CYD engine 0.258.1. The app's own code review (Tom, 2026-12-01;
+`docs/CODE_REVIEW_TODO.md`): no critical issues; the two major and the 21 minor ones fixed.
+
+- **The front end's own code review** (PM 0.44.2, taken with this pin move): a replaced file (saves, Quick Actions,
+  the music, the editor's files) written in full and swapped in one step, a background job stopped and joined at
+  exit, the shell's events carrying their own text (an editor op's text can't fall out of step with its event).
+
+- **M1 - the Character Editor's name keeps to the game's letters**: Android's keyboard could put lower case, accented
+  letters or emoji into the character's record, cut at 15 bytes, possibly mid-character. `EditorView.NAME_CHARS`
+  takes only A-Z, 0-9, space and ' - . , (in capitals - what the handhelds' keyboard offers); PM 0.44.3 filters the
+  same in `android_editor_op`.
+- **M2 - a PDF's pages rendered again when the screen turns**: the cache's clearing was skipped (its generation had
+  moved on before the worker ran it), so pages made for the old height were scaled up. The clearing is queued
+  unconditionally; `generation` is atomic, each render takes its height with it.
+- **The updater** (m1 - m4): the APK handed to the installer on the download's thread, a failed session abandoned,
+  the file deleted after; a download cut short said so; its state `volatile`; the installer's request read by
+  Android 13's typed call.
+- **Report a Problem** (m5 - m9): the report's save emptied even when the zip fails; earlier zips kept a day (an
+  email app may read the attachment only when the mail is sent); the log's length read once; with no app to send it,
+  the zip goes into the GoldBox folder itself (it went one up, into Documents); the folders' paths in the log, the
+  settings and DEVICE.TXT written as [games folder], [internal storage] ... - so "no personal information" holds
+  (See What's Sent shows the same).
+- **The first-start screens** (m10 - m12): settings.cfg brought along through a temporary file, a failure logged;
+  Copy Complete's look through the folder off the UI thread; the write test's probe never left behind.
+- **Elsewhere** (m13 - m17): the scan's box art reports a failed save (and frees its picture always); the folders
+  worked out once for Device Info / Report / Export, their dialogs not shown on a closing app; the Jump picker
+  ignores a malformed line instead of ending the app; the bundled fonts loaded once; the PDF cache sized by the
+  device's memory (a sixteenth, at most 256 MB) and emptied when Android asks for memory (`onTrimMemory`).
+- **The build** (m18 - m20): the Build step in bash with pipefail (the 429 retry had never run); the actions pinned
+  to their commits; `notes.yml` retired (the Build workflow's `refresh_notes` does it); lint's errors fail a build
+  now (`lintGithubDebug` in CI; `lint-baseline.xml` holds what was there, `lint.xml` leaves SDL's own Java out).
+  Shortcuts' icon marked for Android 8+ (lint's NewApi - it was only ever called there).
+- **m21**: "Companion" in the code's comments and README's screenshot descriptions now reads "the Enhanced Map/Party
+  Display" (code names - `toggleCompanion`, `CompLayout` - and older CHANGELOG entries stay, as in the PM repo).
+
 ## [0.35.0] - 2026-12-01
 
 Built on PM-GoldBoxGameEngine 0.44.1 and the CYD engine 0.258.1.

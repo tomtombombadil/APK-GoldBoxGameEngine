@@ -135,12 +135,12 @@ final class ReportDialog {
             r.withSave = save.isChecked();
             list.removeAllViews();
             list.addView(fileRow(a, "REPORT.TXT", "your answers", () -> r.reportText()));
-            list.addView(fileRow(a, "DEVICE.TXT", "the device's details and the log's last lines", () -> r.deviceText(a)));
+            list.addView(fileRow(a, "DEVICE.TXT", "the device's details and the log's last lines", () -> r.scrub(r.deviceText(a))));
             for (String[] f : r.files()) {
                 final File src = new File(f[0]);
                 final String n = f[1].toLowerCase(java.util.Locale.ROOT);
                 final boolean text = n.endsWith(".txt") || n.endsWith(".cfg");
-                list.addView(fileRow(a, f[1], null, text ? () -> readText(src) : null));
+                list.addView(fileRow(a, f[1], null, text ? () -> r.scrub(readText(src)) : null));
             }
             list.setVisibility(View.VISIBLE);
             see.setText("Hide the List");
@@ -183,6 +183,7 @@ final class ReportDialog {
                 }
                 final File z = zip;
                 a.runOnUiThread(() -> {
+                    if (a.isFinishing() || a.isDestroyed()) return;     // (the app gone meanwhile)
                     d.dismiss();
                     final String say = z == null ? "The report couldn't be put together (the app's storage may be full)."
                             : r.send(a, z);
@@ -237,11 +238,12 @@ final class ReportDialog {
     private static String readText(File f) throws Exception {
         // (a long log: its last 200 KB - what is sent of it is all of it, up to 2 MB)
         try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r")) {
-            final long max = 200 * 1024, from = Math.max(0, r.length() - max);
-            final byte[] b = new byte[(int) (r.length() - from)];
+            final long max = 200 * 1024, len = r.length(), from = Math.max(0, len - max);   // (the length read once: m7)
+            final byte[] b = new byte[(int) (len - from)];
             r.seek(from);
-            r.readFully(b);
-            final String s = new String(b, java.nio.charset.StandardCharsets.UTF_8);
+            int got = 0;
+            for (int n; got < b.length && (n = r.read(b, got, b.length - got)) > 0; ) got += n;
+            final String s = new String(b, 0, got, java.nio.charset.StandardCharsets.UTF_8);
             return from > 0 ? "(the last 200 KB of it)\n\n" + s : s;
         }
     }

@@ -153,6 +153,17 @@ final class EditorView extends FrameLayout {
         }
     }
 
+    /** A name: only what the handhelds' keyboard offers - A-Z, 0-9, space and ' - . , - in capitals (what the game's
+     *  records hold); anything else typed is dropped (the app's code review M1, 2026-12-01; the front end filters too). */
+    static final InputFilter NAME_CHARS = (src, start, end, dst, dstart, dend) -> {
+        final StringBuilder b = new StringBuilder(end - start);
+        for (int i = start; i < end; ++i) {
+            final char c = Character.toUpperCase(src.charAt(i));
+            if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || " '-.,".indexOf(c) >= 0) b.append(c);
+        }
+        return b.toString().contentEquals(src.subSequence(start, end)) ? null : b;
+    };
+
     private static long lnum(String s) {
         try {
             return Long.parseLong(s.trim());
@@ -1098,7 +1109,7 @@ final class EditorView extends FrameLayout {
         if (name) {
             e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
                     | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(15)});
+            e.setFilters(new InputFilter[] {NAME_CHARS, new InputFilter.LengthFilter(15)});
             e.setText(kbText.isEmpty() ? whoName : kbText);
         } else {
             e.setInputType(InputType.TYPE_CLASS_NUMBER);

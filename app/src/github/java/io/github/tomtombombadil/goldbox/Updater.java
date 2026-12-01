@@ -49,9 +49,10 @@ final class Updater {
     private static final String REPO = "tomtombombadil/APK-GoldBoxGameEngine";
     private static final String NOTES = "fastlane/metadata/android/en-US/changelogs";
 
-    private static Boolean ours;
-    private static boolean busy, allowPending;
-    private static Found pending;
+    // (shared by the UI thread and the check's / download's threads: volatile - the code review's m3)
+    private static volatile Boolean ours;
+    private static volatile boolean busy, allowPending;
+    private static volatile Found pending;
 
     /** A newer release: its name, its APK, the notes since this version (null: none to be had). */
     private static final class Found {
@@ -337,18 +338,26 @@ final class Updater {
                     apk.delete();
                     return;
                 }
+                // (a download cut short: said as such, not as a wrong file - the code review's m2)
+                if (total > 0 && got != total)
+                    throw new java.io.IOException("the download stopped at " + got + " of " + total + " bytes");
                 fail = verify(a, apk, f.code);
+                // (Android's installer given the APK here, off the UI thread - tens of MB written and synced: m1)
+                if (fail == null) fail = install(a, apk);
             } catch (Exception e) {
                 android.util.Log.w("GoldBox", "update download: " + e);
                 fail = "The download didn't finish. Check your internet connection and try again.\n\nDetails: " + e;
             }
+            apk.delete();                       // (the installer's session has its own copy now, or it failed)
             final String why = fail;
             a.runOnUiThread(() -> {
-                d.dismiss();
-                if (why != null) {
-                    apk.delete();
-                    message(a, "Update", why);
-                } else install(a, apk);
+                if (a.isFinishing() || a.isDestroyed()) return;
+                try {
+                    d.dismiss();
+                    if (why != null) message(a, "Update", why);
+                } catch (RuntimeException e) {
+                    android.util.Log.w("GoldBox", "updater: " + e);
+                }
             });
         }, "update-download").start();
     }
@@ -368,17 +377,20 @@ final class Updater {
         return null;
     }
 
-    /** Android's installer: a session with the APK; Android asks the player (UpdateReceiver shows its screen). */
-    private static void install(Activity a, File apk) {
+    /** Android's installer: a session with the APK; Android asks the player (UpdateReceiver shows its screen). Run on
+     *  the download's thread; null - committed, else what to tell the player (a failed session abandoned). */
+    private static String install(Activity a, File apk) {
+        PackageInstaller pi = null;
+        int id = -1;
         try {
-            final PackageInstaller pi = a.getPackageManager().getPackageInstaller();
+            pi = a.getPackageManager().getPackageInstaller();
             final PackageInstaller.SessionParams sp =
                     new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             sp.setAppPackageName(a.getPackageName());
             sp.setSize(apk.length());
             if (Build.VERSION.SDK_INT >= 31)
                 sp.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
-            final int id = pi.createSession(sp);
+            id = pi.createSession(sp);
             try (PackageInstaller.Session s = pi.openSession(id)) {
                 try (InputStream in = new FileInputStream(apk); OutputStream out = s.openWrite("update.apk", 0, apk.length())) {
                     final byte[] buf = new byte[65536];
@@ -390,8 +402,16 @@ final class Updater {
                         PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
                 s.commit(cb.getIntentSender());
             }
+            return null;
         } catch (Exception e) {
-            message(a, "Update", "Android couldn't start the update. Try again later.");
+            android.util.Log.w("GoldBox", "update install: " + e);
+            if (pi != null && id >= 0)
+                try {
+                    pi.abandonSession(id);
+                } catch (Exception ignored) {
+                    // (already gone)
+                }
+            return "Android couldn't start the update. Try again later.";
         }
     }
 

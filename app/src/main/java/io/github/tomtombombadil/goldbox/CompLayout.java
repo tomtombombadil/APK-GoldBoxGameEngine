@@ -1,7 +1,7 @@
 package io.github.tomtombombadil.goldbox;
 
 /**
- * Where the Companion's two pictures go, by rule - never by device (Tom, 2026-11-25 evening: "I can't test this
+ * Where the Enhanced Map/Party Display's two pictures go, by rule - never by device (Tom, 2026-11-25 evening: "I can't test this
  * on every device ... the layout needs to be smart about it by design/logic"; CLAUDE.md "Tom's notes, 2026-11-25
  * afternoon").
  *
@@ -16,7 +16,7 @@ package io.github.tomtombombadil.goldbox;
  */
 final class CompLayout {
 
-    // A Companion picture: 208 wide, rows 1.2 tall as the game's (the front end's kSideW, kSideH)
+    // A Enhanced Map/Party Display picture: 208 wide, rows 1.2 tall as the game's (the front end's kSideW, kSideH)
     static final int SW = 208, SH = 200;
     static final float ROW = 1.2f;
     // The strip: buttons 26dp round, 12dp apart, 36dp across
@@ -65,7 +65,7 @@ final class CompLayout {
         float[] bx = new float[NB], by = new float[NB];
         boolean stripVertical;
         float stepX, stepY;     // from one button to the next (the words for the tap go on past the last)
-        // Everything above in one box (the view that takes the Companion's touches)
+        // Everything above in one box (the view that takes the Enhanced Map/Party Display's touches)
         float x0, y0, x1, y1;
     }
 

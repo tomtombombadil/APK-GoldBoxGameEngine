@@ -1,0 +1,675 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.9.1" type="baseline" client="gradle" dependencies="false" name="AGP (8.9.1)" variant="all" version="8.9.1">
+
+    <issue
+        id="ScopedStorage"
+        message="The Google Play store has a policy that limits usage of MANAGE_EXTERNAL_STORAGE"
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.MANAGE_EXTERNAL_STORAGE&quot; />"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="13"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="GestureBackNavigation"
+        message="If intercepting back events, this should be handled through the registration of callbacks on the window level; Please see https://developer.android.com/about/versions/13/features/predictive-back-gesture"
+        errorLine1="            case KeyEvent.KEYCODE_BACK:"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JournalView.java"
+            line="435"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="GestureBackNavigation"
+        message="If intercepting back events, this should be handled through the registration of callbacks on the window level; Please see https://developer.android.com/about/versions/13/features/predictive-back-gesture"
+        errorLine1="            case KeyEvent.KEYCODE_BACK:"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/PdfView.java"
+            line="451"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `usesCleartextTraffic` is only used in API level 23 and higher (current min is 21)"
+        errorLine1="    &lt;application android:usesCleartextTraffic=&quot;true&quot; />"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/debug/AndroidManifest.xml"
+            line="5"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `enableOnBackInvokedCallback` is only used in API level 33 and higher (current min is 21)"
+        errorLine1="        android:enableOnBackInvokedCallback=&quot;true&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="23"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `appCategory` is only used in API level 26 and higher (current min is 21)"
+        errorLine1="        android:appCategory=&quot;game&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="25"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `preferMinimalPostProcessing` is only used in API level 30 and higher (current min is 21)"
+        errorLine1="            android:preferMinimalPostProcessing=&quot;true&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="47"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedAttribute"
+        message="Attribute `fillType` is only used in API level 24 and higher (current min is 21)"
+        errorLine1="&lt;path android:fillType=&quot;evenOdd&quot; android:fillColor=&quot;#FF000000&quot; android:pathData=&quot;M26,53 L26,45 Q26,35 54,33 Q82,35 82,45 L82,53 Z M27.5,57 H80.5 Q82,57 82,58.5 V81.5 Q82,83 80.5,83 H27.5 Q26,83 26,81.5 V58.5 Q26,57 27.5,57 Z M51.4,57.5 A2.6,2.6 0 1,0 56.6,57.5 A2.6,2.6 0 1,0 51.4,57.5 Z M52.6,58.5 L55.4,58.5 L56,63.5 L52,63.5 Z&quot;/>"
+        errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/drawable/ic_launcher_mono.xml"
+            line="5"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="RedundantLabel"
+        message="Redundant label can be removed"
+        errorLine1="            android:label=&quot;@string/app_name&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="42"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(26) instead of `@TargetApi` to propagate the requirement to callers of `icon`"
+        errorLine1="    @android.annotation.TargetApi(26)   // (add() alone calls it, on Android 8+ - lint&apos;s NewApi)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shortcuts.java"
+            line="62"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Path clip = new Path();"
+        errorLine2="                              ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="756"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            clip.addRoundRect(new RectF(0, 0, w, h), r, r, Path.Direction.CW);"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="757"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                final RectF room = new RectF(0, 0, w, ah);"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="766"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                p.setShader(new LinearGradient(0, 0, w, ah, 0xFF2C3766, SURFACE, Shader.TileMode.CLAMP));"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="767"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    final RectF to = new RectF(room.centerX() - dw / 2, logo ? room.centerY() - dh / 2 : room.top + Math.min(0, (room.height() - dh) / 4),"
+        errorLine2="                                     ^">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="776"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    final Paint t = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="786"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    p.setShader(new LinearGradient(w * 0.55f, 0, w, 0, 0x000B1024, NAVY, Shader.TileMode.CLAMP));"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="795"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    final Paint t = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="800"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    final String name = TextUtils.ellipsize(game.name, new android.text.TextPaint(t), room2,"
+        errorLine2="                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="806"
+            column="72"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    final Paint t = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="817"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                final Paint o = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="831"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                c.drawRoundRect(new RectF(1.5f * dp, 1.5f * dp, w - 1.5f * dp, h - 1.5f * dp), r, r, o);"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="835"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="854"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Path path = new Path();"
+        errorLine2="                              ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="864"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                        path.addRoundRect(new RectF(x, y, x + 5 * u, y + 6 * u), 1.2f * u, 1.2f * u, Path.Direction.CW);"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="870"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    path.addRoundRect(new RectF(cx - 5 * u, cy - 8 * u, cx + 5 * u, cy + 8 * u), 2 * u, 2 * u,"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="875"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="1256"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            c.drawRoundRect(new RectF(0, 0, w, h), r, r, p);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="1258"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="1274"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Path path = new Path();"
+        errorLine2="                              ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="1280"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final RectF r = new RectF(ox + x * cell + 1, oy + y * cell + 1, ox + (x + 1) * cell - 1, oy + (y + 1) * cell - 1);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JumpView.java"
+            line="169"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JumpView.java"
+            line="181"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final android.graphics.Path p = new android.graphics.Path();"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JumpView.java"
+            line="186"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/MenuDrawer.java"
+            line="679"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            c.drawRoundRect(new RectF(0, 0, w, h), r, r, p);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/MenuDrawer.java"
+            line="681"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/MenuDrawer.java"
+            line="702"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final Path path = new Path();"
+        errorLine2="                              ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/MenuDrawer.java"
+            line="713"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            if (Build.VERSION.SDK_INT >= 29) setSystemGestureExclusionRects(Collections.singletonList(new Rect(0, 0, r - l, b - t)));"
+        errorLine2="                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="746"
+            column="103"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            final RectF box = edge == LEFT_EDGE ? new RectF(-r, sw / 2, w - sw / 2, h - sw / 2)"
+        errorLine2="                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="754"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    : edge == RIGHT_EDGE ? new RectF(sw / 2, sw / 2, w + r, h - sw / 2)"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="755"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                    : new RectF(sw / 2, sw / 2, w - sw / 2, h + r);"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="756"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            if (tray) c.drawRoundRect(new RectF(0, 0, w, h + rad), rad, rad, surface);"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="1009"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="            else c.drawRoundRect(new RectF(0, 0, w, h), rad, rad, surface);"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="1010"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="                final Path p = new Path();"
+        errorLine2="                               ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="1039"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 21"
+        errorLine1="        if (Build.VERSION.SDK_INT >= 21) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/SetupActivity.java"
+            line="436"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.icon_back` appears to be unused"
+        errorLine1="    &lt;color name=&quot;icon_back&quot;>#101838&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="3"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="ViewConstructor"
+        message="Custom view `Glyph` is missing constructor used by tools: `(Context)` or `(Context,AttributeSet)` or `(Context,AttributeSet,int)`"
+        errorLine1="    static final class Glyph extends View {"
+        errorLine2="                       ~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="841"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ViewConstructor"
+        message="Custom view `EditorView` is missing constructor used by tools: `(Context)` or `(Context,AttributeSet)` or `(Context,AttributeSet,int)`"
+        errorLine1="final class EditorView extends FrameLayout {"
+        errorLine2="            ~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ViewConstructor"
+        message="Custom view `ZoomImage` is missing constructor used by tools: `(Context)` or `(Context,AttributeSet)` or `(Context,AttributeSet,int)`"
+        errorLine1="    static final class ZoomImage extends View {"
+        errorLine2="                       ~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JournalView.java"
+            line="492"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``FrameLayout`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="            body.setOnTouchListener(cs);"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="339"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``Card`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="            card.setOnTouchListener(sw);"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="373"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="`Carousel#onTouch` should call `View#performClick` when a click is detected"
+        errorLine1="        public boolean onTouch(View v, MotionEvent e) {"
+        errorLine2="                       ~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="502"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="`Swipe#onTouch` should call `View#performClick` when a click is detected"
+        errorLine1="        public boolean onTouch(View v, MotionEvent e) {"
+        errorLine2="                       ~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="621"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `Card` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/ChooserView.java"
+            line="701"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `Rail` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/EditorView.java"
+            line="1047"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `ZoomImage` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JournalView.java"
+            line="642"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `MapView` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/JumpView.java"
+            line="195"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `SwipePanel` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/MenuDrawer.java"
+            line="658"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `Handle` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="776"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `CompView` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="877"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view `PadView` overrides `onTouchEvent` but not `performClick`"
+        errorLine1="        public boolean onTouchEvent(MotionEvent e) {"
+        errorLine2="                       ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/github/tomtombombadil/goldbox/Shell.java"
+            line="1080"
+            column="24"/>
+    </issue>
+
+</issues>

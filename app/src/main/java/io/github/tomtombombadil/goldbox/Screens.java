@@ -31,6 +31,19 @@ final class Screens {
 
     static float dp(Context c) { return c.getResources().getDisplayMetrics().density; }
 
+    private static final java.util.Map<String, android.graphics.Typeface> FACES = new java.util.HashMap<>();
+
+    /** A bundled font (assets/fonts), loaded once - before Android 8 each createFromAsset loaded it again (the code
+     *  review's m16). The UI thread's. */
+    static android.graphics.Typeface font(Context c, String asset) {
+        android.graphics.Typeface t = FACES.get(asset);
+        if (t == null) {
+            t = android.graphics.Typeface.createFromAsset(c.getAssets(), asset);
+            FACES.put(asset, t);
+        }
+        return t;
+    }
+
     static TextView text(Context c, float sp, int colour, boolean medium) {
         final TextView t = new TextView(c);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);

@@ -28,13 +28,13 @@ public class GoldBoxActivity extends SDLActivity {
 
     /** A pad button down / up (the front end's Btn numbers). */
     static native void nativeButton(int button, boolean down);
-    /** Where the game goes and the Companion (w 0: none), in the surface's pixels; its view 0 both, 1 map, 2 party. */
+    /** Where the game goes and the Enhanced Map/Party Display (w 0: none), in the surface's pixels; its view 0 both, 1 map, 2 party. */
     static native void nativeLayout(int gx, int gy, int gw, int gh, int cx, int cy, int cw, int ch, int view);
 
     /** The menu drawer's taps (MenuDrawer: CLOSE, CHOOSE, CHANGE, BACK, SET). */
     static native void nativeMenu(int op, int index, int value);
 
-    /** The Companion's pictures as the app placed them (view 4): groups of 7 - which, x, y, w, h, top row, rows. */
+    /** The Enhanced Map/Party Display's pictures as the app placed them (view 4): groups of 7 - which, x, y, w, h, top row, rows. */
     static native void nativePictures(int[] v);
 
     /** The Character Editor page's taps (EditorView; the front end's android_editor_op): an op, a number, a text. */
@@ -104,8 +104,8 @@ public class GoldBoxActivity extends SDLActivity {
      * engine's icon reader) saved as out - the chooser only reads it later.
      */
     public static boolean saveArt(String jpeg, byte[] rgba, int w, int h, String out) {
+        Bitmap b = null;
         try {
-            Bitmap b = null;
             boolean photo = false;
             if (jpeg != null && !jpeg.isEmpty()) {
                 final BitmapFactory.Options o = new BitmapFactory.Options();
@@ -126,13 +126,18 @@ public class GoldBoxActivity extends SDLActivity {
             final File f = new File(out);
             final File dir = f.getParentFile();
             if (dir != null) dir.mkdirs();
+            // (compress's answer kept: a full disk had saved an empty picture and said yes - the code review's m13)
+            boolean ok;
             try (java.io.FileOutputStream os = new java.io.FileOutputStream(f)) {
-                b.compress(photo ? Bitmap.CompressFormat.JPEG : Bitmap.CompressFormat.PNG, 90, os);
+                ok = b.compress(photo ? Bitmap.CompressFormat.JPEG : Bitmap.CompressFormat.PNG, 90, os);
             }
-            b.recycle();
-            return true;
+            if (!ok) f.delete();
+            return ok;
         } catch (Exception | OutOfMemoryError e) {
+            new File(out).delete();
             return false;
+        } finally {
+            if (b != null) b.recycle();
         }
     }
 
@@ -141,7 +146,7 @@ public class GoldBoxActivity extends SDLActivity {
         runOnUiThread(() -> { if (shell != null) shell.padStyle(size, alpha); });
     }
 
-    /** The front end: Y on a controller - the Companion out / away (its game thread). */
+    /** The front end: Y on a controller - the Enhanced Map/Party Display out / away (its game thread). */
     public void onShellCompanion() {
         runOnUiThread(() -> { if (shell != null) shell.toggleCompanion(); });
     }
@@ -245,6 +250,10 @@ public class GoldBoxActivity extends SDLActivity {
         return new String[] {"c++_shared", "SDL2", "main"};
     }
 
+    // (the folders as getArguments gave them to the front end - worked out once, read by deviceInfo / reportProblem /
+    // exportState on the front end's thread: the code review's m14)
+    private volatile String argGames, argConf, argLog;
+
     @Override
     protected String[] getArguments() {
         final Intent i = getIntent();
@@ -257,6 +266,9 @@ public class GoldBoxActivity extends SDLActivity {
             conf = SetupActivity.confDir(this).getAbsolutePath();
             log = SetupActivity.logFile(this).getAbsolutePath();
         }
+        argGames = games;
+        argConf = conf;
+        argLog = log;
         final String game = i != null ? i.getStringExtra(SetupActivity.EXTRA_GAME) : null;
         if (game != null && !game.isEmpty())
             return new String[] {"--games", games, "--conf", conf, "--log", log, "--app-version", appVersion(),
@@ -274,40 +286,31 @@ public class GoldBoxActivity extends SDLActivity {
 
     /** Device Info's lines of the device (the front end calls this): "name\tvalue" lines - Report's, as DEVICE.TXT. */
     public String deviceInfo() {
-        String games = null;
-        final String[] a = getArguments();
-        for (int i = 0; i + 1 < a.length; ++i) if (a[i].equals("--games")) games = a[i + 1];
+        folders();
         final StringBuilder b = new StringBuilder();
-        for (String[] f : Report.device(this, games)) b.append(f[0]).append('\t').append(f[1]).append('\n');
+        for (String[] f : Report.device(this, argGames)) b.append(f[0]).append('\t').append(f[1]).append('\n');
         return b.toString();
     }
 
     /** Menu › System › Report a Problem, and the chooser's hold menu (the front end calls this, with what it knows:
      *  "key\tvalue" lines - the game, where in it, the games found, the snapshot's folder, its versions). */
     public void reportProblem(String info) {
-        final String[] a = getArguments();
-        String games = null, conf = null, log = null;
-        for (int i = 0; i + 1 < a.length; ++i) {
-            if (a[i].equals("--games")) games = a[i + 1];
-            else if (a[i].equals("--conf")) conf = a[i + 1];
-            else if (a[i].equals("--log")) log = a[i + 1];
-        }
-        final Report r = Report.parse(info, games, conf, log, appVersion());
-        runOnUiThread(() -> ReportDialog.show(this, r));
+        folders();
+        final Report r = Report.parse(info, argGames, argConf, argLog, appVersion());
+        runOnUiThread(() -> { if (!isFinishing() && !isDestroyed()) ReportDialog.show(this, r); });
+    }
+
+    /** (getArguments not yet run - never so once the front end is going - worked out now) */
+    private void folders() {
+        if (argGames == null) getArguments();
     }
 
     /** Developer Mode's Export Game State (the front end calls this: "export", then the save's folder, Where Am I,
      *  the screenshot, the versions). */
     public void exportState(String info) {
-        final String[] a = getArguments();
-        String games = null, conf = null, log = null;
-        for (int i = 0; i + 1 < a.length; ++i) {
-            if (a[i].equals("--games")) games = a[i + 1];
-            else if (a[i].equals("--conf")) conf = a[i + 1];
-            else if (a[i].equals("--log")) log = a[i + 1];
-        }
-        final Report r = Report.parse(info, games, conf, log, appVersion());
-        runOnUiThread(() -> ExportDialog.show(this, r));
+        folders();
+        final Report r = Report.parse(info, argGames, argConf, argLog, appVersion());
+        runOnUiThread(() -> { if (!isFinishing() && !isDestroyed()) ExportDialog.show(this, r); });
     }
 
     /** The Journal list's Documents: a game's PDF (its device path), a page at a time (the front end calls this). */
@@ -331,7 +334,7 @@ public class GoldBoxActivity extends SDLActivity {
     /**
      * The camera cutout's / notch's safe margins - left, top, right, bottom in
      * pixels (0s without one). The front end asks about once a second and
-     * keeps the game, the on-screen buttons and the Companion out of them
+     * keeps the game, the on-screen buttons and the Enhanced Map/Party Display out of them
      * (Tom's Pixel 10a, 2026-11-23: the cutout sat in the top centre of the
      * game in portrait). SDL draws into the cutout's edge (SHORT_EDGES), so
      * these are in the same pixels as its surface.
@@ -369,6 +372,13 @@ public class GoldBoxActivity extends SDLActivity {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
         finish();
+    }
+
+    /** Android short of memory: the PDF viewer's pages ahead let go (the code review's m17). */
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (shell != null) shell.pdf().trim(level);
     }
 
     @Override

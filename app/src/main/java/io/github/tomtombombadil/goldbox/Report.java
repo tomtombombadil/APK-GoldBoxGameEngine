@@ -214,28 +214,61 @@ final class Report {
     File makeZip(Context c) throws Exception {
         final File dir = ReportProvider.folder(c);
         final File[] old = dir.listFiles();
-        if (old != null) for (File f : old) f.delete();       // (an earlier report's - mailed or not, it's done)
-        final String stamp = new SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(new Date());
+        // (an earlier report's kept a day: an email app may read its attachment only when the mail goes - the code
+        // review's m6; to the second, so two reports never share a name)
+        final long day = System.currentTimeMillis() - 24L * 3600 * 1000;
+        if (old != null) for (File f : old) if (f.lastModified() < day) f.delete();
+        final String stamp = new SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.US).format(new Date());
         final File zip = new File(dir, (export ? "GoldBox-State-" : "GoldBox-Report-") + stamp + ".zip");
-        try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(zip))) {
-            put(z, "REPORT.TXT", reportText().getBytes(StandardCharsets.UTF_8));
-            put(z, "DEVICE.TXT", deviceText(c).getBytes(StandardCharsets.UTF_8));
-            for (String[] f : files()) {
-                final File src = new File(f[0]);
-                z.putNextEntry(new ZipEntry(f[1]));
-                if (f[1].equals("log.txt") && src.length() > 2_000_000) {
-                    z.write(tail(src, 2_000_000));                   // (a very long log: its end, as sendlogs.sh)
-                } else {
-                    try (InputStream in = new FileInputStream(src)) {
-                        final byte[] buf = new byte[16384];
-                        for (int n; (n = in.read(buf)) > 0;) z.write(buf, 0, n);
+        // (the report's save emptied whatever happens - a zip that failed had left it behind: the code review's m5)
+        boolean made = false;
+        try {
+            try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(zip))) {
+                put(z, "REPORT.TXT", reportText().getBytes(StandardCharsets.UTF_8));
+                put(z, "DEVICE.TXT", scrub(deviceText(c)).getBytes(StandardCharsets.UTF_8));
+                for (String[] f : files()) {
+                    final File src = new File(f[0]);
+                    z.putNextEntry(new ZipEntry(f[1]));
+                    if (text(f[1])) {
+                        // (a text file: its paths as the player sees them - no folder names of the player's own in what
+                        // is sent, so "no personal information" holds: the code review's m9; a very long log: its
+                        // end, as sendlogs.sh)
+                        z.write(scrub(new String(tail(src, 2_000_000), StandardCharsets.UTF_8)).getBytes(StandardCharsets.UTF_8));
+                    } else {
+                        try (InputStream in = new FileInputStream(src)) {
+                            final byte[] buf = new byte[16384];
+                            for (int n; (n = in.read(buf)) > 0;) z.write(buf, 0, n);
+                        }
                     }
+                    z.closeEntry();
                 }
-                z.closeEntry();
             }
+            made = true;
+        } finally {
+            clearSave();
+            if (!made) zip.delete();
         }
-        clearSave();
         return zip;
+    }
+
+    /** The zip's text files (the log, settings, the engine's notes) - not the save's files or the screenshot. */
+    private static boolean text(String name) {
+        return !name.startsWith("save/") && (name.equals("log.txt") || name.equals("settings.cfg")
+                || name.toUpperCase(Locale.ROOT).endsWith(".TXT"));
+    }
+
+    /** The folders' own paths named for what they are: the games folder, the settings' and the log's, the device's
+     *  storage - the rest of a path (a game's folder, a file) kept, as it helps. */
+    String scrub(String t) {
+        final String[][] names = {
+                {gamesDir, "[games folder]"},
+                {confDir, "[settings folder]"},
+                {logFile != null ? new File(logFile).getParent() : null, "[log folder]"},
+                {android.os.Environment.getExternalStorageDirectory().getPath(), "[internal storage]"}};
+        for (String[] n : names)
+            if (n[0] != null && n[0].length() > 1) t = t.replace(n[0], n[1]);
+        // (an SD card's own name: /storage/XXXX-XXXX)
+        return t.replaceAll("/storage/[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}", "[SD card]");
     }
 
     void clearSave() {
@@ -252,11 +285,13 @@ final class Report {
 
     private static byte[] tail(File f, int max) throws Exception {
         try (RandomAccessFile r = new RandomAccessFile(f, "r")) {
-            final long from = Math.max(0, r.length() - max);
-            final byte[] b = new byte[(int) (r.length() - from)];
+            // (the length read once: the game may be writing the log meanwhile - the code review's m7)
+            final long len = r.length(), from = Math.max(0, len - max);
+            final byte[] b = new byte[(int) (len - from)];
             r.seek(from);
-            r.readFully(b);
-            return b;
+            int got = 0;
+            for (int n; got < b.length && (n = r.read(b, got, b.length - got)) > 0; ) got += n;
+            return got == b.length ? b : Arrays.copyOf(b, got);     // (a log cut short meanwhile: what there was)
         }
     }
 
@@ -311,7 +346,11 @@ final class Report {
         }
         // (nothing to send it with: the zip where the player's files are)
         try {
-            final File where = gamesDir != null ? new File(gamesDir).getParentFile() : null;
+            // (the player's GoldBox folder: the games folder itself - Documents › GoldBox, a picked one - or, where the
+            // games are in its "games" folder (the app's own, a folder set up before 0.21), the folder holding that;
+            // it had always gone one up, into Documents: the code review's m8)
+            File where = gamesDir != null ? new File(gamesDir) : null;
+            if (where != null && where.getName().equalsIgnoreCase("games")) where = where.getParentFile();
             if (where == null) throw new Exception();
             final File out = new File(where, zip.getName());
             try (InputStream in = new FileInputStream(zip); FileOutputStream o = new FileOutputStream(out)) {

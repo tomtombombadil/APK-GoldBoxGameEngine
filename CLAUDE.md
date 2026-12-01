@@ -571,6 +571,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 
 ## Checking work
 - Build: `./gradlew assembleDebug` (CI also assembleRelease).
+- **Lint fails a build** (0.35.1, the code review's m20): CI runs `lintGithubDebug`; `app/lint-baseline.xml` holds what
+  was there then (work it off, never add to it to get past a new finding), `app/lint.xml` leaves SDL's Java out.
+  Code names with "Companion" (`toggleCompanion`, `onShellCompanion` - the front end's JNI call) stay, as the PM
+  repo's rule; comments and documents say "the Enhanced Map/Party Display".
 - **The Android emulator runs here** with software emulation (no KVM):
   `ANDROID_I_WANT_MY_TCG=yes emulator -avd <x86_64 image> -accel off -no-window`
   - an Android 11 image boots in ~5 minutes; each `adb shell input tap`

@@ -75,6 +75,7 @@ final class ExportDialog {
                 }
                 final File z = zip;
                 a.runOnUiThread(() -> {
+                    if (a.isFinishing() || a.isDestroyed()) return;     // (the app gone meanwhile)
                     d.dismiss();
                     final String say = z == null ? "The game state couldn't be put together (the app's storage may be full)."
                             : r.send(a, z);

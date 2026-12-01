@@ -59,6 +59,7 @@ final class Shortcuts {
      * An adaptive icon from the game's picture: its middle, square, filling the 108dp layer (the launcher's mask
      * shows the inner 72dp); no picture - the app's own icon.
      */
+    @android.annotation.TargetApi(26)   // (add() alone calls it, on Android 8+ - lint's NewApi)
     private static Icon icon(Context c, Bitmap art) {
         if (art == null || art.isRecycled() || art.getWidth() < 8 || art.getHeight() < 8)
             return Icon.createWithResource(c, R.drawable.ic_launcher);

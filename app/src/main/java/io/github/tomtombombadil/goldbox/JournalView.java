@@ -361,7 +361,7 @@ final class JournalView extends FrameLayout {
         final String f = font >= 0 && font < FONTS.length ? FONTS[font] : FONTS[0];
         if (f == null) return Typeface.create("sans-serif", Typeface.NORMAL);
         try {
-            return Typeface.createFromAsset(getContext().getAssets(), f);
+            return Screens.font(getContext(), f);
         } catch (RuntimeException e) {
             return Typeface.SERIF;
         }

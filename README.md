@@ -31,10 +31,10 @@ The game's own picture is shown as "Game Displayed Here", and the Enhanced Map/P
 ### Phone
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="640" alt="Playing, phone held sideways: the game, the Companion's map and the controls">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="640" alt="Playing, phone held sideways: the game, the Enhanced Map/Party Display's map and the controls">
 </p>
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Playing, phone held upright: the game, the Companion's map and party, the controls">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Playing, phone held upright: the game, the Enhanced Map/Party Display's map and party, the controls">
   &nbsp;&nbsp;&nbsp;
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="The game chooser on a phone: one game at a time, Continue from Last Save and Play">
   &nbsp;&nbsp;&nbsp;
@@ -44,7 +44,7 @@ The game's own picture is shown as "Game Displayed Here", and the Enhanced Map/P
 ### Tablet
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/tenInchScreenshots/1.png" width="640" alt="Playing on a tablet held sideways: the game, the Companion's map and party, the controls">
+  <img src="fastlane/metadata/android/en-US/images/tenInchScreenshots/1.png" width="640" alt="Playing on a tablet held sideways: the game, the Enhanced Map/Party Display's map and party, the controls">
 </p>
 <p>
   <img src="fastlane/metadata/android/en-US/images/tenInchScreenshots/2.png" width="200" alt="The game chooser on a tablet: all nine games at once">

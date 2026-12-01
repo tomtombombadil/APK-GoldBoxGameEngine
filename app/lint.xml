@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SDL's own Java (../SDL, used as SDL ships it - CLAUDE.md "The repos") is not ours to change: lint looks at the
+     app's code only. (Its findings in a baseline also broke the release build's lint: paths outside the module.) -->
+<lint>
+    <issue id="all">
+        <ignore regexp=".*/SDL/android-project/.*" />
+    </issue>
+</lint>

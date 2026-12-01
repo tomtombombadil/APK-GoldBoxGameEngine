@@ -22,18 +22,18 @@ import java.util.Collections;
 /**
  * The app's own controls round the game (Tom, 2026-11-24, the redesign - CLAUDE.md
  * "The redesign"): Android's views over SDL's surface. The front end draws the game
- * and the Companion's pictures in the rectangles this gives it (GoldBoxActivity.
+ * and the Enhanced Map/Party Display's pictures in the rectangles this gives it (GoldBoxActivity.
  * nativeLayout; the front end's src/shell.*); everything else here is the app's.
  *
  * - The pad: 8 ways (the corners only in a fight), OK in its centre, Back, a pin.
- * - The Companion: the front end's pictures in the room given; a tap flips the map
+ * - The Enhanced Map/Party Display: the front end's pictures in the room given; a tap flips the map
  *   and the party when only one fits; a pin.
- * - Handles on the edges: left - the menu, right - the Companion, bottom - the pad.
+ * - Handles on the edges: left - the menu, right - the Enhanced Map/Party Display, bottom - the pad.
  *   (Android's own Back / Home gestures own the edges: the handles are where a
  *   swipe is ours - setSystemGestureExclusionRects - and a tap does as well.)
  * - Defaults by the device's shape and how it is held: a phone (16:9 and wider)
- *   sideways has the game at the left and a column beside it - the Companion over
- *   the pad; upright, and a tablet upright: the game, the Companion, the pad at the
+ *   sideways has the game at the left and a column beside it - the Enhanced Map/Party Display over
+ *   the pad; upright, and a tablet upright: the game, the Enhanced Map/Party Display, the pad at the
  *   foot; a tablet (near 4:3) sideways: the game alone, the rest on demand.
  * - Pinned: out until unpinned, and remembered (for this shape and way of holding).
  *   Unpinned: swiped back, or put away by a touch on the game.
@@ -72,14 +72,14 @@ final class Shell {
     private String key = "";
     private boolean compOut, padOut, compPin, padPin;
     private float padScale = 1f;            // Controls - Button Size (the front end's setting)
-    private CompLayout.Result lay;          // the Companion's layout, as relayout last chose it
+    private CompLayout.Result lay;          // the Enhanced Map/Party Display's layout, as relayout last chose it
     private final CompLayout.Content content = new CompLayout.Content();   // what its pictures hold (channel 4)
     private boolean compChecked;            // (its first-time default for this shape: put away when too small)
     private int[] sentPics = new int[0];
     private int compView = 1;               // 1: the map (a fight: the battlefield), 2: the party
     private final int[] sent = new int[9];
     private boolean sentAny = false;
-    private boolean column = false;         // sideways: the Companion and the pad in a column beside the game
+    private boolean column = false;         // sideways: the Enhanced Map/Party Display and the pad in a column beside the game
 
     Shell(GoldBoxActivity a) {
         act = a;
@@ -158,7 +158,7 @@ final class Shell {
     }
 
     /**
-     * What the Companion's pictures hold ("comp\t<map rows>\t<members>\t<pitch>\t<fight>\t<key>"): their rows in use;
+     * What the Enhanced Map/Party Display's pictures hold ("comp\t<map rows>\t<members>\t<pitch>\t<fight>\t<key>"): their rows in use;
      * key 1: the map has a cluebook key (the strip's legend button - Tom, 2026-11-29).
      */
     private void companion(String s) {
@@ -223,7 +223,7 @@ final class Shell {
         relayout(true);
     }
 
-    /** Y on a controller: the Companion out / away. */
+    /** Y on a controller: the Enhanced Map/Party Display out / away. */
     void toggleCompanion() {
         compOut = !compOut;
         if (compPin) prefs.edit().putBoolean("comp_" + key, compOut).apply();
@@ -401,11 +401,11 @@ final class Shell {
             final int gh = Math.min(area.width() * 3 / 4, area.height());
             game.set(area.left, area.top, area.left + gh * 4 / 3, area.top + gh);
             if (phone) {
-                // (a phone upright: the pad across the foot, its keys at the hand's side; the Companion between)
+                // (a phone upright: the pad across the foot, its keys at the hand's side; the Enhanced Map/Party Display between)
                 if (showPad) pr.set(area.left, area.bottom - padH, area.right, area.bottom);
                 if (showComp) cr.set(area.left, game.bottom + m, area.right, (showPad ? pr.top : area.bottom) - m);
             } else {
-                // (a tablet upright: the pad in the hand's corner, the Companion opposite it - the room's full
+                // (a tablet upright: the pad in the hand's corner, the Enhanced Map/Party Display opposite it - the room's full
                 // height, larger)
                 if (showPad) {
                     final int pw = Math.min(padW, area.width() / 2);
@@ -422,7 +422,7 @@ final class Shell {
         }
         if (cr.height() < 64 * dp || cr.width() < 64 * dp) cr.setEmpty();
 
-        // The Companion: its rooms (the screen less the game and the pad) to CompLayout, which picks by rule - never by
+        // The Enhanced Map/Party Display: its rooms (the screen less the game and the pad) to CompLayout, which picks by rule - never by
         // device (Tom, 2026-11-25 evening) - the pictures' places and its strip's
         lay = null;
         if (!cr.isEmpty()) {
@@ -464,7 +464,7 @@ final class Shell {
                     lay = l0;
                 }
             }
-            // (a room too small for a picture worth seeing: the Companion starts put away there - once, its own default)
+            // (a room too small for a picture worth seeing: the Enhanced Map/Party Display starts put away there - once, its own default)
             if (lay != null && lay.scale * CompLayout.SW < 150 * dp && !prefs.contains("comp_" + key) && !compChecked) {
                 compChecked = true;
                 compOut = false;
@@ -500,8 +500,8 @@ final class Shell {
         comp.invalidate();
         pad.invalidate();
 
-        // The handles: where a swipe is ours. The menu's and the Companion's at the hand's edge, together (Tom,
-        // 2026-11-25: the menu's had blended into the game's frame at the other side); with the Companion out
+        // The handles: where a swipe is ours. The menu's and the Enhanced Map/Party Display's at the hand's edge, together (Tom,
+        // 2026-11-25: the menu's had blended into the game's frame at the other side); with the Enhanced Map/Party Display out
         // the menu is its strip's button.
         final int hw = Math.round(20 * dp), hl = Math.round(96 * dp), hg = Math.round(14 * dp);
         final int edgeX = left ? area.left : area.right - hw;
@@ -520,7 +520,7 @@ final class Shell {
         hMenu.invalidate();
         hComp.invalidate();
         if (state != PAGES && pr.isEmpty() && !controller) {
-            // (where the controls will come out: the hand's side - sideways under the Companion's column, upright
+            // (where the controls will come out: the hand's side - sideways under the Enhanced Map/Party Display's column, upright
             // the hand's corner; Tom, 2026-11-24: "not centered")
             int bx;
             if (land && !cr.isEmpty()) bx = cr.left + (cr.width() - hl) / 2;
@@ -531,7 +531,7 @@ final class Shell {
             place(hPad, 0, 0, 0, 0);
         }
 
-        // The front end: the game's place, the Companion's box (view 4: each picture where the app put it)
+        // The front end: the game's place, the Enhanced Map/Party Display's box (view 4: each picture where the app put it)
         final int[] pics = new int[lay == null ? 0 : lay.pics.length * 7];
         for (int i = 0; lay != null && i < lay.pics.length; ++i) {
             final CompLayout.Pic q = lay.pics[i];
@@ -805,7 +805,7 @@ final class Shell {
     }
 
     /**
-     * Over the Companion's pictures (the front end draws them under this, in the room left of its strip). Its
+     * Over the Enhanced Map/Party Display's pictures (the front end draws them under this, in the room left of its strip). Its
      * strip at the outer edge: the pin (subdued), the swap arrow (Tom: "a left/right arrow ... would swap the
      * controls / companion area to the opposite side"), and on a phone held sideways the map / party words
      * turned along it; on a tablet those words stand above the picture. A tap on the picture flips the map and
@@ -925,7 +925,7 @@ final class Shell {
 
     /**
      * The pad: 8 ways (corners in a fight), OK in the middle; beside the keys a column of small buttons - the
-     * pin, Back, put away (and the swap arrow when no Companion is out). No drag bar (Tom, 2026-11-24): the keys
+     * pin, Back, put away (and the swap arrow when no Enhanced Map/Party Display is out). No drag bar (Tom, 2026-11-24): the keys
      * larger; a swipe still puts it away.
      */
     final class PadView extends View {

@@ -51,7 +51,8 @@ final class PdfView extends FrameLayout {
     private PdfRenderer renderer;           // (the worker's)
     private ParcelFileDescriptor fd;
     private int at = -1;
-    private int generation;                 // (a newer open or turn: an older render is dropped)
+    // (a newer open or turn: an older render is dropped - read by the worker too, so atomic: code review M2)
+    private final java.util.concurrent.atomic.AtomicInteger generation = new java.util.concurrent.atomic.AtomicInteger();
     private JournalView.ZoomImage zoom;
     private Bitmap shown;
 
@@ -59,6 +60,10 @@ final class PdfView extends FrameLayout {
         super(c);
         dp = c.getResources().getDisplayMetrics().density;
         prefs = c.getSharedPreferences("pdf", Context.MODE_PRIVATE);
+        cache = new android.util.LruCache<Integer, Bitmap>(budget(c)) {
+            @Override
+            protected int sizeOf(Integer k, Bitmap b) { return Math.max(1, b.getByteCount() / 1024); }
+        };
         setVisibility(GONE);
         setBackgroundColor(0xFF060A18);
         setClickable(true);
@@ -189,27 +194,39 @@ final class PdfView extends FrameLayout {
     // ---- The pages in memory (Tom: "there should be plenty of memory to load the whole PDF into memory for
     // quick paging"): each PDF page rendered once, whole, kept while there's room; the screens either side
     // rendered ahead while one is read ----
-    private final android.util.LruCache<Integer, Bitmap> cache = new android.util.LruCache<Integer, Bitmap>(budget()) {
-        @Override
-        protected int sizeOf(Integer k, Bitmap b) { return Math.max(1, b.getByteCount() / 1024); }
-    };
-    private float renderH;                      // (a page's height in pixels: 1.5 times the room's)
+    private final android.util.LruCache<Integer, Bitmap> cache;
+    private float renderH;                      // (a page's height in pixels: 1.5 times the room's - the UI thread's;
+                                                //  each task takes its own copy)
 
-    private static int budget() {
-        // (kilobytes: Android 8+ keeps bitmaps outside the app's heap - a generous share there; before, a quarter
-        // of the heap)
+    private static int budget(Context c) {
+        // (kilobytes: Android 8+ keeps bitmaps outside the app's heap - a generous share there, but by the device's
+        // memory: a sixteenth of it, at most 256 MB (a 3 GB Tab S2: about 190 MB), so Android never has to end the
+        // app - and an unsaved game - to make room: the code review's m17. Before 8, or a low-memory device, a
+        // quarter of the heap)
         final long heap = Runtime.getRuntime().maxMemory() / 1024;
-        return (int) (android.os.Build.VERSION.SDK_INT >= 26 ? Math.max(heap / 2, 256 * 1024) : heap / 4);
+        final android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+        if (android.os.Build.VERSION.SDK_INT < 26 || am == null || am.isLowRamDevice()) return (int) (heap / 4);
+        final android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+        am.getMemoryInfo(mi);
+        final long share = mi.totalMem / 1024 / 16;
+        return (int) Math.max(heap / 4, Math.min(256L * 1024, share));
+    }
+
+    /** Android short of memory (GoldBoxActivity.onTrimMemory): the pages not on screen let go - they render again. */
+    void trim(int level) {
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) worker.execute(cache::evictAll);
+        else if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_MODERATE)
+            worker.execute(() -> cache.trimToSize(cache.maxSize() / 2));
     }
 
     /** The PDF page, rendered whole (on the worker). */
-    private Bitmap page(int i) {
+    private Bitmap page(int i, float height) {
         Bitmap b = cache.get(i);
         if (b != null) return b;
         final PdfRenderer.Page p = renderer.openPage(i);
         try {
             final float pw = p.getWidth(), ph = p.getHeight();
-            float s = renderH / ph;
+            float s = height / ph;
             if (pw * s * ph * s > 16e6f) s = (float) Math.sqrt(16e6f / (pw * ph));
             b = Bitmap.createBitmap(Math.max(1, Math.round(pw * s)), Math.max(1, Math.round(ph * s)), Bitmap.Config.ARGB_8888);
             b.eraseColor(Color.WHITE);
@@ -224,13 +241,13 @@ final class PdfView extends FrameLayout {
     }
 
     /** A screen's picture: its page, or its two side by side (on the worker; a copy - the cache's stay its own). */
-    private Bitmap compose(int[] screen) {
+    private Bitmap compose(int[] screen, float height) {
         final Bitmap[] src = new Bitmap[screen.length];
         final android.graphics.Rect[] part = new android.graphics.Rect[screen.length];
         int w = 0, h = 0;
         for (int k = 0; k < screen.length; ++k) {
             final int[] bp = book.get(screen[k]);
-            src[k] = page(bp[0]);
+            src[k] = page(bp[0], height);
             final int sw = src[k].getWidth(), sh = src[k].getHeight();
             part[k] = bp[1] < 0 ? new android.graphics.Rect(0, 0, sw, sh)
                     : bp[1] == 0 ? new android.graphics.Rect(0, 0, sw / 2, sh) : new android.graphics.Rect(sw / 2, 0, sw, sh);
@@ -270,7 +287,7 @@ final class PdfView extends FrameLayout {
         setVisibility(VISIBLE);
         bringToFront();
         busy.setVisibility(VISIBLE);
-        final int gen = ++generation;
+        final int gen = generation.incrementAndGet();
         worker.execute(() -> {
             float[] a = null;
             try {
@@ -287,7 +304,7 @@ final class PdfView extends FrameLayout {
             }
             final float[] got = a;
             ui.post(() -> {
-                if (gen != generation) return;
+                if (gen != generation.get()) return;
                 if (got == null || got.length == 0) {
                     busy.setVisibility(GONE);
                     count.setText(got == null ? "This PDF can't be opened here." : "No pages");
@@ -308,9 +325,10 @@ final class PdfView extends FrameLayout {
         final float h = 1.5f * H;
         if (Math.abs(h - renderH) > 1f) {
             // (another size: the pages rendered again for it)
+            // (queued ahead of the screen's render below on the one worker, so it always runs - it had been skipped
+            // when show() moved the generation on before the worker got to it: the code review's M2)
             renderH = h;
-            final int gen = generation;
-            worker.execute(() -> { if (gen == generation) cache.evictAll(); });
+            worker.execute(cache::evictAll);
         }
         makeScreens();
         show(screenOf(bookPage));
@@ -328,7 +346,7 @@ final class PdfView extends FrameLayout {
 
     /** Closes it (the Journal list under it again). */
     void close() {
-        ++generation;
+        generation.incrementAndGet();
         if (up && at >= 0 && at < screens.size()) prefs.edit().putInt(path + "#b", screens.get(at)[0]).apply();
         up = false;
         setVisibility(GONE);
@@ -376,12 +394,13 @@ final class PdfView extends FrameLayout {
         boolean ready = true;
         for (int b : sc) ready &= cache.get(book.get(b)[0]) != null;
         if (!ready) busy.setVisibility(VISIBLE);
-        final int gen = ++generation;
+        final int gen = generation.incrementAndGet();
+        final float height = renderH;
         worker.execute(() -> {
-            if (gen != generation) return;      // (turned on already: this one's never seen)
+            if (gen != generation.get()) return;      // (turned on already: this one's never seen)
             Bitmap b = null;
             try {
-                b = compose(sc);
+                b = compose(sc, height);
             } catch (Exception | OutOfMemoryError e) {
                 if (b != null) b.recycle();
                 b = null;
@@ -389,7 +408,7 @@ final class PdfView extends FrameLayout {
             }
             final Bitmap done = b;
             ui.post(() -> {
-                if (gen != generation || !up) {
+                if (gen != generation.get() || !up) {
                     if (done != null) done.recycle();
                     return;
                 }
@@ -411,9 +430,9 @@ final class PdfView extends FrameLayout {
                 final int j = index + d;
                 if (j < 0 || j >= screens.size()) continue;
                 for (int bp : screens.get(j)) {
-                    if (gen != generation) return;
+                    if (gen != generation.get()) return;
                     try {
-                        page(book.get(bp)[0]);
+                        page(book.get(bp)[0], height);
                     } catch (Exception | OutOfMemoryError e) {
                         return;
                     }

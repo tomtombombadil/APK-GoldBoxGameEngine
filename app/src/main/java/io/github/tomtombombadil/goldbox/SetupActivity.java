@@ -597,8 +597,12 @@ public class SetupActivity extends Activity {
     private static boolean writable(File dir) {
         try {
             final File probe = new File(dir, ".write-test");
-            new FileOutputStream(probe).close();
-            return probe.delete();
+            try {
+                new FileOutputStream(probe).close();
+                return probe.delete();
+            } finally {
+                probe.delete();                 // (never left behind, whatever failed: the code review's m12)
+            }
         } catch (Exception e) {
             return false;
         }
@@ -614,11 +618,19 @@ public class SetupActivity extends Activity {
         if (oldConf != null) {
             final File from = new File(oldConf, "settings.cfg"), to = new File(confDir(this), "settings.cfg");
             if (from.isFile() && !to.exists() && !from.equals(to)) {
+                // (into a temporary name, then renamed: a copy that fails half-way leaves no part-file that would
+                // never be tried again - the code review's m10)
                 to.getParentFile().mkdirs();
-                try (InputStream in = new FileInputStream(from); OutputStream out = new FileOutputStream(to)) {
-                    final byte[] buf = new byte[8192];
-                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
-                } catch (Exception ignored) {
+                final File part = new File(to.getParentFile(), "settings.cfg.part");
+                try {
+                    try (InputStream in = new FileInputStream(from); OutputStream out = new FileOutputStream(part)) {
+                        final byte[] buf = new byte[8192];
+                        for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                    }
+                    if (!part.renameTo(to)) throw new java.io.IOException("couldn't rename " + part);
+                } catch (Exception ex) {
+                    android.util.Log.w("GoldBox", "settings.cfg not brought along: " + ex);
+                    part.delete();
                 }
             }
         }
@@ -719,17 +731,30 @@ public class SetupActivity extends Activity {
         button(col, "Copy Complete. Scan for My Games", true, v -> scan());
     }
 
+    private boolean looking;
+
+    /** The games folder looked through off the UI thread - an SD card's folders can take a while (the code review's
+     *  m11); a second tap meanwhile does nothing. */
     private void scan() {
-        final File games = gamesDir(this);
-        if (countGames(games) == 0) {
-            problem = "No games found in " + shown(games.getPath()) + " yet. Copy each game's whole folder in - the "
-                    + "one with its game files - then try again.";
-            build();
-            scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
-            return;
-        }
-        prefs(this).edit().remove(SETUP).apply();
-        play();
+        if (looking) return;
+        looking = true;
+        new Thread(() -> {
+            final File games = gamesDir(this);
+            final int found = countGames(games);
+            runOnUiThread(() -> {
+                looking = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (found == 0) {
+                    problem = "No games found in " + shown(games.getPath()) + " yet. Copy each game's whole folder in - "
+                            + "the one with its game files - then try again.";
+                    build();
+                    scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+                    return;
+                }
+                prefs(this).edit().remove(SETUP).apply();
+                play();
+            });
+        }, "setup-scan").start();
     }
 
     // ---- Into the game ----------------------------------------------------------

@@ -84,8 +84,14 @@ android {
             outputFileName = "GoldBoxGameEngine-${variant.versionName}${variant.flavorName == 'fdroid' ? '-fdroid' : ''}${variant.buildType.name == 'release' ? '' : '-' + variant.buildType.name}.apk"
         }
     }
+    // (lint's errors fail a build - its NewApi / permission checks matter with minSdk 21; what was there when this was
+    // turned on is in lint-baseline.xml, to be worked off: the code review's m20)
     lint {
-        abortOnError false
+        abortOnError true
+        baseline = file('lint-baseline.xml')
+        lintConfig = file('lint.xml')
+        // (the app's words are English by design, in code - not string resources)
+        disable 'SetTextI18n'
     }
     dependenciesInfo {
         // (F-Droid: no Google-only blob in the APK)

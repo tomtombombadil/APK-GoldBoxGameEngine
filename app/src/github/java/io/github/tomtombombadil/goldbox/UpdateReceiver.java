@@ -15,7 +15,10 @@ public final class UpdateReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent i) {
         final int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            final Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            // (Android 13+: the typed call - the untyped one is deprecated there; the code review's m4)
+            @SuppressWarnings("deprecation")
+            final Intent confirm = android.os.Build.VERSION.SDK_INT >= 33
+                    ? i.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class) : i.getParcelableExtra(Intent.EXTRA_INTENT);
             if (confirm != null) {
                 confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 c.startActivity(confirm);

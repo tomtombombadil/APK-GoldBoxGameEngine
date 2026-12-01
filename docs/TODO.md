@@ -3,8 +3,9 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
-- [ ] **The app's code review (2026-12-01)**: docs/CODE_REVIEW_TODO.md - no critical issues, two major (M1 the
-      Character Editor's name box, M2 a PDF's pages after turning the screen), 21 minor. Nothing fixed until you say.
+- [ ] **0.35.1 (the code review's fixes)**: the next update from the app's own Check for Updates is the updater's real
+      test (its install step moved off the screen's thread). Also: a PDF turned sideways and back - sharp both ways;
+      the Character Editor's name - lower case comes out in capitals, accents and emoji dropped.
 - [ ] **0.31.0's Developer Mode**: seven taps on the version at the menu's foot, then System › Developer - On (in a
       game, exploring), Jump to Map (a map, then drag the gold square, a facing, Jump), the strip's red Jump Here, Doors
       That Move You, a save (it says No Saving In Developer Mode!), Export Game State (your email app), then Off (the

@@ -151,7 +151,7 @@ final class MenuDrawer extends FrameLayout {
 
     private int px(float d) { return Math.round(d * dp); }
 
-    /** The drawer comes from the hand's side (Tom, 2026-11-25: its tab with the Companion's, swapping with it). */
+    /** The drawer comes from the hand's side (Tom, 2026-11-25: its tab with the Enhanced Map/Party Display's, swapping with it). */
     private boolean fromRight() { return !prefs.getBoolean("hand_left", false); }
 
     /** Off the screen: its width toward its own side. */
@@ -536,7 +536,7 @@ final class MenuDrawer extends FrameLayout {
         final String f = v.equals("Journal") ? "fonts/Fondamento-Italic.ttf" : v.equals("Book") ? "fonts/Alegreya-Italic.ttf"
                 : v.equals("Serif") ? "fonts/LiberationSerif-Regular.ttf" : null;
         try {
-            return f == null ? Typeface.create("sans-serif", Typeface.NORMAL) : Typeface.createFromAsset(getContext().getAssets(), f);
+            return f == null ? Typeface.create("sans-serif", Typeface.NORMAL) : Screens.font(getContext(), f);
         } catch (Exception e) {
             return null;
         }
