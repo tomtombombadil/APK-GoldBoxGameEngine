@@ -3,6 +3,24 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.35.0] - 2026-12-01
+
+Built on PM-GoldBoxGameEngine 0.44.1 and the CYD engine 0.258.1.
+
+- **The engine's code review fixes** (engine 0.258.1; PM 0.44.1): a fight menu's words can't run past their buffer
+  when a game's files have been changed (C1); a typed save name has path characters and ones a card can't hold
+  taken out - on Android any character could be typed, so `../X` could have written outside the save folder (M1); an
+  interrupted save is finished properly the next time the game looks at it (M3); a damaged picture can't crash the
+  box art's decoder (M4, m1); a monster change in a fight that finds no memory asks the fight for room, else says so
+  (M2); and the rest of the review's minor fixes. The front end: Clean Up Game Files leaves symbolic links alone
+  (`plat::is_link`; Android's shared storage has none, the app's own folder can) and a failed last write of a save
+  is noticed (`close_ok`).
+- **Stacked AC Bonuses**, a new cheat on the Cheats page (engine 0.258.0, PM 0.44.0): every armour class bonus adds
+  up - a ring of protection over magic armour, a cloak of protection, two rings. Off by default and under Original
+  Games. Nothing of the app's own needed: the drawer shows the front end's line.
+- PM 0.44.0's new Y order (Party > Map > Key > away) is the handhelds'; on Android a controller's Y still asks the
+  app for its Map / Party panel.
+
 ## [0.34.3] - 2026-12-01
 
 Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.

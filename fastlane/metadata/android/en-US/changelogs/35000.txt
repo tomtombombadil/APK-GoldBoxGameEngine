@@ -1,0 +1,1 @@
+A new cheat, Stacked AC Bonuses: every armour class bonus adds up (a ring of protection over magic armour, a cloak, two rings). Many fixes from a review of the game engine: save names can't hold characters that break a save, an interrupted save is finished properly, and damaged game files or pictures can no longer crash the game.

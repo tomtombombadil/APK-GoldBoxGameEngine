@@ -489,6 +489,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   updater reads each note from main, not its tag; the release pages rewritten from main's notes by the Build
   workflow (after each release; `refresh_notes` alone). **A layout change is simulated per device before a release**
   (`CompLayout` runs on its own: a scratch harness with Shell's rooms - the S2, S8+, Pixel 10a, both ways round).
+- **Tom, 2026-12-01 (13:10 - 13:42) - the engine's code review**: the review (engine repo's docs/CODE_REVIEW_TODO.md)
+  covered the engine only - not the PortMaster front end, not this app's Java. Its fixes (engine 0.258.1) reach the
+  app by the pin (PM 0.44.1 took them, with `plat::is_link` / `close_ok`): **built 0.35.0**. A review of this repo's
+  own code was offered (findings first, nothing fixed till Tom says).
 - **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
   app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
   0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).
