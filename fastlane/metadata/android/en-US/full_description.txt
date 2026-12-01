@@ -16,7 +16,7 @@
 <p>This app uses the open-source CYD-Gold-Box-Game-Engine and parts of the PortMaster port for retro handhelds (all by the same author) to build a wonderful Android experience for these classic games.</p>
 <ul>
 <li>Every game's journal, made from your copy's own journal (PDF) and shown when the game mentions an entry</li>
-<li>the Crystal Ball: the area map and the party at a glance beside the game</li>
+<li>the Enhanced Map/Party Display: the area map and the party at a glance beside the game</li>
 <li>Quick Actions, the AD&amp;D 1E rules switches, Game Fixes, optional cheats, the original music</li>
 <li>Controls any way you like: a Bluetooth or USB controller, on-screen buttons, or touch on every screen</li>
 </ul>

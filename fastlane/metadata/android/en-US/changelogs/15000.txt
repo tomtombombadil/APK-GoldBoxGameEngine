@@ -1,1 +1,1 @@
-The Crystal Ball's swap button can now show the map on its own, as large as it fits - handy for reading a cluebook map's numbers on a phone.
+The Enhanced Map/Party Display's swap button can now show the map on its own, as large as it fits - handy for reading a cluebook map's numbers on a phone.

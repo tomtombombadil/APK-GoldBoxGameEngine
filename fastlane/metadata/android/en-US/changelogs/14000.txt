@@ -1,1 +1,1 @@
-The map and party panel is now called the Crystal Ball. Each font in Game Font's list is shown in its own style. The main menu shows help under every line. Clearer lists for Game Sound, Game Font and Button Size. Device Info shows each game's art.
+The map and party panel is now called the Enhanced Map/Party Display. Each font in Game Font's list is shown in its own style. The main menu shows help under every line. Clearer lists for Game Sound, Game Font and Button Size. Device Info shows each game's art.

@@ -1,2 +1,2 @@
-Added the cluebook keys for The Dark Queen of Krynn: when a map has one, a gold star button in the Crystal Ball opens the map's numbered entries, read from your own cluebook. The Blackwater Glade map no longer shows some of the book's text under it.
+Added the cluebook keys for The Dark Queen of Krynn: when a map has one, a gold star button in the Enhanced Map/Party Display opens the map's numbered entries, read from your own cluebook. The Blackwater Glade map no longer shows some of the book's text under it.
 Fixed: after setting up the app for the first time, Back at the game chooser brought the setup screens back instead of closing the app.

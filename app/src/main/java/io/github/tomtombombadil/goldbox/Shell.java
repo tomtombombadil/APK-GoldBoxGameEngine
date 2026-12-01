@@ -89,7 +89,7 @@ final class Shell {
         comp = new CompView(a);
         pad = new PadView(a);
         hMenu = new Handle(a, Handle.RIGHT_EDGE, "MENU");
-        hComp = new Handle(a, Handle.RIGHT_EDGE, "CRYSTAL BALL");
+        hComp = new Handle(a, Handle.RIGHT_EDGE, "MAP / PARTY");
         hPad = new Handle(a, Handle.BOTTOM_EDGE, "CONTROLS");
         root.addView(comp, new FrameLayout.LayoutParams(0, 0));
         root.addView(pad, new FrameLayout.LayoutParams(0, 0));
@@ -301,7 +301,7 @@ final class Shell {
      */
     private boolean leftHand() { return prefs.getBoolean("hand_left", false); }
 
-    /** The Crystal Ball's pictures: 0 as laid out, 1 the map's and the party's places swapped, 2 the map maximised. */
+    /** The Map / Party pictures: 0 as laid out, 1 the map's and the party's places swapped, 2 the map maximised. */
     int picMode() {
         if (!prefs.contains("pic_mode") && prefs.getBoolean("pic_swap", false)) return 1;      // (before 0.15)
         return prefs.getInt("pic_mode", 0);
@@ -723,7 +723,7 @@ final class Shell {
             super(c);
             this.edge = edge;
             this.label = label;
-            setContentDescription(label.equals("MENU") ? "Open the menu" : label.equals("CRYSTAL BALL") ? "Open the Crystal Ball"
+            setContentDescription(label.equals("MENU") ? "Open the menu" : label.equals("MAP / PARTY") ? "Open the map and party"
                     : "Open the controls");
         }
 
@@ -786,7 +786,7 @@ final class Shell {
         void open() {
             performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             if (label.equals("MENU")) buttonTap(START);
-            else if (label.equals("CRYSTAL BALL")) setCompOut(true);
+            else if (label.equals("MAP / PARTY")) setCompOut(true);
             else setPadOut(true);
         }
     }
@@ -807,7 +807,7 @@ final class Shell {
 
         CompView(Context c) {
             super(c);
-            setContentDescription("Crystal Ball: the map and the party");
+            setContentDescription("Map / Party: the map and the party");
         }
 
         private float r() { return 13 * dp; }
@@ -871,7 +871,7 @@ final class Shell {
                 case MotionEvent.ACTION_MOVE:
                     if (!moved && Math.abs(e.getX() - downX) > 48 * dp) {
                         moved = true;
-                        if (compPin) Toast.makeText(act, "The Crystal Ball is pinned - tap its pin first", Toast.LENGTH_SHORT).show();
+                        if (compPin) Toast.makeText(act, "Map / Party is pinned - tap its pin first", Toast.LENGTH_SHORT).show();
                         else setCompOut(false);
                     }
                     return true;

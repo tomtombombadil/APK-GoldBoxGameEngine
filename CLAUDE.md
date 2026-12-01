@@ -41,17 +41,17 @@ The player brings their own game files.
 Mockups (approved, "I like your mockups and suggestions"; button layouts to be cleaned up later):
 https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion made with them.
 - **Android's own UI for everything but the game**: the app's views (Roboto, Material 3 look: navy #0B1024,
-  surfaces #141B36, gold #E8B840, cream #F0E6C8) round SDL's picture; SDL draws the game and the Crystal Ball's
+  surfaces #141B36, gold #E8B840, cream #F0E6C8) round SDL's picture; SDL draws the game and the Enhanced Map/Party Display's
   pictures only. Built in stages (`docs/TODO.md` "Redesign").
-- **Swipe-outs** - the hand's side: the menu drawer and the Crystal Ball (2026-11-25; the menu had been at the left); bottom: the controls (8-way pad - diagonals -
+- **Swipe-outs** - the hand's side: the menu drawer and the Enhanced Map/Party Display (2026-11-25; the menu had been at the left); bottom: the controls (8-way pad - diagonals -
   with OK in its centre, Back; no menu button on the pad: the menu is its tab). The right and bottom ones have a
   **pin**: pinned they stay out (and are remembered); unpinned they can be swiped back (and close when the game
   is touched). Each opens from a **handle** on its edge (system Back / Home gestures own the edges:
   `setSystemGestureExclusionRects`, ~200dp an edge). Opening one makes the game smaller to make room.
 - **Default layouts by aspect ratio and orientation** - phone (16:9 or wider) landscape: the game at the left,
-  beside it a column: **the Crystal Ball's map at the top - a tap flips it to the party and back - and the
-  controls under it** (Tom, 2026-11-24, taking the trade-off: the controls in place of the Crystal Ball's party
-  rather than a tray that shrinks the game). Phone portrait: the game, the Crystal Ball under it, the controls at
+  beside it a column: **the Enhanced Map/Party Display's map at the top - a tap flips it to the party and back - and the
+  controls under it** (Tom, 2026-11-24, taking the trade-off: the controls in place of the Enhanced Map/Party Display's party
+  rather than a tray that shrinks the game). Phone portrait: the game, the Enhanced Map/Party Display under it, the controls at
   the bottom. Tablet (near 4:3) landscape: the game maximised, everything swiped out on demand (a 16:10 tablet: as the phone's). Tablet
   portrait: as the phone's.
 - **Audio**: each volume a slider, - and + buttons and a mute button. The Display menu goes away in favour of
@@ -59,15 +59,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Game chooser**: art shaped for the device (upright box art on a phone held upright, wide art sideways); a
   tablet shows all nine games at once.
 - **Tom's review of 0.5.0 (2026-11-24)**:
-  - **Handedness** (as the CYD's): one setting, the swap arrow (the Crystal Ball's strip, under its pin; on the pad when
-    no Crystal Ball is out). Sideways: the Crystal Ball's column - the Crystal Ball over the pad - at the hand's side, the
+  - **Handedness** (as the CYD's): one setting, the swap arrow (the Enhanced Map/Party Display's strip, under its pin; on the pad when
+    no Enhanced Map/Party Display is out). Sideways: the Enhanced Map/Party Display's column - the Enhanced Map/Party Display over the pad - at the hand's side, the
     game opposite. Upright: the pad's keys at the hand's side (a phone: the pad across the foot, its small buttons
-    mirrored); **a tablet upright: the pad in the hand's corner, the Crystal Ball opposite it, the room's full height
+    mirrored); **a tablet upright: the pad in the hand's corner, the Enhanced Map/Party Display opposite it, the room's full height
     and larger**.
   - **The pad**: no drag bar (a swipe still puts it away); keys larger, toward the game; beside them a column -
     the pin, Back under it, a down arrow under that which puts the controls away. **Pins subdued** (a faint ring,
     gold when pinned).
-  - **The Crystal Ball's strip** at its outer edge (pin, swap arrow) clear of the phone's rounded corners (the
+  - **The Enhanced Map/Party Display's strip** at its outer edge (pin, swap arrow) clear of the phone's rounded corners (the
     pin had gone off the corner); "tap for the party / map": turned along the strip on a phone, above the picture
     on a tablet - never where it seems the pad's.
   - **The controls' handle** (put away) sits where they come out - the hand's side - not centred.
@@ -88,12 +88,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     made, Tom to choose (docs/TODO.md).
   - **The menu**: titled **"Gold Box Game Engine"** on its top page (as the chooser's bar - every place the app
     names itself says it in full); Rescan / Clean Up under System (Android only; a handheld keeps them on top).
-  - **The menu's tab at the hand's side** with the Crystal Ball's - stacked, the menu's first - in navy with a gold
-    edge and gold words (not see-through: it had blended into the game's frame); with the Crystal Ball out, a menu
+  - **The menu's tab at the hand's side** with the Enhanced Map/Party Display's - stacked, the menu's first - in navy with a gold
+    edge and gold words (not see-through: it had blended into the game's frame); with the Enhanced Map/Party Display out, a menu
     button in its strip (under the swap arrow; on a phone sideways, where the turned "tap for the party" words
     would then not fit along the strip, the menu button goes to the bottom of the pad's column instead). The drawer slides in from that side. All of it swaps sides with
     the swap arrow.
-  - **The Crystal Ball is smart**: sideways in the column the map as wide as the column at the top, the party right under
+  - **The Enhanced Map/Party Display is smart**: sideways in the column the map as wide as the column at the top, the party right under
     it, as wide as the map, its members' rows only (the empty rows cut, never shrunk and centred) when there's
     room (three quarters of the map's height: the front end's view 3) - no tap then; only when
     both don't fit, one with the tap. **Never shrink the map to fit the party.** **The column's width is the same
@@ -105,13 +105,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     to fit; it opens fitted whole (no zoom to width on a tablet). **A text entry**: Android's type in a
     scrolling pop-up, not the game's pixel font (that stays for PortMaster); a setting for the journal's font,
     with an open-source font like the printed journal's.
-  - **The Crystal Ball fills its room, intelligently, on every device**: the map and the party as large as they
+  - **The Enhanced Map/Party Display fills its room, intelligently, on every device**: the map and the party as large as they
     fit without taking from the game or the pad; the strip's buttons (pin, swap, menu) down the side or across
     the top / bottom - whichever leaves more room; the party may go above the controls, beside them, or in two
     columns (the S2 upright) - try layouts and pick per room. **Upright on every device: map and party side by
     side, the controls at the foot**; when they don't fit, the tap toggle. **Keep the phone-sideways tap toggle.**
     Tom: "It needs to be just right or the app will look really bad."
-  - **The Crystal Ball's layout, by rule, never by device** (Tom, 2026-11-25 evening: "I can't test this on every
+  - **The Enhanced Map/Party Display's layout, by rule, never by device** (Tom, 2026-11-25 evening: "I can't test this on every
     device ... the layout needs to be smart about it by design/logic"): from the room it has (the screen less the game
     and the pad), candidates - the strip down the outer side or across the edge away from the game; map and party
     stacked, side by side, the party in two columns, or each in a room of its own (different sizes); one picture with
@@ -127,7 +127,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     list was cut off); built: the app's, front end's and engine's versions and repos, MIT, credits.
   - **Built as** (0.8.0): `CompLayout` (plain Java, the rules above; the front end draws each picture where the app
     says - view 4, `nativePictures`; channel 4 says what the pictures hold); `JournalView` (channel 5; fonts in
-    `assets/fonts` with their OFL texts). Under 150dp a picture, the Crystal Ball starts put away (its own default).
+    `assets/fonts` with their OFL texts). Under 150dp a picture, the Enhanced Map/Party Display starts put away (its own default).
 - **Tom, 2026-11-26 evening** (what's next):
   - **The Steam journals' OCR misreadings are corrected** ("That's important!"): the Steam PDFs' own text layers
     misread the scans ("~i INTRODUCTION ~", "part}'1"); the engine corrects them by a table per journal.
@@ -161,7 +161,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **Sideways: two pages side by side as an open book; upright: one page** (as now). The cover alone even sideways,
   then the pages paired as a book's. **A scan whose first PDF page is the cover front and back as one spread**
   (the back cover shown first): detected and put right. **The chooser's tiles appear sooner** after the app opens.
-  **The Crystal Ball's maps from the Cluebooks' maps** - accurate, with their legends' markers (special events, items,
+  **The Enhanced Map/Party Display's maps from the Cluebooks' maps** - accurate, with their legends' markers (special events, items,
   places); an engine change (CYD, PortMaster, Android). Its flaws seen: secret doors that aren't.
   **Built** (0.9.3): `PdfView.makeBook` (a first page that is a spread: its right half first, its left last) and
   `makeScreens` (sideways two book pages a screen, the cover / a wide page alone); pages rendered whole once into an
@@ -178,13 +178,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   games/_CYD/GAMES.TXT (the top folders it saw, each game: folder, data_dir, game, hlib, files); a start reads it
   when the top folders' names are the same and each data_dir exists, else scans.
 - **Tom, 2026-11-27 (17:00)**: the cluebook work goes on - examine the maps, develop, implement and test. **The
-  cluebooks name the areas**: the Crystal Ball's maps get those names (long wanted). **GameBanshee's maps** to compare
+  cluebooks name the areas**: the Enhanced Map/Party Display's maps get those names (long wanted). **GameBanshee's maps** to compare
   against, for the markers and symbols. The checker: the engine repo's `tools/cluebook` (its docs/TODO.md).
-- **Tom, 2026-11-27 (17:39)**: **both map kinds** - a toggle in the Enhancements menu: on, the Crystal Ball shows the
+- **Tom, 2026-11-27 (17:39)**: **both map kinds** - a toggle in the Enhancements menu: on, the Enhanced Map/Party Display shows the
   **cluebook's own map picture** (from the player's PDF) **with the party's arrow placed on it**; off, our own drawn
   map. **PortMaster and Android only** (the CYD's resolution can't). Archways drawn as archways, not doors (he knew;
   "you can pass through unhindered" either way, but shown properly is better). **17:44: doors, archways and
-  entrances to another map / area each drawn differently** on the Crystal Ball's map.
+  entrances to another map / area each drawn differently** on the Enhanced Map/Party Display's map.
 - **Tom, 2026-11-27 (17:54)** - the cluebooks' symbols: **a secret door is a wall line with an S laid over it** (the
   S's upper half one side of the line, its lower half the other) - not a hook or an arch; **an archway is a U turned
   across the wall, bisecting the line** (which way the U opens means nothing - a convention, the same through a
@@ -203,7 +203,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   each serif and the corner** - the opening narrower, so a serif never meets the side wall.
 - **Tom, 2026-11-27 (20:14)**, from the mock-ups: **no legend under the map** - no Locked / Secret / One-way words (the
   symbols say it; gold is every door's colour). **An entrance to another area: the square shaded** (option B), its
-  key word **"Exit"**. **The cluebook's markers**: numbers in their squares; the **key a Crystal Ball view of its own on
+  key word **"Exit"**. **The cluebook's markers**: numbers in their squares; the **key an Enhanced Map/Party Display view of its own on
   a handheld - Map > Key > Party > Map**; on Android **a tap on a marker shows its text, a tap elsewhere on the map
   the whole key**. **The cluebooks' scans curve near the binding** (pages not pressed flat): the map pictures
   **straightened**, the party's arrow placed by the straightened grid. Picture mode with the cluebook's area name
@@ -279,20 +279,22 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
     Medium, Large, Huge). **All help text exported for Tom to review and edit** - `GoldBox-Menu-Help.txt` (an [ID] a
     block: the menu's MItem, RULEn / FIXn / QUICKn the engine's tables); his edited file, uploaded back, goes into the
     code (the engine's tables in the CYD repo).
-  - **(11:56) The name: "Crystal Ball"** - the Crystal Ball's features are **"Crystal Ball Features"**; help text and every
-    document say so in place of "Companion" (all three repos). **Game Font's list: each name drawn in its own font**
+  - **(11:56) The name: "Crystal Ball"** (its features "Crystal Ball Features") in place of "Companion" (all three
+    repos) - **renamed again 2026-11-30 (17:15): "Map / Party" on screen (the tab MAP / PARTY, labels, help), "the
+    Enhanced Map/Party Display" in documents**; every old mention rewritten, CHANGELOG and release notes included (this
+    file's other lines say the new name, whatever the date). **Game Font's list: each name drawn in its own font**
     (pictures made by the scan). Then a release.
   - **(12:02) The menu's help text**: **the main menu shows each line's help under it all the time** (a tap there
     opens another page, so help on a tap was useless - and a controller / Android TV player needs it); **other pages:
     smart** - a page whose lines and help all fit shows every help line; a longer one shows a line's help when it is
     highlighted or tapped.
-  - **(12:39) The cluebook maps too small on a phone to read the markers** - the Crystal Ball (CB) gets a **maximised
+  - **(12:39) The cluebook maps too small on a phone to read the markers** - the Enhanced Map/Party Display gets a **maximised
     map**: **the swap button cycles - map and party swapped, then the map alone as large as fits between the
     controls and the game, then back**. The markers / key from the cluebook maps next (the tap on a marker for its
     text stays the idea; Tom unsure how it works in practice). **Built** (0.15.0): `Shell.picMode()` (prefs `pic_mode`: 0 laid out, 1 swapped,
     2 the map maximised - `CompLayout.choose(..., mapMax)`: the map alone in the largest strip / room candidate,
     upright centred between the game and the controls; the swap button stays, no "tap for the party").
-  - **Built** (0.14.0, PM 0.24.0, engine 0.226.6): the Crystal Ball's tab reads CRYSTAL BALL; Game Font's list shows
+  - **Built** (0.14.0, PM 0.24.0, engine 0.226.6): the Enhanced Map/Party Display's tab reads MAP / PARTY; Game Font's list shows
     the scan's pictures (the front end's FONT0-3.IMG - a list value's picture after 0x03, an ImageSpan); MenuDrawer's
     `helpAll` (the main menu; another page when `fitHelp` finds it fits with every help line).
   - **(11:36) Game Sound's list: Off, PC Speaker, Tandy, Gateway, Treasures, Darkness** - a recording greyed without its
@@ -387,7 +389,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-11-29 (19:50) - the cluebook keys (the markers' first step)**: each map's key (its numbered entries,
   read from the player's own cluebook PDF). **A handheld: the Key view scrolls like the port's other text windows.**
   **Android: on a phone sideways a tap on the map flips to the party, as before; a legend button - a star in a
-  circle - in the Crystal Ball's strip brings up the key** (a scrolling pop-up).
+  circle - in the Enhanced Map/Party Display's strip brings up the key** (a scrolling pop-up).
   **Built** (0.23.0, PM 0.32.0, engine 0.241.0): the Dark Queen's keys; a handheld's Y Map > Key > Party (the key in
   the journal's text viewer); the app's legend button (comp's 6th field, op 20 -> the journal viewer).
 - **Tom, 2026-11-29 (20:04)**: after a first start on his Tab S2, **Back at the chooser brought the first-start screens
@@ -465,7 +467,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **Built** (0.31.0, PM 0.41.0, engine 0.253.0): `JumpView` (channel 7 - Jump to Map's second step and Jump Here: the
   whole map, the drop point tapped / dragged, the facing, Jump op 21 / Cancel op 22), the strip's red crosshair
   (op 24; `CompLayout.shown` 6 while on), the badge with Where Am I (channel 8), `ExportDialog` (Report's export
-  kind); the version's seven taps (op 23). Jump Here opens the picker rather than taking taps on the Crystal Ball's
+  kind); the version's seven taps (op 23). Jump Here opens the picker rather than taking taps on the Enhanced Map/Party Display's
   map itself; No Random Encounters skips every fight (scripted ones too) - Tom told 0.31.0.
   **Tom, 13:32: a brief function check in PoolRad - "everything worked as expected".** Next: the Flying Citadel's map.
 - **Tom, 2026-11-30 (13:4x) - the Flying Citadel (Champions, GEO3:96)**: its book page is separate drawings (the hall and
@@ -539,10 +541,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   volume), picked (any path; the picker's tree URI turned into a path - All Files Access reads it) - the game
   folders in them, conf and log in the app's own folder; private (the app's own: games/, conf/, log.txt); before
   0.21 default (Internal storage › GoldBox) and chosen (games/, conf/, log.txt in them) - kept, never offered.
-- The redesign's views over SDL's surface (`Shell` lays them out): `Shell` (the pad, the Crystal Ball's room, the
+- The redesign's views over SDL's surface (`Shell` lays them out): `Shell` (the pad, the Enhanced Map/Party Display's room, the
   edge handles), `MenuDrawer` (the menu and its pages, Device Info, the Button Guide, the journal list, Quick
   Actions), `Screens` (notices / messages, the scan's page), `ChooserView` (the game chooser). Their words come
-  from the front end as text (`onShellText`, channels 0 - 5 - 4 the Crystal Ball's content, 5 the journal; formats in the PM repo's main.cpp `android_*_text`),
+  from the front end as text (`onShellText`, channels 0 - 5 - 4 the Enhanced Map/Party Display's content, 5 the journal; formats in the PM repo's main.cpp `android_*_text`),
   their taps go back as its buttons (`nativeButton`) or ops (`nativeMenu`). **A screen of the port's own is
   never drawn by SDL here** - a new one the front end adds needs its view here in the same version.
   `saveArt` is the scan's step for the chooser's pictures (APPART.IMG).
@@ -567,8 +569,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   pictures in their listings): `fastlane/metadata/android/en-US/images/phoneScreenshots/` and
   `tenInchScreenshots/`, numbered in the listing's order (F-Droid reads them at the release's commit). Real
   captures of the app with stand-ins wherever a game would show: the game's area a plain "Game Displayed Here"
-  panel, edge to edge (no frame or rounding - the game is maximised there); the Crystal Ball an invented map (an
+  panel, edge to edge (no frame or rounding - the game is maximised there); the Enhanced Map/Party Display an invented map (an
   ordinary building: walls joined, a door in every room) and an invented party - our own names and our own
   24 x 24 EGA icons in the games' style (never SSI's, nor SSI's altered), statuses varied (one plain OK; no
   party-wide ones like Blessed; not "Stoned"); the chooser stand-in covers (the game's name in plain type).
-  Drawn by the front end's own Crystal Ball code fed that data - a scratch tool, not in any repo.
+  Drawn by the front end's own Enhanced Map/Party Display code fed that data - a scratch tool, not in any repo.

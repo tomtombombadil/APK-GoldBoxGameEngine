@@ -1,1 +1,1 @@
-The Crystal Ball now arranges itself to fit any screen, as large as there's room for, with a new button to swap the map and the party. Journal entries open in their own viewer: pictures you can zoom and pan, text in an easy-to-read font of your choice. Added About to the menu.
+The Enhanced Map/Party Display now arranges itself to fit any screen, as large as there's room for, with a new button to swap the map and the party. Journal entries open in their own viewer: pictures you can zoom and pan, text in an easy-to-read font of your choice. Added About to the menu.

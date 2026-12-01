@@ -1,1 +1,1 @@
-Archways on the Crystal Ball's map are now drawn as openings in the wall instead of doors.
+Archways on the Enhanced Map/Party Display's map are now drawn as openings in the wall instead of doors.

@@ -3,11 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.34.0] - 2026-11-30
+
+Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.
+
+- **"Crystal Ball" renamed** (Tom, 2026-11-30): on screen **Map / Party** - the edge tab MAP / PARTY, its pin's notice,
+  the screen reader's words, the menu's help; in the documents **the Enhanced Map/Party Display**, every older
+  mention (this file, the release notes, README, the store description) rewritten.
+- The Character Editor's Most Hit Points limit (PM 0.43.1, engine 0.257.1): every level's die at its highest.
+
 ## [0.33.1] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.43.0 and the CYD engine 0.257.0.
 
-- **The Crystal Ball's swap button stayed away** (Tom, the Tab S2 upright, 0.33.0): where the room can show both pictures
+- **The Enhanced Map/Party Display's swap button stayed away** (Tom, the Tab S2 upright, 0.33.0): where the room can show both pictures
   only one way round, the swap's second mode (the pictures swapped) came out as one picture - and the button is shown
   only with both pictures or the maximised map, so it went and the player was stuck. `Shell.relayout` now passes over
   a mode the room can't show (swapped with one picture, or no room for the map alone) to the next one, and the button
@@ -26,7 +35,7 @@ Built on PM-GoldBoxGameEngine 0.43.0 and the CYD engine 0.257.0.
   it, each part's name (the tower levels' boxes "Tower Levels": the game sends every tower's levels through three
   boxes). The cluebook maps are made again once at the next start (CLUEMAPS.TXT 14).
 - **Cheats: Auto-Identify and Weak Enemies** (engine 0.256.0) - two new switches in the drawer's Cheats page, off by
-  default. The Crystal Ball's party card has the engine's experience bar (0.255.0).
+  default. The Enhanced Map/Party Display's party card has the engine's experience bar (0.255.0).
 
 ## [0.32.0] - 2026-11-30
 
@@ -44,7 +53,7 @@ Built on PM-GoldBoxGameEngine 0.41.0 and the CYD engine 0.253.0.
 - **Developer Mode** (Tom, 2026-11-30; mock-up approved 12:25 with the overview map and the dragged drop point):
   seven taps on the version at the main menu's foot (a countdown after three - op 23) unlock System › Developer (the
   front end's page in the drawer). `JumpView` (channel 7): the whole map as large as fits, the drop point tapped or
-  dragged, N / E / S / W, Jump (op 21) / Cancel (op 22, also Back) - for Jump to Map and Jump Here. The Crystal Ball's
+  dragged, N / E / S / W, Jump (op 21) / Cancel (op 22, also Back) - for Jump to Map and Jump Here. The Enhanced Map/Party Display's
   strip gets a red crosshair button while it is on (Jump Here, op 24; `CompLayout.shown` 6). The DEV MODE badge, bold
   white on red, with Where Am I under it (channel 8), top left clear of the cutout. `ExportDialog` ("What's wrong
   here?", Send via Email) - `Report`'s export kind: the game state, Where Am I, the log and screenshot.bmp in one zip.
@@ -137,7 +146,7 @@ Built on PM-GoldBoxGameEngine 0.33.0 and the CYD engine 0.242.0.
 
 Built on PM-GoldBoxGameEngine 0.32.0 and the CYD engine 0.241.0.
 
-- **The cluebook maps' keys** (Tom, 2026-11-29: the markers' first step): the Crystal Ball's strip has a legend
+- **The cluebook maps' keys** (Tom, 2026-11-29: the markers' first step): the Enhanced Map/Party Display's strip has a legend
   button - a gold star in a circle - when the map has a key (the front end's "comp" line, its 6th field); a tap
   (op 20) opens the key in the journal viewer. The Dark Queen's keys first (read from the player's own cluebook PDF;
   CYD 0.241.0's `cluebook_keys.cpp`). `CompLayout.NB` 5.
@@ -153,7 +162,7 @@ Built on PM-GoldBoxGameEngine 0.32.0 and the CYD engine 0.241.0.
 Built on PM-GoldBoxGameEngine 0.31.0 and the CYD engine 0.239.0.
 
 - **The Dark Queen of Krynn's cluebook maps** (Tom, 2026-11-29: "go ahead with #1"): its Steam cluebook's own maps in
-  the Crystal Ball for 15 of the game's 20 maps, each area's name above it (CYD 0.239.0's `queen.py` tables; PM
+  the Enhanced Map/Party Display for 15 of the game's 20 maps, each area's name above it (CYD 0.239.0's `queen.py` tables; PM
   0.31.0's GEO.GLB maps and pictures of any shape). Every game's cluebook maps are made again once at the first
   start (the list's stamp moved).
 - From the engine: Treasures' training costs and messages as the original, Champions' Coin Exchange, the Dark
@@ -262,7 +271,7 @@ Built on PM-GoldBoxGameEngine 0.25.0 and the CYD engine 0.228.0.
 
 Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.
 
-- **The Crystal Ball's map maximised** (Tom: a phone's cluebook maps were too small to read their numbers): its swap
+- **The Enhanced Map/Party Display's map maximised** (Tom: a phone's cluebook maps were too small to read their numbers): its swap
   button now cycles - the map's and the party's places swapped, then the map alone as large as it fits between the
   game and the controls, then back as laid out.
 
@@ -270,7 +279,7 @@ Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.
 
 Built on PM-GoldBoxGameEngine 0.24.0 and the CYD engine 0.226.6.
 
-- **The Crystal Ball** - the new name of the map / party / battle panel and its features ("Crystal Ball Features"),
+- **The Enhanced Map/Party Display** - the new name of the map / party / battle panel and its features ("Enhanced Map/Party Display Features"),
   on its tab, in the help and in the documents. "Companion" is the Gold Box Companion's name, someone else's program.
 - **Game Font's list shows each name in its own font** (drawn by the scan: the game's own, Clear, Clear CAPS,
   Darkness's from your Pools of Darkness).

@@ -1,1 +1,1 @@
-Fixed the Crystal Ball's swap button disappearing after one tap on some screens, leaving no way back. Fixed the Map Markers list, whose wrapped lines moved further right with each entry.
+Fixed the Enhanced Map/Party Display's swap button disappearing after one tap on some screens, leaving no way back. Fixed the Map Markers list, whose wrapped lines moved further right with each entry.
