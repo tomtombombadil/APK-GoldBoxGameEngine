@@ -131,6 +131,10 @@ final class CompLayout {
             return r;
         }
         final float g = 4 * dp;
+        // (both pictures: the largest arrangement whose every picture is legible - not the largest of all, which may
+        // not be, leaving one picture when a smaller arrangement shows both well: Tom's S2 upright, the swap's
+        // second press - the map in the narrow room over the pad came out too small, so one picture and no swap)
+        final float legible = 0.8f * dp;       // (the 8-pixel letters ~7.7dp tall or more)
         Cand both = null, one = null;
         for (Room room : rooms) {
             if (room == null || room.name.equals("over") || room.w() <= 0 || room.h() <= 0) continue;
@@ -139,7 +143,7 @@ final class CompLayout {
                 for (Cand k : arrangements(s.room, c, g, swap)) {
                     k.strip = s.name;
                     k.stripRoom = s.name.equals("outside") ? outside : room;
-                    if (both == null || k.scale > both.scale) both = k;
+                    if (minW(k) >= legible && (both == null || k.scale > both.scale)) both = k;
                 }
                 final Cand k = single(s.room, c, which);
                 if (k.scale <= 0) continue;
@@ -158,7 +162,7 @@ final class CompLayout {
                 final float sa = fit(a, ra), sb = fit(b, rb);
                 if (Math.min(sa, sb) <= 0) continue;
                 final float sc = (float) Math.sqrt(sa * sb);
-                if (both == null || sc > both.scale) {
+                if (Math.min(sa, sb) >= legible && (both == null || sc > both.scale)) {
                     Cand k = new Cand();
                     k.scale = sc;
                     k.name = "split";
@@ -172,13 +176,7 @@ final class CompLayout {
             }
         }
         if (one == null) return null;
-        final float legible = 0.8f * dp;       // (the 8-pixel letters ~7.7dp tall or more)
-        boolean showBoth = false;
-        if (both != null) {
-            float min = Float.MAX_VALUE;
-            for (Pic p : both.pics) min = Math.min(min, p.w / SW);
-            showBoth = min >= legible && (!phoneLand || both.scale >= 0.8f * one.scale);
-        }
+        final boolean showBoth = both != null && (!phoneLand || both.scale >= 0.8f * one.scale);
         final Cand k = showBoth ? both : one;
         // (sideways: against the game's side of the column)
         if (land && !k.name.equals("split")) {
@@ -210,6 +208,12 @@ final class CompLayout {
         Pic[] pics;
         Room room;              // the pictures' room (after the strip)
         Room stripRoom;         // the room the strip stands in
+    }
+
+    private static float minW(Cand k) {
+        float min = Float.MAX_VALUE;
+        for (Pic p : k.pics) min = Math.min(min, p.w / SW);
+        return min;
     }
 
     private static Room find(Room[] rooms, String name) {

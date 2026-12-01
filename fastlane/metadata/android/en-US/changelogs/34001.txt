@@ -1,0 +1,1 @@
+Fixed the Map / Party swap button on tablets held upright: it swaps the map and the party again before the map-only view. What's New in the update notice now shows every release note in its current wording.

@@ -479,6 +479,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-11-30 (17:11)**, 0.33.0 on the Tab S2 upright: **the swap button must never vanish** - a mode the room can't
   show is passed over (`Shell.relayout`), the button stays while a mode other than the first is set; **the Map Markers'
   wrapped lines the same indent for every item** (`JournalView.numbered`: spans set after the text). Built 0.33.1.
+- **Tom, 2026-12-01 (06:44)**: 0.33.1 **broke the swap on the S2 upright** (only the maximised map left) - **the
+  swap's main purpose is swapping the map and the party**; the maximised map came later. `CompLayout.choose` picks
+  both pictures from the legible arrangements only (0.34.1). **What's New had the old "Crystal Ball" notes**: the
+  updater reads each note from main, not its tag; the release pages rewritten from main's notes by the Build
+  workflow (after each release; `refresh_notes` alone). **A layout change is simulated per device before a release**
+  (`CompLayout` runs on its own: a scratch harness with Shell's rooms - the S2, S8+, Pixel 10a, both ways round).
 - **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
   app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
   0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).

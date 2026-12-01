@@ -20,12 +20,40 @@ on:
         description: 'Release tag to create = v + versionName (version.properties), e.g. v0.9.6. Leave empty to just build.'
         required: false
         default: ''
+      refresh_notes:
+        description: 'Only rewrite every release''s notes from main''s fastlane changelogs (no build).'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  # (every release's notes as main has them now - a note rewritten after its release, as "Crystal Ball" -> "Map /
+  # Party" on 2026-11-30, is rewritten on its release page too; Tom, 2026-12-01. After each release, or alone.)
+  notes:
+    needs: apk
+    if: ${{ always() && (inputs.refresh_notes || inputs.release_tag != '' || startsWith(github.ref, 'refs/tags/v')) && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from main's changelogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=fastlane/metadata/android/en-US/changelogs
+          gh release list --limit 500 --json tagName --jq '.[].tagName' | while read -r T; do
+            V=${T#v}; IFS=. read -r A B C <<< "$V"
+            [ -n "$C" ] || continue
+            F=$D/$((A * 1000000 + B * 1000 + C)).txt
+            [ -f "$F" ] || continue
+            if [ "$(gh release view "$T" --json body --jq .body)" != "$(cat "$F")" ]; then
+              gh release edit "$T" --notes-file "$F" && echo "$T rewritten"
+            fi
+          done
   apk:
+    if: ${{ !inputs.refresh_notes }}
     runs-on: ubuntu-24.04
     env:
       # (the release's tag: a pushed v tag, or the dispatch's release_tag; empty - no release)

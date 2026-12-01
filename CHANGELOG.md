@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.34.1] - 2026-12-01
+
+Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.
+
+- **The swap button swaps again on a tablet held upright** (Tom, the Tab S2: 0.33.1 left it only the maximised map).
+  The swapped layout's largest arrangement put the map in the narrow room over the pad, too small to read, so
+  `CompLayout.choose` fell back to one picture - and 0.33.1 then passed over the swap altogether. Both pictures are
+  now chosen from the arrangements whose every picture is legible (the largest of those), so on the S2 the swap puts
+  the party at the left and the map at the right of the room beside the pad. Simulated (CompLayout on its own) for
+  the S2 both hands, a Tab S8+-sized and two phone-sized screens upright: the three modes there - laid out, swapped,
+  the map maximised.
+- **What's New shows each note as it reads now** (Tom: it still said "Crystal Ball"): the updater took each
+  release's note from that release's tag, which never changes; it takes main's copy now (the tag's when main has
+  none). The release pages' notes: the Build workflow rewrites every release's from main's fastlane changelogs after
+  each release (or alone: Run workflow with refresh_notes).
+
 ## [0.34.0] - 2026-11-30
 
 Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.

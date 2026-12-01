@@ -160,10 +160,16 @@ final class Updater {
         }
         if (!codes.contains(code)) codes.add(code);
         final List<Notes.Note> l = new ArrayList<>();
+        // (each note as main has it now - a note rewritten after its release, as "Crystal Ball" -> "Map / Party" on
+        // 2026-11-30, reads as rewritten; a tag's copy never changes. Not on main: the release's own copy)
         for (int k : codes)
             try {
-                l.add(new Notes.Note(k, get(raw + "/" + REPO + "/" + Notes.name(k) + "/" + NOTES + "/" + k + ".txt")));
-            } catch (Exception ignored) {
+                l.add(new Notes.Note(k, get(raw + "/" + REPO + "/main/" + NOTES + "/" + k + ".txt")));
+            } catch (Exception e) {
+                try {
+                    l.add(new Notes.Note(k, get(raw + "/" + REPO + "/" + Notes.name(k) + "/" + NOTES + "/" + k + ".txt")));
+                } catch (Exception ignored) {
+                }
             }
         Notes.sort(l);
         f.notes = l.isEmpty() ? null : l;
