@@ -1,0 +1,1 @@
+The Map / Party swap button now simply swaps the map and the party, each taking the other's place and size, on every device.

@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.34.2] - 2026-12-01
+
+Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.
+
+- **The swap button swaps the map and the party - nothing else** (Tom: "letting the user decide what's important and
+  what is too small to read, not you"). 0.34.1 chose a different, smaller arrangement for the swapped pictures
+  (legibility judged by the app); 0.34.0's skip went to the maximised map. Now the swap keeps the layout the app
+  chose and exchanges the two pictures' places in it - each as large as its new place allows: on the Tab S2 upright
+  the party in the large room beside the pad, the map in the one over it. `CompLayout.choose`: the unswapped choice,
+  then the swapped candidate of the same arrangement, strip and room; 0.34.1's legibility filter taken out (the
+  first layout as before 0.34.1). Simulated for the S2 (both hands), Tab S8+, a 16:10 tablet and a phone upright, and
+  sideways: mode 0 as 0.34.0's, mode 1 the same places exchanged.
+
 ## [0.34.1] - 2026-12-01
 
 Built on PM-GoldBoxGameEngine 0.43.2 and the CYD engine 0.257.2.

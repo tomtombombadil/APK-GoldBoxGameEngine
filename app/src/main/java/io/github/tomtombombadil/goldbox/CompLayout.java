@@ -130,11 +130,37 @@ final class CompLayout {
             if (r != null) r.max = true;
             return r;
         }
+        // The swap (Tom, 2026-12-01: "The swap button is supposed to swap the map and the character display, letting
+        // the user decide what's important and what is too small to read"): the layout chosen unswapped, the map's and
+        // the party's places exchanged in it - the same arrangement, the same strip, each picture as large as its new
+        // place lets it be; nothing judged legible or not. (Unswapped one picture with the tap: nothing to swap.)
+        final Cand base = pick(rooms, outside, dp, c, outerLeft, edges, phoneLand, which, false, null);
+        if (base == null) return null;
+        Cand k = base;
+        if (swap && !base.name.equals("single")) {
+            final Cand sw = pick(rooms, outside, dp, c, outerLeft, edges, phoneLand, which, true, base);
+            if (sw != null) k = sw;
+        }
+        // (sideways: against the game's side of the column)
+        if (land && !k.name.equals("split")) {
+            float lo = Float.MAX_VALUE, hi = -Float.MAX_VALUE;
+            for (Pic p : k.pics) {
+                lo = Math.min(lo, p.x);
+                hi = Math.max(hi, p.x + p.w);
+            }
+            final float dx = towardLeft ? k.room.x0 - lo : k.room.x1 - hi;
+            for (Pic p : k.pics) p.x += dx;
+        }
+        return finish(k, dp, outerLeft, outside, c.lead < 0 ? 10 * dp : c.lead);
+    }
+
+    /**
+     * The layout: the largest arrangement of both pictures when they come out legible, else one. like: the swap's -
+     * only the candidate of like's arrangement, strip and room (its pictures' places exchanged), whatever its size.
+     */
+    private static Cand pick(Room[] rooms, Room outside, float dp, Content c, boolean outerLeft, String[] edges,
+                             boolean phoneLand, int which, boolean swap, Cand like) {
         final float g = 4 * dp;
-        // (both pictures: the largest arrangement whose every picture is legible - not the largest of all, which may
-        // not be, leaving one picture when a smaller arrangement shows both well: Tom's S2 upright, the swap's
-        // second press - the map in the narrow room over the pad came out too small, so one picture and no swap)
-        final float legible = 0.8f * dp;       // (the 8-pixel letters ~7.7dp tall or more)
         Cand both = null, one = null;
         for (Room room : rooms) {
             if (room == null || room.name.equals("over") || room.w() <= 0 || room.h() <= 0) continue;
@@ -143,7 +169,9 @@ final class CompLayout {
                 for (Cand k : arrangements(s.room, c, g, swap)) {
                     k.strip = s.name;
                     k.stripRoom = s.name.equals("outside") ? outside : room;
-                    if (minW(k) >= legible && (both == null || k.scale > both.scale)) both = k;
+                    if (like != null && !(k.name.equals(like.name) && k.strip.equals(like.strip)
+                            && k.room.name.equals(like.room.name))) continue;
+                    if (both == null || k.scale > both.scale) both = k;
                 }
                 final Cand k = single(s.room, c, which);
                 if (k.scale <= 0) continue;
@@ -162,7 +190,8 @@ final class CompLayout {
                 final float sa = fit(a, ra), sb = fit(b, rb);
                 if (Math.min(sa, sb) <= 0) continue;
                 final float sc = (float) Math.sqrt(sa * sb);
-                if (Math.min(sa, sb) >= legible && (both == null || sc > both.scale)) {
+                if (like != null && !(like.name.equals("split") && s.name.equals(like.strip))) continue;
+                if (both == null || sc > both.scale) {
                     Cand k = new Cand();
                     k.scale = sc;
                     k.name = "split";
@@ -171,24 +200,21 @@ final class CompLayout {
                             new Pic(1, b.x0 + (b.w() - SW * sb) / 2, b.y0, SW * sb, rb * ROW * sb, 0, rb)};
                     k.strip = s.name;
                     k.stripRoom = over;
+                    k.room = over;
                     both = k;
                 }
             }
         }
+        if (like != null) return both;
         if (one == null) return null;
-        final boolean showBoth = both != null && (!phoneLand || both.scale >= 0.8f * one.scale);
-        final Cand k = showBoth ? both : one;
-        // (sideways: against the game's side of the column)
-        if (land && !k.name.equals("split")) {
-            float lo = Float.MAX_VALUE, hi = -Float.MAX_VALUE;
-            for (Pic p : k.pics) {
-                lo = Math.min(lo, p.x);
-                hi = Math.max(hi, p.x + p.w);
-            }
-            final float dx = towardLeft ? k.room.x0 - lo : k.room.x1 - hi;
-            for (Pic p : k.pics) p.x += dx;
+        final float legible = 0.8f * dp;       // (the 8-pixel letters ~7.7dp tall or more)
+        boolean showBoth = false;
+        if (both != null) {
+            float min = Float.MAX_VALUE;
+            for (Pic p : both.pics) min = Math.min(min, p.w / SW);
+            showBoth = min >= legible && (!phoneLand || both.scale >= 0.8f * one.scale);
         }
-        return finish(k, dp, outerLeft, outside, c.lead < 0 ? 10 * dp : c.lead);
+        return showBoth ? both : one;
     }
 
     // ---- Candidates
@@ -208,12 +234,6 @@ final class CompLayout {
         Pic[] pics;
         Room room;              // the pictures' room (after the strip)
         Room stripRoom;         // the room the strip stands in
-    }
-
-    private static float minW(Cand k) {
-        float min = Float.MAX_VALUE;
-        for (Pic p : k.pics) min = Math.min(min, p.w / SW);
-        return min;
     }
 
     private static Room find(Room[] rooms, String name) {

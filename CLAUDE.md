@@ -480,8 +480,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   show is passed over (`Shell.relayout`), the button stays while a mode other than the first is set; **the Map Markers'
   wrapped lines the same indent for every item** (`JournalView.numbered`: spans set after the text). Built 0.33.1.
 - **Tom, 2026-12-01 (06:44)**: 0.33.1 **broke the swap on the S2 upright** (only the maximised map left) - **the
-  swap's main purpose is swapping the map and the party**; the maximised map came later. `CompLayout.choose` picks
-  both pictures from the legible arrangements only (0.34.1). **What's New had the old "Crystal Ball" notes**: the
+  swap's main purpose is swapping the map and the party**; the maximised map came later. **07:44: the swap exchanges
+  the two pictures' places in the layout as it is - never a layout of the app's choosing, never judged too small**
+  ("letting the user decide what's important and what is too small to read, not you"; 0.34.1's legibility pick was
+  wrong): `CompLayout.choose` takes the unswapped choice and its swapped twin (same arrangement, strip, room) - 0.34.2. **What's New had the old "Crystal Ball" notes**: the
   updater reads each note from main, not its tag; the release pages rewritten from main's notes by the Build
   workflow (after each release; `refresh_notes` alone). **A layout change is simulated per device before a release**
   (`CompLayout` runs on its own: a scratch harness with Shell's rooms - the S2, S8+, Pixel 10a, both ways round).
