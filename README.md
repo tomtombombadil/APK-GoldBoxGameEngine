@@ -1,6 +1,6 @@
 # Gold Box Game Engine for Android
 
-Play SSI's Gold Box AD&D games on an Android phone, tablet or Android handheld, using **your own copies** (GOG or Steam).
+Play SSI's Gold Box AD&D games on an Android phone, tablet or Android handheld, using **your own copies of the games** (GOG or Steam).
 
 - Pool of Radiance
 - Curse of the Azure Bonds
@@ -18,11 +18,11 @@ tweaked for Android and a clean touch interface. It's got the same engine, the s
 Game Fixes, Cheats, and all the rest.
 
 **Bring your own game.** Nothing from the games comes with the app; it reads
-the game files you copy onto the device.
+the game files you copy onto your device.
 
 Not on the Google Play Store! Get it from the
 [Releases](https://github.com/tomtombombadil/APK-GoldBoxGameEngine/releases)
-page (`GoldBoxGameEngine-<version>.apk`) - or from F-Droid once it is there. (soon!)
+page (`GoldBoxGameEngine-<version>.apk`)
 
 ## Screenshots
 
@@ -56,16 +56,14 @@ The game's own picture is shown as "Game Displayed Here", and the Enhanced Map/P
 
 ## Installing
 
-1. On the phone, open the newest release's `GoldBoxGameEngine-<version>.apk`
-   (or download it on a PC and copy it over).
-2. Android asks whether your browser or file manager may install apps:
-   allow it for this once.
-3. Open **Gold Box Game Engine**.
-
-**GitHub or F-Droid - pick one.** The APK on the Releases page is signed with the developer's key, F-Droid's
-with F-Droid's, so one can't update the other. To switch, uninstall first, then install the other. Your games,
-saved games in **Documents › GoldBox** (or the folder you chose) stay; the app's own folder - its settings, and
-your games if you chose to keep them there - is removed with the app.
+1. Install the Gold Box games on your PC via Steam or GOG. (You need these files in order to play the games on your Android device)
+2. Create a 'GoldBox' folder on your Android device. We recommend you use Internal Storage \ Documents \ GoldBox, but you can chose whatever folder you like.
+3. Copy the complete Gold Box game folders to your Android device into the GoldBox folder you just created. The result should be something like this: Internal Storage\Documents\GoldBox\CURSE  See below for more info on the folder structure.
+4. If you have the Steam version of the games, copy over the Launcher folder from the Gold Box games. This will improve the game art displayed in the app's game chooser. Place the Launcher folder in the same GoldBox folder you placed the games. Ex: Internal Storage\GoldBox\Launcher
+5. On your Android device, browse to the releases page of this repo and download the latest version of the .apk `GoldBoxGameEngine-<version>.apk` https://github.com/tomtombombadil/APK-GoldBoxGameEngine/releases
+6. Once downloaded, open the apk. If asked for permission to install apps via your browser, enable it. (You can, and probably should, disable it right after you install this apk.) Google Play Protect may warn you that this app is 'dangerous'. It is not. Google says this because the app asks for access to your files (so it can read the Gold Box game files you copy to your device) and for network access (so it can check for updates).
+7. Once installed, open the app. Upon first opening the app, it will ask you where you put the game files. Direct the app to the Internal Storage\GoldBox folder (or where ever you chose to copy the game files).
+8. The app will scan the game files, process several game files (like the journals and cluebooks and art and music) preparing them for use in the app. This will take a minute or two. Once done, you'll see the game chooser (tiles on a tablet, a carousel on a phone). Choose the game you want to play and have fun!
 
 ## Where the games go
 
@@ -109,8 +107,7 @@ installer. Android asks once for your permission to install updates from the
 app. The F-Droid build has no updater and no Internet permission - F-Droid
 updates it. **Start › System › Change Log** shows every version's notes.
 
-**Start ›
-System › Report a Problem** asks what went wrong, then opens your own email app
+**Start › System › Report a Problem** asks what went wrong, then opens your own email app
 with your answers and one zip attached - the app's log, its settings, the
 engine's notes on your games and the device's details (make and model, Android
 version, screen, memory), plus a save of the game as it was if you tick that box.
@@ -121,17 +118,17 @@ and you send it.
 
 Any mix of:
 
-- **A controller** - Bluetooth or USB, or an Android handheld's own buttons:
-  the handheld port's controls ([its button guide](https://github.com/tomtombombadil/PM-GoldBoxGameEngine#controls)).
-- **The on-screen buttons** - D-Pad, A, B, X, Y, L1, R1, L2, R2, Start,
-  Select: beside the game held sideways, under it held upright. They hide
-  while a controller is used and come back at a touch.
-  **Start › Controls › On-Screen Buttons**: Auto, Always or Never.
 - **Touch**: in the game a tap is the game's own (a menu word, a character).
   In the menus: tap a line to pick it, tap it again to choose it; swipe to
   scroll; swipe across to change a setting. The game list: tap its sides for
   the next game, its middle to play, its title bar for the menu. **Two
   fingers together = Start** (the menu); the phone's **Back = B**.
+- **The on-screen buttons** - D-Pad, A, B, X, Y, L1, R1, L2, R2, Start,
+  Select: beside the game held sideways, under it held upright. They hide
+  while a controller is used and come back at a touch.
+  **Start › Controls › On-Screen Buttons**: Auto, Always or Never.
+- **A controller** - Bluetooth or USB, or an Android handheld's own buttons:
+  the handheld port's controls ([its button guide](https://github.com/tomtombombadil/PM-GoldBoxGameEngine#controls)).
 
 ## Building
 
