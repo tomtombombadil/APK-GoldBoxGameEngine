@@ -506,6 +506,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Mock-up https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua - **06:48 Tom: "The mock ups look good."** **The Party put
   away (Thor): the game centred on the top screen, the map on the second; a tap on the map shows the Party, another
   the map** (as a phone sideways; "Tap for the Party" on it) - its artboard added.
+  **06:52 Tom: "the user [should] be able to swap the displays" - Display › Game Screen: Primary / Secondary**
+  (default Primary; the game's window on that display, `ActivityOptions.setLaunchDisplayId`; the rest on the other).
+  Android knows primary / secondary, not top / bottom (the Retroid's primary is its lower screen). The secondary
+  removed mid-game (the add-on unplugged): the game back on the primary, the rest as on a one-screen device.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
