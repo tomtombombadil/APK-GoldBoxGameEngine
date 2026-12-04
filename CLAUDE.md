@@ -559,6 +559,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `EditorView.Box` drawn in the editor on a presentation, `GoldBoxActivity.secondFocusable` while it is up. **Secret's
   13 missing maps** (the Mines' 10 levels, the Ruins of Old Verdigris, the two Crevasses) are the game's big
   scrolling areas, built from a few 16 x 16 blocks - the engine doesn't know the party's place in them; put to Tom.
+- **Tom, 2026-12-04 (18:09)**: **"start on the Crevasses and continue until you're finished with the Secret maps"** -
+  the Crevasses, then the Ruins of Old Verdigris, then the Mines' ten levels: the party's place in each big area
+  worked out from the game's scripts, the book's drawing shown with the party's arrow on it.
+- **Tom, 2026-12-04 (18:18): Back at the chooser didn't exit the app** - 0.39.1: the app takes Back everywhere on
+  Android 13+ (no longer left to Android's own gesture at the chooser) and leaves there itself.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

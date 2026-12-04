@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.39.1] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1 (unchanged).
+
+- **Back at the chooser leaves the app again** (Tom, 2026-12-04, testing: it didn't). Android 13's own Back there -
+  the app's callback unregistered - only moves the task behind, and on a two-screen device can do nothing. The app
+  now takes Back everywhere (`updateBack` registers its callback once) and leaves at the chooser itself
+  (`finishAndRemoveTask`), as the Back key's path always did.
+
 ## [0.39.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1.

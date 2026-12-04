@@ -1,0 +1,1 @@
+Back at the game list closes the app again (on some devices it did nothing).

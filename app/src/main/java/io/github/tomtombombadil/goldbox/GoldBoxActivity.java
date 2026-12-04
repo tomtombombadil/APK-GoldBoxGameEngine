@@ -328,25 +328,19 @@ public class GoldBoxActivity extends SDLActivity {
                 || (s & InputDevice.SOURCE_DPAD) == InputDevice.SOURCE_DPAD && d != null && !d.isVirtual();
     }
 
-    // ---- Predictive Back (Android 13 and later; the manifest's enableOnBackInvokedCallback): at the chooser with
-    // nothing over it Back closes the app - Android's own gesture, its preview of the home screen; anywhere else it
-    // is the game's B (a journal entry's close), so the app takes it
+    // ---- Back on Android 13 and later (the manifest's enableOnBackInvokedCallback): the app takes it everywhere
+    // (Tom, 2026-12-04: at the chooser Android's own Back didn't leave the app - it only moves the task behind, and
+    // on a two-screen device it could do nothing) - back() leaves at the chooser with nothing over it
+    // (finishAndRemoveTask), anywhere else it is the game's B (a journal entry's close)
     private Object backCallback;        // (an OnBackInvokedCallback - kept as Object for Android 12 and older)
-    private boolean backTaken;
     private long lastBack;
 
-    /** The Back gesture's owner, after anything that changes what Back does (Shell, the drawer). */
+    /** Back's owner, the app's callback: registered once (called after anything that changes what Back does). */
     void updateBack() {
-        if (Build.VERSION.SDK_INT < 33 || shell == null) return;
-        final boolean take = !shell.backLeaves();
-        if (take == backTaken) return;
-        final android.window.OnBackInvokedDispatcher d = getOnBackInvokedDispatcher();
-        if (backCallback == null)
-            backCallback = (android.window.OnBackInvokedCallback) this::back;
-        if (take) d.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+        if (Build.VERSION.SDK_INT < 33 || shell == null || backCallback != null) return;
+        backCallback = (android.window.OnBackInvokedCallback) this::back;
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                 (android.window.OnBackInvokedCallback) backCallback);
-        else d.unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) backCallback);
-        backTaken = take;
     }
 
     /**
