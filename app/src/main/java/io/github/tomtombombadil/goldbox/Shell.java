@@ -156,7 +156,11 @@ final class Shell {
             case 2: chooser.update(t); relayout(false); break;
             case 3: scan.update(t); relayout(false); break;
             case 4: companion(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
-            case 5: lastJournal = t; journal.update(t); break;
+            case 5:
+                lastJournal = t;
+                journal.update(t);
+                viewerOpened();
+                break;
             case 6: lastEditor = t; editor.update(t); break;
             case 7: lastJump = t; jump.update(t); break;
             case 8: dev(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
@@ -579,18 +583,11 @@ final class Shell {
 
     // ---- Two screens (Tom, 2026-12-04: the AYN Thor, the RG DS, a Retroid with its Dual Screen Add-On)
     //
-    // The game on one screen (Display › Game Screen); the second screen has the menu, the Map / Party pictures the
-    // player puts there (the front end sends their pixels - onShellPictures) and the journal unless it was moved to
-    // the game's. Its strip: Swap, Layout, the Map Markers key, Developer Mode's Jump Here, the menu.
-
-    /** Where the Map and the Party go (Layout): their names, as the list on the second screen shows them. */
-    static final String[] DUAL_LAYOUTS = {
-        "Party Beside the Game, Map on the Second Screen",
-        "Map Beside the Game, Party on the Second Screen",
-        "Both on the Second Screen",
-        "Both Beside the Game",
-        "Map on the Second Screen, Party on a Tap",
-    };
+    // The game on one screen (Display › Game Screen); the other has the menu, and the map, the party and the journal
+    // where Display's Screens lines put them (Tom, 2026-12-04 14:02 - each relative to the game: the game's screen,
+    // beside the game where there's room, or the other; the party also On a Tap of the map). The front end sends the
+    // pictures' pixels (onShellPictures). The other screen's strip: Swap, the Map Markers key, Developer Mode's Jump
+    // Here, the menu.
 
     private Context second;                 // the second screen's context (null: one screen)
     private SecondView secondView;
@@ -603,7 +600,24 @@ final class Shell {
     private String pdfPath, pdfTitle;
     private final android.graphics.Bitmap[] picture = new android.graphics.Bitmap[2];
     private boolean pictures;               // (the front end has sent them: something to show)
-    private boolean roomBeside;             // (the game's screen has room beside the game - 16:9, not 4:3)
+    private volatile boolean roomBeside;    // (the game's screen has room beside the game - 16:9, not 4:3)
+    private volatile boolean twoUp;         // (secondView != null, for the front end's thread)
+    private final RectF tapAt = new RectF();    // (the map beside the game with the party On a Tap: a tap flips it)
+    // (Tom, 2026-12-04: the controller follows the screen last touched - true: the journal / PDF on the other screen has
+    // it, its gold outline shown; false: the game)
+    private boolean otherFocus;
+
+    /** A controller's keys go to the journal / PDF viewer: it is over the game, or it was tapped last (two screens). */
+    boolean viewerKeys() { return secondView == null || journalHere() || otherFocus; }
+
+    /** A journal entry / PDF opened: on the other screen the controller stays with the game until it's tapped. */
+    private void viewerOpened() {
+        otherFocus = false;
+        if (secondView != null) secondView.invalidate();
+    }
+
+    /** The viewer on the other screen is up (the journal or a PDF). */
+    private boolean viewerAway() { return secondView != null && !journalHere() && (journal.isUp() || pdf.isUp()); }
 
     boolean twoScreens() { return secondView != null; }
 
@@ -612,6 +626,8 @@ final class Shell {
         detachSecond(null);
         second = c;
         secondView = new SecondView(c);
+        twoUp = true;
+        otherFocus = false;
         parent.addView(secondView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
         journal2 = new JournalView(c);
@@ -633,6 +649,8 @@ final class Shell {
         if (secondView == null || (c != null && c != second)) return;      // (an older host's, gone after a new one came)
         final SecondView was = secondView;
         secondView = null;
+        twoUp = false;
+        otherFocus = false;
         route();
         if (pdf2 != null) pdf2.close();
         if (was.getParent() instanceof ViewGroup) ((ViewGroup) was.getParent()).removeView(was);
@@ -647,7 +665,39 @@ final class Shell {
     }
 
     /** The journal (and a PDF) on the game's screen (true) or the second screen's (false, the default). */
-    private boolean journalHere() { return secondView == null || prefs.getBoolean("dual_journal_here", false); }
+    private boolean journalHere() { return secondView == null || dual(2) == 0; }
+
+    /** The front end's thread: the journal's viewer is on the screen without the game (the game goes on under it). */
+    boolean journalAway() { return twoUp && dual(2) == 1; }
+
+    /** The front end's thread: there's room beside the game on its screen. */
+    boolean dualRoom() { return twoUp && roomBeside; }
+
+    /**
+     * Display's Screens (Tom, 2026-12-04): which 0 the map (0 the game's screen, 1 the other - the default), 1 the party
+     * (0 the game's - the default, 1 the other, 2 On a Tap of the map), 2 the journal (0 the game's, 1 the other - the
+     * default; 0.36.0's ⇅ choice carried over).
+     */
+    int dual(int which) {
+        if (which == 0) return prefs.getInt("dual_map", 1) == 0 ? 0 : 1;
+        if (which == 1) return Math.max(0, Math.min(2, prefs.getInt("dual_party", 0)));
+        return prefs.getInt("dual_journal", prefs.getBoolean("dual_journal_here", false) ? 0 : 1) == 0 ? 0 : 1;
+    }
+
+    /** A Screens line changed in the menu (the UI thread). */
+    void setDual(int which, int v) {
+        prefs.edit().putInt(which == 0 ? "dual_map" : which == 1 ? "dual_party" : "dual_journal", v).apply();
+        if (which == 2) route();
+        else relayout(false);
+    }
+
+    /** Where the map and the party show now: 0 beside the game, 1 the other screen, 2 (the party) On a Tap. */
+    private int mapWhere() { return dual(0) == 0 && roomBeside ? 0 : 1; }
+
+    private int partyWhere() {
+        final int p = dual(1);
+        return p == 2 ? 2 : p == 0 && roomBeside ? 0 : 1;
+    }
 
     /** Each view in use where it belongs now: the one leaving closed, the one coming given what it should show. */
     private void route() {
@@ -688,11 +738,18 @@ final class Shell {
         final Runnable mover = two ? this::moveJournal : null;
         journal1.setMover(mover);
         if (journal2 != null) journal2.setMover(mover);
+        pdf1.setMover(mover);
+        if (pdf2 != null) pdf2.setMover(mover);
+        otherFocus = false;         // (a viewer moved or gone: the controller with the game until the viewer is tapped)
+        if (secondView != null) secondView.invalidate();
         act.updateBack();
     }
 
     private void moveJournal() {
-        prefs.edit().putBoolean("dual_journal_here", !journalHere()).apply();
+        final boolean away = journalHere();
+        prefs.edit().putInt("dual_journal", away ? 1 : 0).apply();
+        // (moved to the screen without the game while open: the front end lets go of it - the game goes on)
+        if (away && (journal.isUp() || pdf.isUp())) GoldBoxActivity.nativeMenu(25, 0, 0);
         route();
     }
 
@@ -701,6 +758,7 @@ final class Shell {
         pdfPath = path;
         pdfTitle = title;
         pdf.open(path, title);
+        viewerOpened();
     }
 
     /** The Map / Party pictures' pixels from the front end (a null `a`: none shown now). */
@@ -720,9 +778,6 @@ final class Shell {
         if (secondView != null) secondView.pics.invalidate();
     }
 
-    /** Layout's choice (0 - 4: DUAL_LAYOUTS); by default the party beside the game where there's room. */
-    private int dualLayout() { return prefs.getInt("dual_layout", roomBeside ? 0 : 2); }
-
     /** The rows in use of picture `which` (0 the map / battlefield, 1 the party): its legend / members only. */
     private int rowsOf(int which) {
         if (which == 0) return Math.max(1, Math.min(CompLayout.SH, content.mapRows));
@@ -733,12 +788,15 @@ final class Shell {
     /** A picture's height for width w (its rows 1.2 tall, as the game's). */
     private float picH(int which, float w) { return w / CompLayout.SW * rowsOf(which) * 1.2f; }
 
-    /** Swap: the map and the party exchange places, wherever they are. */
+    /**
+     * Swap (Tom, 2026-12-04): the map and the party exchange places wherever they are - on different screens they
+     * trade screens (the Screens lines follow), on one they trade places; the party On a Tap: the tap.
+     */
     private void dualSwap() {
-        final int m = dualLayout();
+        final int mw = mapWhere(), pw = partyWhere();
         final SharedPreferences.Editor e = prefs.edit();
-        if (m == 0 || m == 1) e.putInt("dual_layout", 1 - m);
-        else if (m == 4) e.putBoolean("dual_tap", !prefs.getBoolean("dual_tap", false));
+        if (pw == 2) e.putBoolean("dual_tap", !prefs.getBoolean("dual_tap", false));
+        else if (mw != pw) e.putInt("dual_map", pw).putInt("dual_party", mw);
         else e.putBoolean("dual_swap", !prefs.getBoolean("dual_swap", false));
         e.apply();
         relayout(false);
@@ -761,23 +819,22 @@ final class Shell {
         final int gw0 = Math.min(area.width(), area.height() * 4 / 3);
         final int colW0 = area.width() - gw0;
         roomBeside = colW0 >= Math.max(120 * dp, area.width() * 0.12f);
-        final int mode = dualLayout();
+        // (each picture where its Screens line puts it - the game's screen only with room; the party On a Tap in the
+        // map's place, the tap choosing which; two in one place in Swap's order)
+        final int mw = mapWhere(), pw = partyWhere();
+        final boolean tapMode = pw == 2;
         final boolean swap = prefs.getBoolean("dual_swap", false);
-        final int first = swap ? 1 : 0, other = 1 - first;
-        int[] beside, there;
-        if (mode == 0) { beside = new int[] {1}; there = new int[] {0}; }
-        else if (mode == 1) { beside = new int[] {0}; there = new int[] {1}; }
-        else if (mode == 3) { beside = new int[] {first, other}; there = new int[0]; }
-        else if (mode == 4) { beside = new int[0]; there = new int[] {prefs.getBoolean("dual_tap", false) ? 1 : 0}; }
-        else { beside = new int[0]; there = new int[] {first, other}; }
-        if (!roomBeside && beside.length > 0) {
-            // (a 4:3 screen: no room beside the game - all of them on the second screen)
-            final int[] all = new int[there.length + beside.length];
-            System.arraycopy(there, 0, all, 0, there.length);
-            System.arraycopy(beside, 0, all, there.length, beside.length);
-            there = all;
-            beside = new int[0];
+        final java.util.List<Integer> b = new java.util.ArrayList<>(), t = new java.util.ArrayList<>();
+        final int[] order = swap ? new int[] {1, 0} : new int[] {0, 1};
+        for (int q : order) {
+            final int where = q == 0 ? mw : pw == 2 ? -1 : pw;
+            final int shown = q == 0 && tapMode && prefs.getBoolean("dual_tap", false) ? 1 : q;
+            if (where == 0) b.add(shown);
+            else if (where == 1) t.add(shown);
         }
+        int[] beside = new int[b.size()], there = new int[t.size()];
+        for (int i = 0; i < beside.length; ++i) beside[i] = b.get(i);
+        for (int i = 0; i < there.length; ++i) there[i] = t.get(i);
         if (!playing()) {
             beside = new int[0];
             there = new int[0];
@@ -798,6 +855,7 @@ final class Shell {
         }
         // (the pictures beside the game: as wide as the column, stacked, both made smaller together if they're taller)
         final int[] pics = new int[beside.length * 7];
+        tapAt.setEmpty();
         if (beside.length > 0) {
             float w = col.width() - 2 * m, total = 0;
             for (int q : beside) total += picH(q, w);
@@ -817,10 +875,11 @@ final class Shell {
                 pics[i * 7 + 4] = Math.round(y + h) - y0;
                 pics[i * 7 + 5] = 0;
                 pics[i * 7 + 6] = rowsOf(beside[i]);
+                if (tapMode) tapAt.set(x0, y0, x0 + pics[i * 7 + 3], y0 + pics[i * 7 + 4]);
                 y += h + m;
             }
         }
-        secondView.show(there, mode == 4);
+        secondView.show(there, tapMode && mw == 1);
         GoldBoxActivity.nativeRemote(there.length > 0);
         final boolean noComp = col.isEmpty();
         final int[] v = {game.left, game.top, game.width(), game.height(),
@@ -852,6 +911,32 @@ final class Shell {
             pics.tap = tap;
             pics.invalidate();
         }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent e) {
+            // (a touch on the journal / PDF here gives it the controller - Tom, 2026-12-04)
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                final boolean f = viewerAway();
+                if (f != otherFocus) {
+                    otherFocus = f;
+                    invalidate();
+                }
+            }
+            return super.dispatchTouchEvent(e);
+        }
+
+        @Override
+        protected void dispatchDraw(Canvas c) {
+            super.dispatchDraw(c);
+            if (otherFocus && viewerAway()) {
+                // (the controller's here: a thin gold outline round the viewer)
+                final float w = 3 * getResources().getDisplayMetrics().density;
+                final Paint p = paint(GOLD);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(w);
+                c.drawRect(w / 2, w / 2, getWidth() - w / 2, getHeight() - w / 2, p);
+            }
+        }
     }
 
     /** The second screen's pictures (as large as they fit, side by side or stacked) and its strip at the hand's side. */
@@ -870,12 +955,11 @@ final class Shell {
 
         private float r() { return 18 * sdp; }
 
-        /** The strip's buttons: swap, Layout, the key (the map has one), Jump Here (Developer Mode), the menu. */
+        /** The strip's buttons: Swap, the key (the map has one), Jump Here (Developer Mode), the menu. */
         private int[] kinds() {
             final java.util.List<Integer> k = new java.util.ArrayList<>();
             if (playing()) {
                 k.add(3);
-                k.add(6);
                 if (content.key) k.add(4);
                 if (devOn) k.add(5);
             }
@@ -981,7 +1065,6 @@ final class Shell {
                 if (Math.hypot(x - bx(), y - by(i, k.length)) >= r() + 10 * sdp) continue;
                 performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                 if (k[i] == 3) dualSwap();
-                else if (k[i] == 6) layoutList(i, k.length);
                 else if (k[i] == 4) GoldBoxActivity.nativeMenu(CompView.OP_KEY, 0, 0);
                 else if (k[i] == 5) GoldBoxActivity.nativeMenu(24, 0, 0);
                 else buttonTap(START);
@@ -993,34 +1076,6 @@ final class Shell {
                 dualSwap();
             }
             return true;
-        }
-
-        /** Layout's list, by its button: the five places for the map and the party, the one in use ticked. */
-        private void layoutList(int i, int n) {
-            final View anchor = new View(getContext());
-            final SecondView sv = secondView;
-            if (sv == null) return;
-            sv.addView(anchor, new FrameLayout.LayoutParams(1, 1));
-            anchor.setX(bx());
-            anchor.setY(by(i, n));
-            final android.widget.PopupMenu menu = new android.widget.PopupMenu(
-                    new android.view.ContextThemeWrapper(getContext(), android.R.style.Theme_Material), anchor,
-                    stripLeft() ? android.view.Gravity.START : android.view.Gravity.END);
-            final int now = dualLayout();
-            for (int j = 0; j < DUAL_LAYOUTS.length; ++j) {
-                final boolean beside = j == 0 || j == 1 || j == 3;
-                final android.view.MenuItem it = menu.getMenu().add(1, j, j,
-                        beside && !roomBeside ? DUAL_LAYOUTS[j] + " (No Room Beside the Game)" : DUAL_LAYOUTS[j]);
-                it.setCheckable(true).setChecked(j == now).setEnabled(!beside || roomBeside);
-            }
-            menu.getMenu().setGroupCheckable(1, true, true);
-            menu.setOnMenuItemClickListener(it -> {
-                prefs.edit().putInt("dual_layout", it.getItemId()).apply();
-                relayout(false);
-                return true;
-            });
-            menu.setOnDismissListener(d -> sv.removeView(anchor));
-            menu.show();
         }
     }
 
@@ -1177,6 +1232,22 @@ final class Shell {
 
         @Override
         public boolean dispatchTouchEvent(MotionEvent e) {
+            if (secondView != null) {
+                // (two screens: a touch here gives the controller back to the game; the map beside the game with the
+                // party On a Tap - a tap flips it)
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN && otherFocus) {
+                    otherFocus = false;
+                    secondView.invalidate();
+                }
+                if (!tapAt.isEmpty() && tapAt.contains(e.getX(), e.getY()) && !drawer.isOpen() && !page()
+                        && !notice.isUp() && !journal.isUp() && !pdf.isUp()) {
+                    if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                        dualSwap();
+                    }
+                    return true;
+                }
+            }
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN && !drawer.isOpen() && !page() && !notice.isUp()) {
                 controller(false);
                 // (a touch on the game puts away what isn't pinned)

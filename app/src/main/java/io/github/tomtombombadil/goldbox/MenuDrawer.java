@@ -176,13 +176,41 @@ final class MenuDrawer extends FrameLayout {
         fit(w);
     }
 
+    /** The second screen's window: what its system bars and any cutout cover (left, top, right, bottom). */
+    private int[] windowInsets() {
+        final int[] ins = new int[4];
+        if (android.os.Build.VERSION.SDK_INT < 23) return ins;
+        final android.view.WindowInsets wi = getRootWindowInsets();
+        if (wi == null) return ins;
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            final android.graphics.Insets i = wi.getInsets(android.view.WindowInsets.Type.systemBars()
+                    | android.view.WindowInsets.Type.displayCutout());
+            ins[0] = i.left;
+            ins[1] = i.top;
+            ins[2] = i.right;
+            ins[3] = i.bottom;
+        } else {
+            ins[0] = wi.getSystemWindowInsetLeft();
+            ins[1] = wi.getSystemWindowInsetTop();
+            ins[2] = wi.getSystemWindowInsetRight();
+            ins[3] = wi.getSystemWindowInsetBottom();
+        }
+        return ins;
+    }
+
+    @Override
+    public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets wi) {
+        if (!(getContext() instanceof GoldBoxActivity)) post(() -> fit(getWidth()));
+        return super.onApplyWindowInsets(wi);
+    }
+
     /** The panel's width and padding for the screen as it is (the cutout's side changes with a half turn). */
     private void fit(int w) {
         if (w <= 0) return;
         // (a camera cutout / notch at the left or the top - a phone sideways, or upright: kept clear, the panel
         // reaching to the screen's edge behind it; Tom, 2026-11-24)
-        // (on the second screen - Tom, 2026-12-04 - no cutout there)
-        final int[] ins = getContext() instanceof GoldBoxActivity ? ((GoldBoxActivity) getContext()).cutoutInsets() : new int[4];
+        // (on the second screen - Tom, 2026-12-04: its own window's bars and cutout, else the panel ran off its foot)
+        final int[] ins = getContext() instanceof GoldBoxActivity ? ((GoldBoxActivity) getContext()).cutoutInsets() : windowInsets();
         final boolean right = fromRight();
         final int side = right ? ins[2] : ins[0];
         final int pw = Math.min(px(360), Math.round(w * 0.88f)) + side;
@@ -252,6 +280,7 @@ final class MenuDrawer extends FrameLayout {
     }
 
     private void slide(boolean in) {
+        if (!in) closePick();
         if (in == shown) return;
         shown = in;
         if (getContext() instanceof GoldBoxActivity) ((GoldBoxActivity) getContext()).updateBack();
@@ -573,6 +602,11 @@ final class MenuDrawer extends FrameLayout {
         int now = 0;
         for (int i = 0; i < it.opts.length; ++i) if (plain(it.opts[i]).equals(it.value)) now = i;
         final int cur = now, n = it.opts.length;
+        if (!(getContext() instanceof GoldBoxActivity)) {
+            // (the second screen - Tom, 2026-12-04: Android's pop-up ran off its foot; the list drawn in the menu)
+            choiceList(anchor, r, cur);
+            return;
+        }
         final android.widget.PopupMenu m = new android.widget.PopupMenu(
                 new android.view.ContextThemeWrapper(getContext(), android.R.style.Theme_Material), anchor, Gravity.END);
         for (int i = 0; i < n; ++i) {
@@ -610,6 +644,82 @@ final class MenuDrawer extends FrameLayout {
         });
         anchor.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         m.show();
+    }
+
+    private FrameLayout pick;
+
+    /** A choice's values as a list over the menu, inside its window (the second screen): a tap picks, outside closes. */
+    private void choiceList(View anchor, Row r, int cur) {
+        final Item it = r.item;
+        final int n = it.opts.length;
+        closePick();
+        final Context c = getContext();
+        pick = new FrameLayout(c);
+        pick.setBackgroundColor(0x8004060E);
+        pick.setClickable(true);
+        pick.setOnClickListener(v -> closePick());
+        final LinearLayout card = new LinearLayout(c);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setClickable(true);
+        final GradientDrawable bg = new GradientDrawable();
+        bg.setColor(LIT);
+        bg.setCornerRadius(px(16));
+        bg.setStroke(Math.max(1, px(1)), GOLD);
+        card.setBackground(bg);
+        card.setPadding(px(6), px(8), px(6), px(8));
+        final TextView head = text(c, 16, GOLD, true);
+        head.setText(it.name);
+        head.setPadding(px(14), px(4), px(14), px(8));
+        card.addView(head);
+        final LinearLayout col = new LinearLayout(c);
+        col.setOrientation(LinearLayout.VERTICAL);
+        for (int i = 0; i < n; ++i) {
+            final boolean can = !it.opts[i].startsWith("\u0002");
+            final String v = plain(it.opts[i]);
+            final LinearLayout row = new LinearLayout(c);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(px(14), 0, px(14), 0);
+            final TextView tick = text(c, 18, GOLD, true);
+            tick.setText(i == cur ? "✓" : "");
+            row.addView(tick, new LinearLayout.LayoutParams(px(28), ViewGroup.LayoutParams.WRAP_CONTENT));
+            final TextView t = text(c, 16, can ? CREAM : MUTED, false);
+            final Typeface f = faceFor(r, v);
+            if (f != null) t.setTypeface(f);
+            t.setText(v);
+            row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            if (can) {
+                final int k = (i - cur + n) % n;
+                row.setBackgroundResource(android.R.drawable.list_selector_background);
+                row.setOnClickListener(x -> {
+                    x.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    closePick();
+                    if (k != 0) tap(anchor, 19, r.index, k);
+                });
+            }
+            col.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, px(48)));
+        }
+        final ScrollView sv = new ScrollView(c);
+        sv.addView(col);
+        // (never taller than the window: the rest scrolls)
+        final int[] ins = windowInsets();
+        final int room = getHeight() - ins[1] - ins[3] - px(48) - px(60);
+        final int want = n * px(48);
+        card.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                room > 0 && want > room ? room : ViewGroup.LayoutParams.WRAP_CONTENT));
+        final int w = Math.min(px(320), Math.max(px(200), panel.getWidth() - px(32)));
+        final LayoutParams lp = new LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT,
+                (fromRight() ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL);
+        lp.leftMargin = px(16) + ins[0];
+        lp.rightMargin = px(16) + ins[2];
+        pick.addView(card, lp);
+        addView(pick, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        anchor.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+    }
+
+    private void closePick() {
+        if (pick != null) removeView(pick);
+        pick = null;
     }
 
     /** A typeface for a span (TypefaceSpan takes a Typeface only from Android 9). */

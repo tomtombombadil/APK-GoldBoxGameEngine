@@ -88,6 +88,19 @@ final class PdfView extends FrameLayout {
         count.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         count.setPadding(px(12), 0, px(8), 0);
         bar.addView(count, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // (two screens - Tom, 2026-12-04: the PDF on either, this button moving it, as the journal's; shown only then)
+        mover = new TextView(c);
+        mover.setText("⇅");
+        mover.setTextColor(0xFFE8B840);
+        mover.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        mover.setGravity(Gravity.CENTER);
+        mover.setContentDescription("Move the PDF to the other screen");
+        mover.setVisibility(GONE);
+        mover.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            if (move != null) move.run();
+        });
+        bar.addView(mover, new LinearLayout.LayoutParams(px(48), px(48)));
         final TextView close = new TextView(c);
         close.setText("✕");
         close.setTextColor(0xFFE8B840);
@@ -138,6 +151,15 @@ final class PdfView extends FrameLayout {
     private int px(float v) { return Math.round(v * dp); }
 
     boolean isUp() { return up; }
+
+    private TextView mover;
+    private Runnable move;
+
+    /** Two screens: the button that moves the PDF (and the journal) to the other one (null: one screen - none). */
+    void setMover(Runnable r) {
+        move = r;
+        mover.setVisibility(r == null ? GONE : VISIBLE);
+    }
 
     // ---- The book: its pages in reading order, and the screens they're shown on ----
     //

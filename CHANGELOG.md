@@ -3,6 +3,28 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.37.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.47.0 (was 0.45.0 - 0.46.0's Gold Box Companion music packs and the two volumes come
+with it) and the CYD engine 0.259.1. **Two screens, simpler** (Tom, 2026-12-04, 0.36.0 on his AYN Thor: "It seems
+kludged together ... make it intuitive and easy"):
+
+- **Display › Game / Map / Party / Journal Screen** (the front end's lines, shown only with two screens): the map,
+  the party and the journal relative to the game - Game's Screen (beside the game where there's room; greyed on a 4:3
+  game screen) or Other Screen; the party also On a Tap of the map. `Shell.dual` / `setDual` (prefs `dual_map` 1,
+  `dual_party` 0, `dual_journal` 1 - 0.36.0's `dual_journal_here` carried over), `mapWhere` / `partyWhere`.
+- **The Layout button and its list gone** (`dual_layout` no longer read). **Swap**: on different screens the map and
+  the party trade screens (the lines follow), on one they trade places (`dual_swap`), the party On a Tap - the tap
+  (`dual_tap`); a tap on the map beside the game flips it too (`tapAt`, the root's touches).
+- **The move button on the PDF viewer** as on the journal's (`PdfView.setMover`) - it had been on the text viewer only.
+- **The controller follows the screen last touched** (`Shell.otherFocus`, `viewerKeys`): a journal / PDF on the other
+  screen leaves the controller with the game, and the front end lets the game run (PM 0.47.0's `journal_detach`;
+  a PDF from the Journal list closes the menu behind it); a touch on the viewer gives it the controller - a thin
+  gold outline round it - and a touch on the game's screen gives it back. Android's Back the same.
+- **The second screen's menu inside its window**: its system bars' insets (`MenuDrawer.windowInsets`), and a choice's
+  values listed over the menu, scrolling when long (`choiceList`) in place of Android's pop-up, which ran off the
+  foot. One-screen devices unchanged (Tom).
+
 ## [0.36.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.45.0 and the CYD engine 0.258.1. **Two screens** (Tom, 2026-12-04 - his AYN Thor, RG DS,

@@ -147,6 +147,20 @@ public class GoldBoxActivity extends SDLActivity {
     /** The front end: Display › Game Screen (0 Primary, 1 Secondary). */
     public int gameScreen() { return Dual.gameScreen(this); }
 
+    /** The front end: Display's Screens - the map (0), the party (1), the journal (2): where each goes (Shell.dual). */
+    public int dualSetting(int which) { return shell != null ? shell.dual(which) : 0; }
+
+    /** The front end: a Screens line changed - which * 16 + its value. */
+    public void onShellDual(int v) {
+        runOnUiThread(() -> { if (shell != null) shell.setDual(v >> 4, v & 15); });
+    }
+
+    /** The front end: the game's screen has room beside the game (else Game's Screen is greyed for the pictures). */
+    public int dualRoom() { return shell != null && shell.dualRoom() ? 1 : 0; }
+
+    /** The front end: the journal's viewer is on the screen without the game - the game goes on while it's open. */
+    public int journalAway() { return shell != null && shell.journalAway() ? 1 : 0; }
+
     /**
      * The front end: Display › Game Screen changed - kept, and the game moved to that screen (Android moves the
      * running game's task there; the second screen's views follow to the other one).
@@ -340,7 +354,7 @@ public class GoldBoxActivity extends SDLActivity {
             leave();
             return;
         }
-        if (shell.pdf().isUp()) {
+        if (shell.pdf().isUp() && shell.viewerKeys()) {
             shell.pdf().close();
             return;
         }
@@ -352,7 +366,7 @@ public class GoldBoxActivity extends SDLActivity {
             shell.jump().cancel();
             return;
         }
-        if (shell.journal().isUp()) {
+        if (shell.journal().isUp() && shell.viewerKeys()) {
             shell.journal().back();
             return;
         }
@@ -371,13 +385,13 @@ public class GoldBoxActivity extends SDLActivity {
         if (shell != null && event.getAction() == KeyEvent.ACTION_DOWN && event.getKeyCode() != KeyEvent.KEYCODE_BACK
                 && fromController(event.getDevice(), event.getSource())) shell.controller(true);
         // (a PDF or a journal entry up: Back, B and the rest are its own - not the game's)
-        if (shell != null && shell.pdf().key(event)) return true;
+        if (shell != null && shell.viewerKeys() && shell.pdf().key(event)) return true;
         // (the Character Editor: Back closes it, its changes kept - its typing box is a window of its own)
         if (shell != null && (shell.editor().isUp() || shell.jump().isUp()) && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             if (event.getAction() == KeyEvent.ACTION_UP) back();
             return true;
         }
-        if (shell != null && shell.journal().key(event)) return true;
+        if (shell != null && shell.viewerKeys() && shell.journal().key(event)) return true;
         return super.dispatchKeyEvent(event);
     }
 

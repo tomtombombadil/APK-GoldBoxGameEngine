@@ -524,6 +524,23 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   simpler"**: Tom's idea - Display lines choosing the screen of each: the game, the map, the party, the journal;
   then the one-screen layout buttons to match. A separate layout per map / party position isn't needed with a swap
   button. **Tom is trying it more before anything changes** - a proposal first, nothing built until he chooses.
+- **Tom, 2026-12-04 (14:02) - the simpler two screens, agreed** ("I agree with your suggestions"; **one-screen devices
+  stay as they are**): **Display › Screens** (only with two screens) - **Game: Primary / Secondary; Map: Game's
+  Screen / Other Screen; Party: Game's Screen / Other Screen / On a Tap; Journal: Game's Screen / Other Screen**
+  (relative to the game, so moving the game never makes a nonsense mix). The app arranges: a picture on the game's
+  screen beside the game where there's room (a 4:3 game screen: greyed, "No room - shown on the other screen"); two
+  on one screen side by side or stacked, whichever is larger; nothing beside it, the game centred; **the menu always
+  on the screen without the game**. **The strip: Swap, Map Markers, Menu** (+ Jump Here in Developer Mode) - **no
+  Layout button**; **Swap: on different screens they trade screens, on one they trade places, Party on a Tap - the
+  tap**. **The move button on both viewers** (text and PDF), the same as the Journal line. **The controller follows
+  the screen last touched**: a journal / PDF on the other screen leaves it with the game and the game runs; a tap on
+  the viewer gives it the controller (a thin gold outline), a tap on the game's screen gives it back. The choice
+  lists on the second screen drawn inside the menu (Android's pop-up ran off the bottom).
+  **Built** (0.37.0, PM 0.47.0): the front end's Map / Party / Journal Screen lines (`shell::dual` -> `Shell.dual`,
+  prefs `dual_map` / `dual_party` / `dual_journal`); the Layout button and `dual_layout` gone; `Shell.dualSwap` by
+  `mapWhere` / `partyWhere`; `PdfView.setMover`; `Shell.otherFocus` / `viewerKeys` (a touch on either screen) with the
+  gold outline; the front end's `journal_detach` / op 25 let go of a viewer on the other screen;
+  `MenuDrawer.choiceList` / `windowInsets` on the second screen.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
