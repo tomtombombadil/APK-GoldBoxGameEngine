@@ -516,6 +516,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Map Markers, Jump Here, Menu; prefs `dual_layout` 0 - 4, `dual_swap`, `dual_tap`, `dual_journal_here`); the menu,
   editor, picker, journal and PDF views made a second time in the second screen's context and the text routed to the
   ones in use (`route`). Tested on the emulator's simulated second screen only; Tom's devices are the real test.
+- **Tom, 2026-12-04 (13:39) - 0.36.0 on the Thor**: the map and party on the second screen and the Layout button work.
+  Wrong: **no move button on the journal / cluebook viewer** (a PDF's bar has page numbers and X, room for it - the
+  mover was only on the text viewer); **an open journal / PDF captures the controller** - the game can't be played
+  with the cluebook open on the other screen (**the controller goes to the screen last tapped**); **the second
+  screen's menu runs off the bottom** (Game Screen's list worst). **"It seems kludged together ... needs to be
+  simpler"**: Tom's idea - Display lines choosing the screen of each: the game, the map, the party, the journal;
+  then the one-screen layout buttons to match. A separate layout per map / party position isn't needed with a swap
+  button. **Tom is trying it more before anything changes** - a proposal first, nothing built until he chooses.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

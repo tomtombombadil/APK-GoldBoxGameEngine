@@ -3,6 +3,9 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **Two screens, simpler** (Tom, 2026-12-04 13:39, from the Thor): his findings in CLAUDE.md; a proposal put to
+      him (each thing's screen as Display lines, the strip cut down, the controller following the last screen
+      touched). Waiting for his choice before building - he is trying 0.36.0 more first.
 - [ ] **Two screens, 0.36.0 - to try on the Thor, RG DS and Retroid + add-on** (built 2026-12-04; mock-up
       https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua): the menu, the map and the party on the second screen; the
       strip's Swap and Layout (all five choices); "Tap for the Party"; the journal's ⇅ button; Display › Game Screen
