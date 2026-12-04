@@ -3,14 +3,12 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
-- [ ] **Dual-screen devices** (Tom, 2026-12-04; his answers in CLAUDE.md): **mock-up for Tom's review** -
-      https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua (Thor default, the Layout list, the menu and the journal on
-      the second screen, RG DS, Retroid Pocket 5 + add-on). Findings: Thor top 1920 x 1080 (Android's display 0),
-      bottom 1240 x 1080; RG DS (Android) 640 x 480 both; RG DS Plus 1024 x 768 both (Linux - the PM port's, a
-      secondary goal); Retroid add-on 1920 x 1080 (the Pocket 5's own screen is the primary). Way to build: a
-      `Presentation` on the secondary, NOT_FOCUSABLE so the controller stays with the game; SDL draws on one window
-      only, so the front end hands the Map / Party pictures' pixels to Java when they change (PM change); the
-      emulator fakes a second screen (`settings put global overlay_display_devices 1240x1080/320`).
+- [ ] **Two screens, 0.36.0 - to try on the Thor, RG DS and Retroid + add-on** (built 2026-12-04; mock-up
+      https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua): the menu, the map and the party on the second screen; the
+      strip's Swap and Layout (all five choices); "Tap for the Party"; the journal's ⇅ button; Display › Game Screen
+      both ways in a game; a controller's buttons always reaching the game (also after a tap on the second screen);
+      the add-on unplugged mid-game. Checked here on the emulator's simulated second screen: the menu there, Game
+      Screen moving the game both ways with the rest following - not in a game (no saved party on it).
 - [ ] **0.35.1 (the code review's fixes)**: the next update from the app's own Check for Updates is the updater's real
       test (its install step moved off the screen's thread). Also: a PDF turned sideways and back - sharp both ways;
       the Character Editor's name - lower case comes out in capitals, accents and emoji dropped.

@@ -780,7 +780,13 @@ public class SetupActivity extends Activity {
         // (the game in a task of its own, these screens' task gone with them: Back at the chooser leaves the app -
         // Tom, 2026-11-29, his Tab S2 after a first start: Back there brought these screens back)
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(i);
+        // (two screens - Tom, 2026-12-04: the game on Display › Game Screen's, whichever screen this was started on -
+        // the Thor's launcher can start it from its lower screen)
+        try {
+            startActivity(i, Dual.exactly(Dual.gameDisplay(this)));
+        } catch (RuntimeException e) {
+            startActivity(i);
+        }
         finishAndRemoveTask();
     }
 

@@ -40,18 +40,161 @@ public class GoldBoxActivity extends SDLActivity {
     /** The Character Editor page's taps (EditorView; the front end's android_editor_op): an op, a number, a text. */
     static native void nativeEditor(int op, int arg, String text);
 
+    /** Two screens: the front end sends the Map / Party pictures' pixels (onShellPictures) while this is on. */
+    static native void nativeRemote(boolean on);
+
     private Shell shell;
+    private static java.lang.ref.WeakReference<GoldBoxActivity> now = new java.lang.ref.WeakReference<>(null);
+
+    /** The running game's Shell (SecondActivity: the second screen's views are its). */
+    static Shell shellNow() {
+        final GoldBoxActivity a = now.get();
+        return a == null || a.isFinishing() ? null : a.shell;
+    }
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         if (mBrokenLibraries || mLayout == null) return;
         shell = new Shell(this);
+        now = new java.lang.ref.WeakReference<>(this);
         updateBack();
         mLayout.addView(shell.root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
         // (the update check when the app opens - quiet, the GitHub build's alone; a moment after, the chooser up)
         if (saved == null) mLayout.postDelayed(() -> safely(() -> Updater.check(this, true, false)), 4000);
+        // (a second screen - Tom, 2026-12-04: watched for as it comes and goes)
+        final android.hardware.display.DisplayManager dm =
+                (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+        if (dm != null) dm.registerDisplayListener(displays, new android.os.Handler(getMainLooper()));
+        ui.post(this::syncSecond);
+    }
+
+    // ---- Two screens (Tom, 2026-12-04: the AYN Thor, the RG DS, a Retroid with its add-on)
+
+    private SecondScreen presentation;
+    private int secondOn = -1;              // (the display the second screen's views are on; -1 none)
+    private long secondAsked;               // (when SecondActivity was last asked for)
+
+    private final android.hardware.display.DisplayManager.DisplayListener displays =
+            new android.hardware.display.DisplayManager.DisplayListener() {
+                @Override public void onDisplayAdded(int id) { syncLater(); }
+                @Override public void onDisplayRemoved(int id) { syncLater(); }
+                @Override public void onDisplayChanged(int id) { syncLater(); }
+            };
+
+    private final Runnable syncNow = this::syncSecond;
+    // (timers on the main thread's own handler: a view's posts can wait while its window moves between screens)
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    private void syncLater() {
+        ui.removeCallbacks(syncNow);
+        ui.postDelayed(syncNow, 300);
+    }
+
+    /** The second screen's views on the screen that isn't the game's - or gone, with no such screen. */
+    void syncSecond() {
+        if (shell == null || isFinishing() || moving >= 0) return;      // (mid-move: when it's done)
+        final android.view.Display other = Dual.second(this, Dual.displayOf(this));
+        final int want = other == null ? -1 : other.getDisplayId();
+        final boolean up = presentation != null || SecondActivity.current != null;
+        if (want == secondOn && up == (want >= 0)) return;
+        // (an activity just asked for and not up yet - a slow device: not asked for again meanwhile)
+        if (want == secondOn && want >= 0 && android.os.SystemClock.uptimeMillis() - secondAsked < 4000) return;
+        closeSecond();
+        if (other == null) return;
+        secondOn = want;
+        if (Dual.presentable(other)) {
+            try {
+                presentation = new SecondScreen(this, other, shell);
+                presentation.show();
+                return;
+            } catch (RuntimeException e) {
+                android.util.Log.w("GoldBox", "second screen as a presentation: " + e);
+                presentation = null;
+            }
+        }
+        try {
+            final Intent i = new Intent(this, SecondActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            secondAsked = android.os.SystemClock.uptimeMillis();
+            startActivity(i, Dual.exactly(want));      // (the primary too: never the caller's own screen)
+        } catch (RuntimeException e) {
+            android.util.Log.w("GoldBox", "second screen as an activity: " + e);
+            secondOn = -1;
+        }
+    }
+
+    private void closeSecond() {
+        secondOn = -1;
+        if (presentation != null) {
+            try {
+                presentation.dismiss();
+            } catch (RuntimeException ignored) {
+                // (its screen already gone)
+            }
+            presentation = null;
+        }
+        if (SecondActivity.current != null) SecondActivity.current.finish();
+        if (shell != null) shell.detachSecond(null);
+    }
+
+    /** The front end: the screens it may offer Display › Game Screen for (1, or 2 with a second one). */
+    public int screens() {
+        return Dual.other(this, Dual.displayOf(this)) != null ? 2 : 1;
+    }
+
+    /** The front end: Display › Game Screen (0 Primary, 1 Secondary). */
+    public int gameScreen() { return Dual.gameScreen(this); }
+
+    /**
+     * The front end: Display › Game Screen changed - kept, and the game moved to that screen (Android moves the
+     * running game's task there; the second screen's views follow to the other one).
+     */
+    public void onShellGameScreen(int v) {
+        runOnUiThread(() -> {
+            Dual.setGameScreen(this, v);
+            final int target = Dual.gameDisplay(this);
+            if (target == Dual.displayOf(this) || Build.VERSION.SDK_INT < 26) return;
+            closeSecond();
+            try {
+                final Intent i = new Intent(this, GoldBoxActivity.class);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                startActivity(i, android.app.ActivityOptions.makeBasic().setLaunchDisplayId(target).toBundle());
+            } catch (RuntimeException e) {
+                android.util.Log.w("GoldBox", "game screen: " + e);
+            }
+            // (the second screen's views put back once the game is on its new screen - looked for every half second, up
+            // to 10 s; Android didn't move it: the next start puts the game there - SetupActivity starts it on that screen)
+            moving = target;
+            waitMoved(0);
+        });
+    }
+
+    private int moving = -1;                // (the screen the game is being moved to; -1 none)
+
+    private void waitMoved(int tries) {
+        if (isFinishing() || moving < 0) return;
+        if (Dual.displayOf(this) == moving || tries >= 20) {
+            if (Dual.displayOf(this) != moving)
+                android.widget.Toast.makeText(this, "The game moves to that screen the next time you start the app.",
+                        android.widget.Toast.LENGTH_LONG).show();
+            moving = -1;
+            syncSecond();
+            return;
+        }
+        ui.postDelayed(() -> waitMoved(tries + 1), 500);
+    }
+
+    /** The front end: the Map / Party pictures' pixels for the second screen (a null `a`: none shown now). */
+    public void onShellPictures(int[] a, int[] b, int aRows, int bRows) {
+        runOnUiThread(() -> { if (shell != null) shell.pictures(a, b); });
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        syncLater();        // (moved to another screen: the second screen's views to the other one)
     }
 
     @Override
@@ -315,7 +458,7 @@ public class GoldBoxActivity extends SDLActivity {
 
     /** The Journal list's Documents: a game's PDF (its device path), a page at a time (the front end calls this). */
     public void openPdf(String path, String title) {
-        runOnUiThread(() -> { if (shell != null) shell.pdf().open(path, title); });
+        runOnUiThread(() -> { if (shell != null) shell.openPdf(path, title); });
     }
 
     /**
@@ -383,6 +526,12 @@ public class GoldBoxActivity extends SDLActivity {
 
     @Override
     protected void onDestroy() {
+        final android.hardware.display.DisplayManager dm =
+                (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+        if (dm != null) dm.unregisterDisplayListener(displays);
+        ui.removeCallbacksAndMessages(null);
+        moving = -1;
+        closeSecond();
         super.onDestroy();
         // The front end keeps its state in statics, as a program does: a fresh
         // process for the next start, not this one's leftovers (the folder

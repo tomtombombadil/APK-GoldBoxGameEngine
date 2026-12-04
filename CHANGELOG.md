@@ -3,6 +3,27 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.36.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.45.0 and the CYD engine 0.258.1. **Two screens** (Tom, 2026-12-04 - his AYN Thor, RG DS,
+Retroid Pocket 5 with the Dual Screen Add-On; mock-up https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua):
+
+- **The second screen** (`Dual`, `SecondScreen` - a presentation window where Android offers one, else
+  `SecondActivity` on that display; never focusable, so the controller's keys stay with the game): the menu, the
+  Character Editor, Developer Mode's picker, the journal and a PDF (unless moved), and the Map / Party pictures the
+  player puts there - drawn by the app from the pixels the front end sends (`onShellPictures`, PM 0.45.0's
+  `nativeRemote`). Its strip at the hand's side: Swap, Layout, Map Markers, Jump Here (Developer Mode), Menu.
+- **Layout** (the strip's list): Party beside the game / Map on the second screen (the default where the game's screen
+  has room - 16:9), Map beside / Party on the second, both on the second (the default on a 4:3 screen), both beside,
+  Map on the second with the Party on a tap ("Tap for the Party"). With nothing beside it the game is centred. Swap
+  exchanges the map and the party wherever they are.
+- **The journal's ⇅ button** moves it (and a PDF) between the screens; remembered.
+- **Display > Game Screen: Primary / Secondary** (the front end's, shown with two screens): the game's screen, kept in
+  a file of its own (the folder screen's process starts the game there - `Dual.exactly`); a running game is moved by
+  Android where it can, else at the next start.
+- The second screen unplugged or folded away: everything back on the game's screen, as before. GoldBoxActivity takes
+  density changes (moving between screens) without being made again.
+
 ## [0.35.1] - 2026-12-01
 
 Built on PM-GoldBoxGameEngine 0.44.3 and the CYD engine 0.258.1. The app's own code review (Tom, 2026-12-01;

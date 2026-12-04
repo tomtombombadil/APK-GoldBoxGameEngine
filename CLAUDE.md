@@ -510,6 +510,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   (default Primary; the game's window on that display, `ActivityOptions.setLaunchDisplayId`; the rest on the other).
   Android knows primary / secondary, not top / bottom (the Retroid's primary is its lower screen). The secondary
   removed mid-game (the add-on unplugged): the game back on the primary, the rest as on a one-screen device.
+  **06:52 Tom: "build it"** - **Built** (0.36.0, PM 0.45.0): `Dual` (screens, Game Screen kept in files/game_screen),
+  `SecondScreen` (a presentation, NOT_FOCUSABLE) / `SecondActivity` (where a presentation can't go - the primary when
+  the game is on the secondary), `Shell.attachSecond` / `relayoutDual` / `SecondView` (the strip: Swap, Layout,
+  Map Markers, Jump Here, Menu; prefs `dual_layout` 0 - 4, `dual_swap`, `dual_tap`, `dual_journal_here`); the menu,
+  editor, picker, journal and PDF views made a second time in the second screen's context and the text routed to the
+  ones in use (`route`). Tested on the emulator's simulated second screen only; Tom's devices are the real test.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

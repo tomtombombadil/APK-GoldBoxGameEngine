@@ -79,6 +79,19 @@ final class JournalView extends FrameLayout {
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // (two screens - Tom, 2026-12-04: the journal on either, this button moving it; shown only then)
+        mover = new TextView(c);
+        mover.setText("⇅");
+        mover.setTextColor(0xFFE8B840);
+        mover.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        mover.setGravity(Gravity.CENTER);
+        mover.setContentDescription("Move the journal to the other screen");
+        mover.setVisibility(GONE);
+        mover.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            if (move != null) move.run();
+        });
+        bar.addView(mover, new LinearLayout.LayoutParams(px(48), px(48)));
         final TextView close = new TextView(c);
         close.setText("✕");
         close.setTextColor(0xFFE8B840);
@@ -106,6 +119,15 @@ final class JournalView extends FrameLayout {
         hl.setMargins(px(16), px(16), px(16), px(16));
         addView(hints, hl);
         hints.setVisibility(GONE);
+    }
+
+    private final TextView mover;
+    private Runnable move;
+
+    /** Two screens: the button that moves the journal to the other one (null: one screen - no button). */
+    void setMover(Runnable r) {
+        move = r;
+        mover.setVisibility(r == null ? GONE : VISIBLE);
     }
 
     private int px(float v) { return Math.round(v * dp); }

@@ -181,7 +181,8 @@ final class MenuDrawer extends FrameLayout {
         if (w <= 0) return;
         // (a camera cutout / notch at the left or the top - a phone sideways, or upright: kept clear, the panel
         // reaching to the screen's edge behind it; Tom, 2026-11-24)
-        final int[] ins = ((GoldBoxActivity) getContext()).cutoutInsets();
+        // (on the second screen - Tom, 2026-12-04 - no cutout there)
+        final int[] ins = getContext() instanceof GoldBoxActivity ? ((GoldBoxActivity) getContext()).cutoutInsets() : new int[4];
         final boolean right = fromRight();
         final int side = right ? ins[2] : ins[0];
         final int pw = Math.min(px(360), Math.round(w * 0.88f)) + side;
