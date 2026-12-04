@@ -503,6 +503,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   primary has it, a 4:3 one doesn't) or on the secondary, together or apart, the player choosing which is where; the
   swap (map <-> party) stays. **The journal viewer on either screen, a button moving it.** Mock-ups first. Findings
   and the way to build it: docs/TODO.md "Dual-screen devices".
+  Mock-up https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua - **06:48 Tom: "The mock ups look good."** **The Party put
+  away (Thor): the game centred on the top screen, the map on the second; a tap on the map shows the Party, another
+  the map** (as a phone sideways; "Tap for the Party" on it) - its artboard added.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
