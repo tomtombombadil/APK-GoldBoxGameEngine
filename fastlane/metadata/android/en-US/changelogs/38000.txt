@@ -1,0 +1,1 @@
+The cluebook maps now work with the GOG versions of Secret of the Silver Blades and Gateway to the Savage Frontier, whose cluebooks weren't recognised before. Their maps are straightened and named like the other games'. Your cluebook maps are made again the first time you start this version.

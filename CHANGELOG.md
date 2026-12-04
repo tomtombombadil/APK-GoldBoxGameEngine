@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.38.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.48.0 and the CYD engine 0.260.0. **GOG Secret's and GOG Gateway's cluebooks** (Tom,
+2026-12-04, his RG DS: not recognised - their own scans, no text layer): the engine's tables for them (the Steam
+books' grids carried onto their pages, every map named); 1-bit pictures read (GOG Gateway's). No Map Markers key
+for those two (no text to read the entries from). The front end's cluebook stamp 15: an updated app makes the
+cluebook maps again at its first start, stopping at Your Games as before.
+
 ## [0.37.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.47.0 (was 0.45.0 - 0.46.0's Gold Box Companion music packs and the two volumes come

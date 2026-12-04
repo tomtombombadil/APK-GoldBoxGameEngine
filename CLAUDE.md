@@ -541,6 +541,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `mapWhere` / `partyWhere`; `PdfView.setMover`; `Shell.otherFocus` / `viewerKeys` (a touch on either screen) with the
   gold outline; the front end's `journal_detach` / op 25 let go of a viewer on the other screen;
   `MenuDrawer.choiceList` / `windowInsets` on the second screen.
+- **Tom, 2026-12-04 (16:01 - 16:06)**: on his RG DS (Android, GOG games) **GOG Secret's and GOG Gateway's cluebooks
+  weren't recognised** - their own scans (no text layer; Gateway 96 dpi 1-bit, Secret two parts at 300 dpi), never
+  given tables (the engine's TODO "Cluebook gaps"). **"Build those out now. That should have been done long before I
+  announced the Android release on Reddit!"** - their maps, area names and markers.
+  **Built** (0.38.0, PM 0.48.0, engine 0.260.0): the engine's GOG tables (`kMapsGogSecret` / `kMapsGogGateway`,
+  `Book::text` false; `tools/cluebook/gog.py` carried the Steam grids onto the GOG pages), 1-bit pictures; every
+  map named. **The keys' words not shipped** - the cluebook's text must come from the player's own copy (the
+  engine's rule: nothing of the books in the repo); for those two, a proposal to Tom (the star opening the player's
+  cluebook at the key's page).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
