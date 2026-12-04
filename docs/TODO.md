@@ -3,17 +3,14 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
-- [ ] **Dual-screen devices** (Tom, 2026-12-04: "investigate if we can support dual screen devices" - the game on the
-      top screen, the party beside it, the map on the bottom). Investigated, nothing built - Tom's answers wanted:
-      a device (or a tester) to try it on; what else goes on the bottom screen (the strip's buttons, the Map Markers
-      key, the menu?); the handhelds' RG DS too (a PM question). Findings: AYN Thor (top 1920 x 1080, bottom
-      1240 x 1080; Android's display 0 is the top), AYANEO Pocket DS (1920 x 1080 / 1024 x 768; its display 0 is the
-      BOTTOM), Retroid Pocket Duo (1920 x 1080 / 1280 x 960), Anbernic RG DS on Android (640 x 480 both). Android shows
-      the second screen as a second Display: a `Presentation` (our own views) on it, made NOT_FOCUSABLE so the
-      controller's keys stay with the game; the game on the larger display whichever Android calls primary
-      (`ActivityOptions.setLaunchDisplayId`). SDL draws on one window only, so the front end hands the Map / Party
-      picture's pixels to Java when they change (its panel is already a CPU buffer) - a PM change. The emulator can
-      fake a second screen (`settings put global overlay_display_devices 1240x1080/320`). Mock-ups first.
+- [ ] **Dual-screen devices** (Tom, 2026-12-04; his answers in CLAUDE.md): **mock-up for Tom's review** -
+      https://claude.ai/artifact/NpBp7WpqC1DP5BXb3h4qua (Thor default, the Layout list, the menu and the journal on
+      the second screen, RG DS, Retroid Pocket 5 + add-on). Findings: Thor top 1920 x 1080 (Android's display 0),
+      bottom 1240 x 1080; RG DS (Android) 640 x 480 both; RG DS Plus 1024 x 768 both (Linux - the PM port's, a
+      secondary goal); Retroid add-on 1920 x 1080 (the Pocket 5's own screen is the primary). Way to build: a
+      `Presentation` on the secondary, NOT_FOCUSABLE so the controller stays with the game; SDL draws on one window
+      only, so the front end hands the Map / Party pictures' pixels to Java when they change (PM change); the
+      emulator fakes a second screen (`settings put global overlay_display_devices 1240x1080/320`).
 - [ ] **0.35.1 (the code review's fixes)**: the next update from the app's own Check for Updates is the updater's real
       test (its install step moved off the screen's thread). Also: a PDF turned sideways and back - sharp both ways;
       the Character Editor's name - lower case comes out in capitals, accents and emoji dropped.

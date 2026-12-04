@@ -496,6 +496,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-11-30 (13:41) - Gateway's VGA mode in the app** (engine 0.254.0, another session's): nothing of the
   app's own needed - the front end's canvas is a byte a pixel for Gateway and takes the engine's 256 colours; PM
   0.42.0 puts a fight's colour swap back over each palette write. **Built** (0.32.0, PM 0.42.0, engine 0.254.0).
+- **Tom, 2026-12-04 (06:39) - dual-screen devices**: his AYN Thor, Anbernic RG DS (Android, 640 x 480 both), RG DS
+  Plus (Linux - the PortMaster port's; a secondary goal there) and Retroid Pocket 5 with the Dual Screen Add-On (both
+  1920 x 1080). **The game always on Android's primary display. The menus and the Map Markers key on the secondary.
+  The Map / Party pictures: "as much flexibility as possible"** - each beside the game (the primary's room - a 16:9
+  primary has it, a 4:3 one doesn't) or on the secondary, together or apart, the player choosing which is where; the
+  swap (map <-> party) stays. **The journal viewer on either screen, a button moving it.** Mock-ups first. Findings
+  and the way to build it: docs/TODO.md "Dual-screen devices".
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
