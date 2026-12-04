@@ -3,6 +3,9 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.39.0 on the RG DS**: the Character Editor's typing box (a value, the name) with the menu on the bottom
+      screen - the keyboard comes, Set / Cancel, the controller back with the game after; the star in GOG Secret /
+      GOG Gateway opening the cluebook at the map's key (and Back from it).
 - [ ] **Two screens, 0.37.0 - to try on the Thor, RG DS and Retroid + add-on** (Tom's design, 2026-12-04 14:02):
       Display's Game / Map / Party / Journal Screen lines (Game's Screen greyed on a 4:3 game screen); Swap on the
       second screen (trading screens, then places), Party On a Tap (a tap on the map - on either screen); the ⇅

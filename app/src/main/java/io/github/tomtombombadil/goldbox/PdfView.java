@@ -300,7 +300,13 @@ final class PdfView extends FrameLayout {
     }
 
     /** Opens the file (its device path) at the page last read in it. */
-    void open(String file, String name) {
+    void open(String file, String name) { open(file, name, 0); }
+
+    /**
+     * The PDF at its page `pdfPage` (from 1 - a cluebook's key, Tom 2026-12-04: the ★ opens the player's own book at
+     * the map's key where the book has no text to read it from); 0: where it was left.
+     */
+    void open(String file, String name, int pdfPage) {
         close();
         path = file;
         title.setText(name);
@@ -334,7 +340,14 @@ final class PdfView extends FrameLayout {
                 }
                 aspects = got;
                 makeBook();
-                layoutBook(Math.max(0, Math.min(book.size() - 1, prefs.getInt(path + "#b", 0))));
+                int start = prefs.getInt(path + "#b", 0);
+                if (pdfPage > 0)
+                    for (int i = 0; i < book.size(); ++i)
+                        if (book.get(i)[0] == pdfPage - 1) {
+                            start = i;
+                            break;
+                        }
+                layoutBook(Math.max(0, Math.min(book.size() - 1, start)));
             });
         });
     }

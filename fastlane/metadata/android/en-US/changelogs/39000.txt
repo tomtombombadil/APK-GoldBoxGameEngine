@@ -1,0 +1,1 @@
+On two-screen devices, the Character Editor's typing box now brings up the keyboard on the second screen. In the GOG versions of Secret of the Silver Blades and Gateway to the Savage Frontier, the Map Markers star opens your own cluebook at that map's key.

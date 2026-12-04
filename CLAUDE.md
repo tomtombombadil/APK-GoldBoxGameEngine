@@ -550,6 +550,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   map named. **The keys' words not shipped** - the cluebook's text must come from the player's own copy (the
   engine's rule: nothing of the books in the repo); for those two, a proposal to Tom (the star opening the player's
   cluebook at the key's page).
+- **Tom, 2026-12-04 (16:56)**: **the ★ opens the player's own cluebook at the map's key page** where the book has no
+  text (GOG Secret / GOG Gateway) - "a good workaround ... instead of trying to OCR the contents". **Secret's book
+  draws 32 maps** (Tom counted) - the table had 12 (both editions): find the rest. **The RG DS (menu on the bottom
+  screen, game on top): the Character Editor's typing box never brought up the keyboard.**
+  **Built** (0.39.0, PM 0.49.0, engine 0.260.1): the star - the engine's `Sink::key_page` (the Steam book's key places
+  moved to the GOG pages), the front end's "P" lines / `key_book_page`, `PdfView.open(..., pdfPage)`; the typing box -
+  `EditorView.Box` drawn in the editor on a presentation, `GoldBoxActivity.secondFocusable` while it is up. **Secret's
+  13 missing maps** (the Mines' 10 levels, the Ruins of Old Verdigris, the two Crevasses) are the game's big
+  scrolling areas, built from a few 16 x 16 blocks - the engine doesn't know the party's place in them; put to Tom.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

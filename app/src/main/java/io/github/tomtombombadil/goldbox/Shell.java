@@ -754,10 +754,10 @@ final class Shell {
     }
 
     /** A game's PDF (the Journal list's Documents): on the journal's screen. */
-    void openPdf(String path, String title) {
+    void openPdf(String path, String title, int page) {
         pdfPath = path;
         pdfTitle = title;
-        pdf.open(path, title);
+        pdf.open(path, title, page);
         viewerOpened();
     }
 

@@ -101,7 +101,7 @@ final class EditorView extends FrameLayout {
     private final List<TextView> tabViews = new ArrayList<>();
     private ListView list;                      // (Add Item's)
     private BaseAdapter adapter;
-    private Dialog box;                         // (a value or the name being typed)
+    private Box box;                            // (a value or the name being typed)
     private int boxFor = -1;
     private int boxDone = -99;                  // (the box just set / cancelled: not opened again until kb is -1)
 
@@ -1076,8 +1076,14 @@ final class EditorView extends FrameLayout {
         final Field f = !name && kb >= 0 && kb < fields.size() ? fields.get(kb) : null;
         if (!name && f == null) return;
         final String whoName = member >= 0 && member < names.length ? names[member] : "";
-        final Dialog d = new Dialog(act);
-        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        // (Tom, 2026-12-04, his RG DS: on a second screen's presentation a dialog of the activity's isn't that
+        // screen's, and the presentation's window takes no focus - the box drawn here, that window focusable while
+        // it is up, so the keyboard comes)
+        final boolean inline = act.getWindow() != null && getWindowToken() != null
+                && getWindowToken() != act.getWindow().getDecorView().getWindowToken();
+        final Dialog dlg = inline ? null : new Dialog(act);
+        if (dlg != null) dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        final Box d = new Box(dlg);
         final LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
         final GradientDrawable cb = Screens.round(SURFACE, 24 * dp);
@@ -1147,15 +1153,41 @@ final class EditorView extends FrameLayout {
         buttons.addView(ok, wrap(px(8), 0));
         card.addView(buttons, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        d.setContentView(card);
-        d.setOnCancelListener(x -> {
+        d.onCancel = () -> {
             if (box == d) {
                 box = null;
                 boxDone = forKb;
                 send(CANCEL, 0, null);
             }
-        });
-        final Window w = d.getWindow();
+        };
+        if (dlg == null) {
+            final FrameLayout over = new FrameLayout(act);
+            over.setBackgroundColor(0xA004060E);
+            over.setClickable(true);
+            over.setOnClickListener(v -> d.cancel());
+            card.setClickable(true);
+            final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    Math.min(px(400), getWidth() - px(32)), ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+            lp.topMargin = px(24);
+            over.addView(card, lp);
+            addView(over, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+            d.over = over;
+            box = d;
+            boxFor = kb;
+            if (act instanceof GoldBoxActivity) ((GoldBoxActivity) act).secondFocusable(true);
+            e.requestFocus();
+            e.postDelayed(() -> {
+                final android.view.inputmethod.InputMethodManager m = (android.view.inputmethod.InputMethodManager)
+                        act.getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (m != null && box == d) m.showSoftInput(e, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+            }, 200);
+            return;
+        }
+        dlg.setContentView(card);
+        dlg.setOnCancelListener(x -> d.onCancel.run());
+        final Window w = dlg.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(0x00000000));
             w.setLayout(Math.min(px(400), getResources().getDisplayMetrics().widthPixels - px(32)),
@@ -1165,13 +1197,43 @@ final class EditorView extends FrameLayout {
         }
         box = d;
         boxFor = kb;
-        d.show();
+        dlg.show();
         e.requestFocus();
+    }
+
+    /** The typing box: Android's dialog, or (on a second screen's presentation) a card over the editor. */
+    private final class Box {
+        final Dialog dlg;
+        View over;
+        Runnable onCancel;
+
+        Box(Dialog d) { dlg = d; }
+
+        void dismiss() {
+            if (dlg != null) dlg.dismiss();
+            else gone();
+        }
+
+        void cancel() {
+            if (dlg != null) {
+                dlg.cancel();
+                return;
+            }
+            gone();
+            if (onCancel != null) onCancel.run();
+        }
+
+        private void gone() {
+            if (over == null || over.getParent() == null) return;
+            hideKeys(over);
+            removeView(over);
+            if (act instanceof GoldBoxActivity) ((GoldBoxActivity) act).secondFocusable(false);
+        }
     }
 
     private void closeBox() {
         if (box == null) return;
-        final Dialog d = box;
+        final Box d = box;
         box = null;
         boxFor = -1;
         d.dismiss();

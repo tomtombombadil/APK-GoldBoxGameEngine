@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.39.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1.
+
+- **The Character Editor's typing box on a second screen** (Tom, 2026-12-04, his RG DS - menu on the bottom screen:
+  no keyboard): on a presentation the box was the activity's dialog, on the game's screen, and the presentation's
+  window takes no focus. Now drawn over the editor there (`EditorView.Box`, a card), the second screen's window
+  focusable while it is up (`GoldBoxActivity.secondFocusable`) and the keyboard asked for; one screen and the
+  SecondActivity case keep the dialog.
+- **The star opens a text-less cluebook at the map's key** (GOG Secret / GOG Gateway - Tom: "open the cluebook to the
+  right page"): `openPdf(String, String, int)`, `PdfView.open(file, name, pdfPage)` - the book page holding it.
+
 ## [0.38.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.48.0 and the CYD engine 0.260.0. **GOG Secret's and GOG Gateway's cluebooks** (Tom,

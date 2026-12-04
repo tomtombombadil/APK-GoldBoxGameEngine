@@ -139,6 +139,19 @@ public class GoldBoxActivity extends SDLActivity {
         if (shell != null) shell.detachSecond(null);
     }
 
+    /**
+     * The second screen's window takes focus (true) while a typing box is up there - the keyboard needs a focused
+     * window (Tom, 2026-12-04, his RG DS: the Character Editor's box brought none); false: back to never taking it,
+     * so a controller's keys stay with the game.
+     */
+    void secondFocusable(boolean on) {
+        final android.view.Window w = presentation != null ? presentation.getWindow()
+                : SecondActivity.current != null ? SecondActivity.current.getWindow() : null;
+        if (w == null) return;
+        if (on) w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        else w.addFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+    }
+
     /** The front end: the screens it may offer Display › Game Screen for (1, or 2 with a second one). */
     public int screens() {
         return Dual.other(this, Dual.displayOf(this)) != null ? 2 : 1;
@@ -471,8 +484,8 @@ public class GoldBoxActivity extends SDLActivity {
     }
 
     /** The Journal list's Documents: a game's PDF (its device path), a page at a time (the front end calls this). */
-    public void openPdf(String path, String title) {
-        runOnUiThread(() -> { if (shell != null) shell.openPdf(path, title); });
+    public void openPdf(String path, String title, int page) {
+        runOnUiThread(() -> { if (shell != null) shell.openPdf(path, title, page); });
     }
 
     /**
