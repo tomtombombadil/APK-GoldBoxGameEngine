@@ -1,0 +1,1 @@
+On two-screen devices, the battle map on the second screen now works by touch too: tap a fighter for its details, pinch or use the + and - buttons to zoom, and drag to look around.

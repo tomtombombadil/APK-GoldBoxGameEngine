@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.48.2] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.60.2 and the CYD engine 0.266.1 (unchanged). Tom, on his Thor: "I did not get any
+cards when tapping enemies or characters on the battlemap. It was displayed on the second screen."
+
+- **The battle map on the second screen takes its touches**: a tap on a fighter its card, pinch, drag, double-tap,
+  Follow the Action, and the strip's Zoom In / Zoom Out - the same code as beside the game (`Shell.FieldTouch`, used
+  by `CompView` and `SecondPics`); one card at a time, on whichever screen shows the map (`battleCard`).
+
 ## [0.48.1] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.60.2 and the CYD engine 0.266.1. Tom: "Did you check spell effects and visibility?

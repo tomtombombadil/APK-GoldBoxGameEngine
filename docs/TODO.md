@@ -3,6 +3,8 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.48.2 the battle map on the Thor's second screen**: tap a fighter (its card), tap again to close; pinch; drag
+      (Follow the Action); the second screen's + / -.
 - [ ] **0.48.0 the battle map** (phone and tablet): in a fight the hit points in the boxes; the strip's + / - (and
       Select + Up / Down on a controller); pinch; drag the field (Follow the Action appears - tap it); double-tap; tap a
       fighter for its card, tap again / elsewhere to close; a phone sideways with Party on a Tap: a tap off the fighters
