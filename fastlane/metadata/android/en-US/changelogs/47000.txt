@@ -1,0 +1,1 @@
+Smarter with your PDFs: the journal and cluebook are picked from all of a game's PDFs (a whole book over parts, a known edition first), a book split in parts is read as one, and a known cluebook or journal is found even if pages were added, removed or the file was saved again. Steam Gateway's cluebook maps are now black on white. When a cluebook can't be read, the star opens it.

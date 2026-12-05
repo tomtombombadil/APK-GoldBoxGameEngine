@@ -3,11 +3,27 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.47.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.58.0 and the CYD engine 0.265.0. Tom, 2026-12-05: "we need to be smart about
+selecting the best PDF when there are more than one present. We also need to get smarter about reading / processing
+PDFs that are not recognized immediately".
+
+- **The journal and the cluebook chosen from every PDF of a game** (the front end's `jour::books`): a known edition
+  first, a whole book over its parts, the most pages; a book only in parts read as one; a cluebook not known - the
+  next one tried. The scan log says which PDF was chosen and why.
+- **Known books found by their contents** (the engine's): a cluebook with pages added or missing, or saved again,
+  lined up by its maps; a GOG journal scan saved again found by its pictures - every attempt in the scan log (and so
+  in Report a Problem's `scanlog.txt`).
+- **Steam Gateway's cluebook maps black on white** (they were white on black).
+- **A cluebook the engine doesn't know: the star opens the player's own PDF** (at its start; a book in parts at the
+  right part's page) - nothing of the app's own changed: the front end's `key_book_page` / `cluemaps::book_file`.
+
 ## [0.46.2] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.57.3 and the CYD engine 0.264.3.
 
-- **Report a Problem sends the last scan's log** (`scanlog.txt` - Tom, 2026-12-06: the player's two reports had no
+- **Report a Problem sends the last scan's log** (`scanlog.txt` - Tom, 2026-12-05: the player's two reports had no
   scan lines, log.txt being replaced at every start): the front end keeps every line of a scan that found games in
   `_CYD/SCANLOG.TXT`; `Report.files` adds it by name (and leaves it out of the engine's notes).
 
@@ -19,7 +35,7 @@ Built on PM-GoldBoxGameEngine 0.57.2 and the CYD engine 0.264.3.
   Device Info said "found, but not processed") - the front end's.
 - **Each game's PDFs noted by the scan** (`PDFS.TXT`, in Report a Problem's zip): which file a "not recognised" report
   is about.
-- **A plain start doesn't look for the GBC pack** (Tom, 2026-12-06: the app must start quickly).
+- **A plain start doesn't look for the GBC pack** (Tom, 2026-12-05: the app must start quickly).
 
 ## [0.46.0] - 2026-12-05
 

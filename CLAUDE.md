@@ -595,14 +595,19 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   `MusicPanel` (channel 9, ops 26 - 30), the music button (strip kind 7 / the pad's item 15 / the second screen's
   strip; `CompLayout.shown` counts it - `Shell.stripCount`). **10:36, his Thor**: the start's scan hadn't found a GBC
   folder copied in with an update (it kept the old "none" list) - PM 0.57.1 looks again when the pack's place changed.
-- **Tom, 2026-12-06 (11:01)**: **no extra look at every start** ("I want the app to start quickly. The user can rescan
+- **Tom, 2026-12-05 (11:01)**: **no extra look at every start** ("I want the app to start quickly. The user can rescan
   ... or run the Look for GBC Music menu item") - PM 0.57.2 takes 0.57.1's out. Two reports from a player's S22 Ultra
   (GOG): PoolRad's journal in GOG Galaxy's `!Downloads` never made (the journal step didn't look one folder down -
   fixed), Gateway's cluebook an edition not known (which file: its PDFS.TXT after a Rescan - the scan notes every
   PDF now). **Built** (0.46.1, PM 0.57.2).
-- **Tom, 2026-12-06 (11:24)**: **"Make sure that the logs sent with the Report a Problem include the scan logs"** -
+- **Tom, 2026-12-05 (11:24)**: **"Make sure that the logs sent with the Report a Problem include the scan logs"** -
   **Built** (0.46.2, PM 0.57.3): the front end's `_CYD/SCANLOG.TXT` (every line of the last scan that found games),
   in the report as `scanlog.txt`; the handhelds' Send Logs takes it too.
+- **Tom, 2026-12-05 (12:47 - 12:54) - the best PDF, books recognised by their contents** (the PM repo's CLAUDE.md has
+  it; the front end and the engine's): the journal and cluebook picked from every PDF of a game by what is in them, a
+  known book found though its file differs, the scan log saying why one wasn't; a cluebook without maps: the star
+  opens the player's own PDF. **Built** (0.47.0, PM 0.58.0, engine 0.265.0): nothing of the app's own - the front
+  end's `jour::books` and cluemaps (its "F" lines), the engine's `cluebook::make(parts ...)` / `journal::recognise`.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
