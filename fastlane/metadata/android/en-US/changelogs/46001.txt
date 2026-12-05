@@ -1,0 +1,2 @@
+Adventurer's Journals kept in a subfolder of the game's folder (such as GOG Galaxy's !Downloads) are now found and prepared. Use System > Rescan Game Files after updating.
+The app no longer looks for a GBC music pack every time it starts: use Audio > Check for GBC Music after adding one.

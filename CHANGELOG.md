@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.46.1] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.57.2 and the CYD engine 0.264.3.
+
+- **A journal in a game folder's subfolder is made** (a player's GOG Galaxy copy keeps the extras in `!Downloads`:
+  Device Info said "found, but not processed") - the front end's.
+- **Each game's PDFs noted by the scan** (`PDFS.TXT`, in Report a Problem's zip): which file a "not recognised" report
+  is about.
+- **A plain start doesn't look for the GBC pack** (Tom, 2026-12-06: the app must start quickly).
+
 ## [0.46.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.57.1 and the CYD engine 0.264.3.
