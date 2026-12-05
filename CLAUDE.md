@@ -562,6 +562,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-12-04 (18:09)**: **"start on the Crevasses and continue until you're finished with the Secret maps"** -
   the Crevasses, then the Ruins of Old Verdigris, then the Mines' ten levels: the party's place in each big area
   worked out from the game's scripts, the book's drawing shown with the party's arrow on it.
+  **Built** (0.40.0, PM 0.50.0, engine 0.261.0): the Western Crevasses - the place is the script's counters
+  (0x4CFD / 0x4CFE, x wrapping at 99, the laps counted - `play::big_pos`); the Map / Party picture the part of the
+  drawing round the party. The Eastern Crevasses, the Ruins and the Mines next (the engine's docs/TODO.md).
 - **Tom, 2026-12-04 (18:18): Back at the chooser didn't exit the app** - 0.39.1: the app takes Back everywhere on
   Android 13+ (no longer left to Android's own gesture at the chooser) and leaves there itself.
 - **Tom, 2026-12-04 (18:31) - the Thor's top screen, 0.39.0**: the chooser's sideways carousel ran off the bottom (its

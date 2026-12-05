@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.40.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.50.0 and the CYD engine 0.261.0.
+
+- **Secret's Western Crevasses on the cluebook's own drawing** (Tom, 2026-12-04: "start on the Crevasses and continue
+  until you're finished with the Secret maps"): the first of Secret's big areas - the game moves the party across
+  one small map, the book draws the corridors by the game's counters; the engine's `play::big_pos` gives the
+  party's place on the drawing, the front end shows the part round it. Nothing of the app's own changed.
+
 ## [0.39.2] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1 (unchanged).
