@@ -564,6 +564,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   worked out from the game's scripts, the book's drawing shown with the party's arrow on it.
 - **Tom, 2026-12-04 (18:18): Back at the chooser didn't exit the app** - 0.39.1: the app takes Back everywhere on
   Android 13+ (no longer left to Android's own gesture at the chooser) and leaves there itself.
+- **Tom, 2026-12-04 (18:31) - the Thor's top screen, 0.39.0**: the chooser's sideways carousel ran off the bottom (its
+  arrows cut), the tiles to the very edge - **a navigation bar that stays on screen is kept clear like the cutout**
+  (0.39.2: `cutoutInsets()` takes the visible bars' overlap too).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

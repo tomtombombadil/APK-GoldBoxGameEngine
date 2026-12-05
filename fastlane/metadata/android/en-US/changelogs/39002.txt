@@ -1,0 +1,1 @@
+The game list, menus and other pages keep clear of a navigation bar that stays on screen (the AYN Thor's top screen: the bottom of the game list was cut off).

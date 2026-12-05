@@ -505,10 +505,11 @@ public class GoldBoxActivity extends SDLActivity {
      */
     public int[] cutoutInsets() {
         final int[] r = new int[4];
-        if (Build.VERSION.SDK_INT >= 28 && getWindow() != null) {
-            final View v = getWindow().getDecorView();
-            final WindowInsets wi = v != null ? v.getRootWindowInsets() : null;
-            final DisplayCutout dc = wi != null ? wi.getDisplayCutout() : null;
+        final View v = getWindow() != null ? getWindow().getDecorView() : null;
+        final WindowInsets wi = v != null ? v.getRootWindowInsets() : null;
+        if (wi == null) return r;
+        if (Build.VERSION.SDK_INT >= 28) {
+            final DisplayCutout dc = wi.getDisplayCutout();
             if (dc != null) {
                 r[0] = dc.getSafeInsetLeft();
                 r[1] = dc.getSafeInsetTop();
@@ -516,6 +517,29 @@ public class GoldBoxActivity extends SDLActivity {
                 r[3] = dc.getSafeInsetBottom();
             }
         }
+        // (a navigation bar Android keeps on screen - the AYN Thor's top screen: the chooser's foot ran under it,
+        // Tom, 2026-12-04 - counts as the cutout does; a hidden one, or one only swiped in for a moment, counts nothing)
+        final int[] bars = new int[4];
+        if (Build.VERSION.SDK_INT >= 30) {
+            final android.graphics.Insets in = wi.getInsets(WindowInsets.Type.systemBars());
+            bars[0] = in.left; bars[1] = in.top; bars[2] = in.right; bars[3] = in.bottom;
+        } else {
+            bars[0] = wi.getSystemWindowInsetLeft(); bars[1] = wi.getSystemWindowInsetTop();
+            bars[2] = wi.getSystemWindowInsetRight(); bars[3] = wi.getSystemWindowInsetBottom();
+        }
+        // (only what lies over the app's own view: where Android already lays the window out above the bar, nothing)
+        final View content = findViewById(android.R.id.content);
+        if (content != null && v.getWidth() > 0 && content.getWidth() > 0) {
+            final int[] cl = new int[2], dl = new int[2];
+            content.getLocationInWindow(cl);
+            v.getLocationInWindow(dl);
+            final int cx = cl[0] - dl[0], cy = cl[1] - dl[1];
+            bars[0] = Math.max(0, bars[0] - cx);
+            bars[1] = Math.max(0, bars[1] - cy);
+            bars[2] = Math.max(0, cx + content.getWidth() - (v.getWidth() - bars[2]));
+            bars[3] = Math.max(0, cy + content.getHeight() - (v.getHeight() - bars[3]));
+        }
+        for (int i = 0; i < 4; ++i) r[i] = Math.max(r[i], bars[i]);
         return r;
     }
 

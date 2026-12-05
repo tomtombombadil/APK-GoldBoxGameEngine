@@ -1230,6 +1230,16 @@ final class Shell {
             post(() -> relayout(false));
         }
 
+        /** A navigation bar shown or hidden (the Thor's): everything laid out inside it again. */
+        @Override
+        public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets in) {
+            post(() -> {
+                relayout(false);
+                chooser.insetsChanged();
+            });
+            return super.onApplyWindowInsets(in);
+        }
+
         @Override
         public boolean dispatchTouchEvent(MotionEvent e) {
             if (secondView != null) {

@@ -143,12 +143,17 @@ final class ChooserView extends FrameLayout {
 
     // ---- The layouts
 
+    /** The safe margins changed (a navigation bar shown / hidden): laid out again if they differ. */
+    void insetsChanged() { post(() -> rebuild(false)); }
+
     private void rebuild(boolean force) {
         final int W = getWidth(), H = getHeight();
         if (W <= 0 || H <= 0 || !up) return;
         final boolean land = W >= H;
         final boolean tiles = tiles();
-        final StringBuilder key = new StringBuilder(mode).append(tiles).append(W).append('x').append(H).append(folder);
+        final int[] ins = ((GoldBoxActivity) getContext()).cutoutInsets();
+        final StringBuilder key = new StringBuilder(mode).append(tiles).append(W).append('x').append(H).append(folder)
+                .append(java.util.Arrays.toString(ins));
         for (Game g : games) key.append('|').append(g.name).append(g.art).append(g.playable).append(g.cont);
         if (!force && key.toString().equals(built)) {
             showSel();
@@ -158,7 +163,6 @@ final class ChooserView extends FrameLayout {
         removeAllViews();
         card = cardPrev = cardNext = null;
         grid.clear();
-        final int[] ins = ((GoldBoxActivity) getContext()).cutoutInsets();
         final LinearLayout page = new LinearLayout(getContext());
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(ins[0], ins[1], ins[2], ins[3]);

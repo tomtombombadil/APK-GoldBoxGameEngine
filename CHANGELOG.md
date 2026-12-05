@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.39.2] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1 (unchanged).
+
+- **A navigation bar that stays on screen is kept clear** (Tom, 2026-12-04, the AYN Thor's top screen, 0.39.0: the
+  chooser's sideways carousel ran off the bottom - the arrows cut - and the tiles reached the edge).
+  `GoldBoxActivity.cutoutInsets()` - the safe margins every page and the layout use - now takes the larger of the
+  cutout's and the visible system bars' insets, counting only the part of a bar over the app's view (where Android
+  lays the window out above the bar, nothing: checked on the emulator). A hidden or swiped-in bar counts nothing.
+  The layout and the chooser are laid out again when the insets change (`Shell.Root.onApplyWindowInsets`).
+
 ## [0.39.1] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.49.0 and the CYD engine 0.260.1 (unchanged).
