@@ -624,7 +624,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **The view follows the action until the player pans or zooms - then it stays where they put it.** Controllers /
   handhelds: a Select combo for zoom (Tom suggested Select + R2 / L2 - Select + R2 is already GBC music's pause:
   to settle). The maximised map mode applies in a fight. Mock-up first, then build (engine: footprints, hidden foes,
-  the card's facts; PM: the handhelds' view and combo; app: touch, card).
+  the card's facts; PM: the handhelds' view and combo; app: touch, card). Mock-up:
+  https://claude.ai/artifact/UyH1Hc7uz9v1yiWBkM4bAM (to Tom 2026-12-05 16:1x).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
