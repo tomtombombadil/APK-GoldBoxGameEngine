@@ -3,6 +3,11 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
+- [ ] **0.48.0 the battle map** (phone and tablet): in a fight the hit points in the boxes; the strip's + / - (and
+      Select + Up / Down on a controller); pinch; drag the field (Follow the Action appears - tap it); double-tap; tap a
+      fighter for its card, tap again / elsewhere to close; a phone sideways with Party on a Tap: a tap off the fighters
+      still flips to the party. Checked here: builds, lint, the front end's demo fight (beside and under the game) -
+      not the touches on a device.
 - [ ] **0.39.0 on the RG DS**: the Character Editor's typing box (a value, the name) with the menu on the bottom
       screen - the keyboard comes, Set / Cancel, the controller back with the game after; the star in GOG Secret /
       GOG Gateway opening the cluebook at the map's key (and Back from it).

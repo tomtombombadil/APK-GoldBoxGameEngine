@@ -3,6 +3,23 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.48.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.60.0 and the CYD engine 0.266.0. Tom, 2026-12-05: the Gold Box Companion's battle map
+"shows the hit points of each entity on the battlefield ... Can we adapt our combat map like this?" (mock-up
+https://claude.ai/artifact/UyH1Hc7uz9v1yiWBkM4bAM, approved 16:21 with the zoom buttons moved into the strip).
+
+- **The battle map with hit points** (the front end's): each fighter's hit points in its box, the fill draining, its
+  real footprint, red foes / green party / blue allies, a mark for its state; foes the party can't see left out.
+- **Touch on the battlefield** (`Shell.CompView.battleTouch`): pinch to zoom, drag to pan (the view then stays where it
+  was put - Follow the Action, a gold pill over the field's foot, brings it back), double-tap the next zoom, a tap on a
+  fighter its **card** (name, Foe / Ally / Party, hit points, armor class, weapon, condition - what the game's Aim
+  tells); a tap elsewhere puts the card away, or flips to the party where Party on a Tap is in use.
+- **Zoom In / Zoom Out in the Map / Party strip** during a fight (kinds 8 / 9; the strip one button longer then).
+- Channel 10 (`Shell.battle`) - the boxes and their cards; ops 31 - 33.
+- **Fixed: the strip's buttons past six** - `CompLayout.NB` was 6, so Developer Mode and the GBC music button together
+  (seven) ran past it.
+
 ## [0.47.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.58.0 and the CYD engine 0.265.0. Tom, 2026-12-05: "we need to be smart about

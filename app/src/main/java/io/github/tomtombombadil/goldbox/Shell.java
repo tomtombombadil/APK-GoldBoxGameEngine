@@ -71,6 +71,14 @@ final class Shell {
     private JumpView jump;
     private final TextView badge;           // (Developer Mode: DEV MODE and Where Am I - channel 8)
     boolean devOn;
+    /** The battle map (channel 10 - Tom, 2026-12-05): its zoom, whether it follows the action, its boxes. */
+    static final class Battle {
+        boolean on, follow = true, pannable;
+        int zoom = 1;
+        final java.util.ArrayList<int[]> boxes = new java.util.ArrayList<>();      // i, x, y, w, h, side, hp, max
+        final java.util.ArrayList<String[]> words = new java.util.ArrayList<>();   // name, AC, weapon, condition
+    }
+    final Battle battle = new Battle();
     private final MusicPanel music;         // (the GBC music panel - channel 9; Tom, 2026-12-05)
     private final ChooserView chooser;
     private final Screens.ScanView scan;
@@ -172,6 +180,7 @@ final class Shell {
             case 6: lastEditor = t; editor.update(t); break;
             case 7: lastJump = t; jump.update(t); break;
             case 8: dev(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
+            case 10: battle(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
             case 9: {
                 final boolean was = music.available();
                 music.update(new String(t, java.nio.charset.StandardCharsets.UTF_8));
@@ -210,6 +219,44 @@ final class Shell {
         }
     }
 
+    /**
+     * The battle map's boxes ("battle\t<zoom>\t<follow>\t<pannable>", then "f\t<i>\t<x>\t<y>\t<w>\t<h>\t<side>\t<name>
+     * \t<hp>\t<max>\t<AC>\t<weapon>\t<condition>" a fighter, in the picture's pixels; "" no fight): the zoom buttons in
+     * the strip, a tap on a box its card - what the game's Aim tells (Tom, 2026-12-05).
+     */
+    private void battle(String s) {
+        final boolean was = battle.on;
+        battle.boxes.clear();
+        battle.words.clear();
+        battle.on = false;
+        final String[] lines = s.split("\n");
+        if (lines.length > 0 && lines[0].startsWith("battle\t")) {
+            final String[] h = lines[0].split("\t");
+            try {
+                battle.zoom = Integer.parseInt(h[1]);
+                battle.follow = h[2].equals("1");
+                battle.pannable = h[3].equals("1");
+                battle.on = true;
+                for (int k = 1; k < lines.length; ++k) {
+                    final String[] f = lines[k].split("\t", -1);
+                    if (f.length < 13 || !f[0].equals("f")) continue;
+                    battle.boxes.add(new int[] {Integer.parseInt(f[1]), Integer.parseInt(f[2]), Integer.parseInt(f[3]),
+                            Integer.parseInt(f[4]), Integer.parseInt(f[5]), Integer.parseInt(f[6]), Integer.parseInt(f[8]),
+                            Integer.parseInt(f[9])});
+                    battle.words.add(new String[] {f[7], f[10], f[11], f[12]});
+                }
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                battle.on = false;
+            }
+        }
+        if (!battle.on) comp.card = -1;
+        if (was != battle.on) {
+            stripCount();
+            relayout(false);
+        }
+        comp.invalidate();
+    }
+
     /** Developer Mode's badge ("" off; "dev\t<Where Am I>" on - DEV MODE in bold white on red, Tom 2026-11-30). */
     private void dev(String s) {
         final boolean on = s.startsWith("dev");
@@ -230,7 +277,7 @@ final class Shell {
     }
 
     /** The strip's room: its five buttons, Developer Mode's Jump Here and the music button when they're shown. */
-    private void stripCount() { CompLayout.shown = 5 + (devOn ? 1 : 0) + (music.available() ? 1 : 0); }
+    private void stripCount() { CompLayout.shown = 5 + (devOn ? 1 : 0) + (music.available() ? 1 : 0) + (battle.on ? 1 : 0); }
 
     /** The GBC music panel is up (Back closes it). */
     boolean musicUp() { return music.isUp(); }
@@ -535,7 +582,7 @@ final class Shell {
         if (lay != null && lay.single && lay.stripVertical && land && phone && showPad) {
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
-            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0) + (music.available() ? 1 : 0)) * (26 * dp + 12 * dp)
+            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0) + (music.available() ? 1 : 0) + (battle.on ? 2 : 0)) * (26 * dp + 12 * dp)
                     + t.measureText("tap for the party") + 8 * dp;
             menuInStrip = cr.height() >= need;
         }
@@ -1200,6 +1247,18 @@ final class Shell {
             c.drawPath(n, stem);
             return;
         }
+        if (kind == 8 || kind == 9) {
+            // (the battle map's zoom in / out: + and -, dimmed at its last level)
+            final boolean can = kind == 8 ? battle.zoom < 2 : battle.zoom > 0;
+            final Paint z = paint(can ? CREAM : 0x66F0E6C8);
+            z.setStyle(Paint.Style.STROKE);
+            z.setStrokeWidth(2f * dp);
+            z.setStrokeCap(Paint.Cap.ROUND);
+            final float u = r / 10f;
+            c.drawLine(cx - 5.5f * u, cy, cx + 5.5f * u, cy, z);
+            if (kind == 8) c.drawLine(cx, cy - 5.5f * u, cx, cy + 5.5f * u, z);
+            return;
+        }
         if (kind == 2 || kind == 4) {
             final Paint rim = paint(GOLD);
             rim.setStyle(Paint.Style.STROKE);
@@ -1434,10 +1493,20 @@ final class Shell {
      */
     final class CompView extends View {
         static final int OP_KEY = 20;       // (the front end's kOpKey)
+        static final int OP_ZOOM = 31, OP_PAN = 32, OP_FOLLOW = 33;     // (the battle map's: the front end's kOpBattle*)
         CompLayout.Result lay;
         boolean menuHere = true;
         float downX, downY;
         boolean moved;
+        // The battle map's touches (Tom, 2026-12-05): pinch to zoom, drag to pan, double-tap a zoom step, a tap on a
+        // fighter its card
+        int card = -1;                      // the fighter whose card is up (-1 none)
+        boolean onField, pinching, panning;
+        float lastX, lastY, pinchStart;
+        long lastTap;
+        float lastTapX, lastTapY;
+        private final Runnable singleTap = this::battleTap;
+        float tapX, tapY;
 
         CompView(Context c) {
             super(c);
@@ -1453,6 +1522,11 @@ final class Shell {
             k.add(0);
             if (lay != null && (!lay.single || lay.max || picMode() != 0)) k.add(3);
             if (content.key) k.add(4);
+            if (battle.on) {
+                // (the battle map's zoom - Tom, 2026-12-05: with the strip's buttons)
+                k.add(8);
+                k.add(9);
+            }
             if (devOn) k.add(5);
             if (music.available()) k.add(7);
             if (menuHere) k.add(2);
@@ -1465,8 +1539,144 @@ final class Shell {
         private float bx(int i) { return lay.bx[i] - getLeft(); }
         private float by(int i) { return lay.by[i] - getTop(); }
 
+        /** The battlefield's picture in this view's coordinates (null: none shown). */
+        private RectF field() {
+            if (lay == null || !battle.on) return null;
+            for (CompLayout.Pic p : lay.pics)
+                if (p.which == 0) return new RectF(p.x - getLeft(), p.y - getTop(), p.x - getLeft() + p.w, p.y - getTop() + p.h);
+            return null;
+        }
+
+        private CompLayout.Pic fieldPic() {
+            if (lay == null) return null;
+            for (CompLayout.Pic p : lay.pics) if (p.which == 0) return p;
+            return null;
+        }
+
+        /** Box k of the battle map in this view's coordinates. */
+        private RectF boxAt(int k) {
+            final CompLayout.Pic p = fieldPic();
+            if (p == null || p.rows <= 0) return null;
+            final int[] b = battle.boxes.get(k);
+            final float sx = p.w / CompLayout.SW, sy = p.h / p.rows;
+            final float x0 = p.x - getLeft(), y0 = p.y - getTop();
+            return new RectF(x0 + b[1] * sx, y0 + (b[2] - p.top) * sy, x0 + (b[1] + b[3]) * sx, y0 + (b[2] + b[4] - p.top) * sy);
+        }
+
+        /** Follow the Action: over the battlefield's foot while the player has moved the view. */
+        private RectF followAt() {
+            final RectF f = field();
+            if (f == null || battle.follow || !battle.pannable) return null;
+            final float h = 30 * dp, w = Math.min(f.width() - 12 * dp, 150 * dp);
+            return new RectF(f.left + 6 * dp, f.bottom - 6 * dp - h, f.left + 6 * dp + w, f.bottom - 6 * dp);
+        }
+
+        /** A tap on the battlefield (no second one came): a fighter's card, or the card away, or - one picture shown,
+         *  Party on a Tap - the party. */
+        private void battleTap() {
+            for (int k = 0; k < battle.boxes.size(); ++k) {
+                final RectF r = boxAt(k);
+                if (r == null) continue;
+                r.inset(-4 * dp, -4 * dp);
+                if (r.contains(tapX, tapY)) {
+                    final int i = battle.boxes.get(k)[0];
+                    card = card == i ? -1 : i;
+                    performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    invalidate();
+                    return;
+                }
+            }
+            if (card >= 0) {
+                card = -1;
+                invalidate();
+                return;
+            }
+            if (lay != null && lay.single && !lay.max) {
+                compView = compView == 1 ? 2 : 1;
+                performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                relayout(false);
+                invalidate();
+            }
+        }
+
+        /** The card: what the game's Aim tells of the fighter (Tom, 2026-12-05) - over the battlefield's top. */
+        private void drawCard(Canvas c) {
+            final RectF f = field();
+            if (f == null || card < 0) return;
+            int k = -1;
+            for (int j = 0; j < battle.boxes.size(); ++j) if (battle.boxes.get(j)[0] == card) k = j;
+            if (k < 0) return;
+            final int[] b = battle.boxes.get(k);
+            final String[] w = battle.words.get(k);
+            final int side = b[5] == 2 ? 0xFFD2362F : b[5] == 1 ? 0xFF3B7BE0 : 0xFF2FA65A;
+            final float pad = 12 * dp, cw = Math.min(f.width() - 12 * dp, 300 * dp);
+            final Paint label = paint(MUTED), value = paint(CREAM), title = paint(CREAM);
+            label.setTextSize(11 * dp);
+            value.setTextSize(14 * dp);
+            title.setTextSize(17 * dp);
+            title.setTypeface(Typeface.DEFAULT_BOLD);
+            final float ch = pad * 2 + 22 * dp + 2 * (14 * dp + 20 * dp) + 6 * dp;
+            final RectF r = new RectF(f.left + (f.width() - cw) / 2, f.top + 6 * dp, f.left + (f.width() + cw) / 2, f.top + 6 * dp + ch);
+            c.drawRoundRect(r, 12 * dp, 12 * dp, paint(SURFACE));
+            final Paint edge = paint(side);
+            edge.setStyle(Paint.Style.STROKE);
+            edge.setStrokeWidth(1.5f * dp);
+            c.drawRoundRect(r, 12 * dp, 12 * dp, edge);
+            float y = r.top + pad + 16 * dp;
+            final String chip = b[5] == 2 ? "Foe" : b[5] == 1 ? "Ally" : "Party";
+            final Paint cp = paint(side);
+            cp.setTextSize(11 * dp);
+            final float chipW = cp.measureText(chip) + 14 * dp;
+            String name = w[0];
+            final float room = cw - 2 * pad - chipW - 8 * dp;
+            while (name.length() > 1 && title.measureText(name) > room) name = name.substring(0, name.length() - 1);
+            c.drawText(name, r.left + pad, y, title);
+            final float cx = r.left + pad + title.measureText(name) + 8 * dp;
+            final RectF chipR = new RectF(cx, y - 13 * dp, cx + chipW, y + 3 * dp);
+            final Paint chipEdge = paint(side);
+            chipEdge.setStyle(Paint.Style.STROKE);
+            chipEdge.setStrokeWidth(1 * dp);
+            c.drawRoundRect(chipR, 8 * dp, 8 * dp, chipEdge);
+            c.drawText(chip, cx + 7 * dp, y - 1 * dp, cp);
+            final float colW = (cw - 2 * pad) / 2;
+            final String[][] cells = {{"Hit Points", b[6] + " / " + b[7]}, {"Armor Class", w[1]},
+                    {"Weapon", w[2].isEmpty() ? "None" : w[2]}, {"Condition", w[3]}};
+            y += 10 * dp;
+            for (int i = 0; i < 4; ++i) {
+                final float x = r.left + pad + (i % 2) * colW, yy = y + (i / 2) * (34 * dp);
+                c.drawText(cells[i][0], x, yy + 11 * dp, label);
+                String v = cells[i][1];
+                while (v.length() > 1 && value.measureText(v) > colW - 6 * dp) v = v.substring(0, v.length() - 1);
+                final Paint vp = i == 3 && !cells[i][1].equals("Okay") ? paint(GOLD) : value;
+                if (vp != value) vp.setTextSize(14 * dp);
+                c.drawText(v, x, yy + 28 * dp, vp);
+            }
+        }
+
         @Override
         protected void onDraw(Canvas c) {
+            drawStrip(c);
+            final RectF fo = followAt();
+            if (fo != null) {
+                // (Follow the Action: a pill, gold - Tom approved the mock-up's, 2026-12-05)
+                c.drawRoundRect(fo, fo.height() / 2, fo.height() / 2, paint(0xD90B1024));
+                final Paint e = paint(GOLD);
+                e.setStyle(Paint.Style.STROKE);
+                e.setStrokeWidth(1.2f * dp);
+                c.drawRoundRect(fo, fo.height() / 2, fo.height() / 2, e);
+                final float u = dp, ccx = fo.left + 15 * u, ccy = fo.centerY();
+                c.drawCircle(ccx, ccy, 5 * u, e);
+                c.drawCircle(ccx, ccy, 1.8f * u, paint(GOLD));
+                final Paint t = paint(GOLD);
+                t.setTextSize(12 * dp);
+                String words = "Follow the Action";
+                while (words.length() > 1 && t.measureText(words) > fo.width() - 32 * u) words = words.substring(0, words.length() - 1);
+                c.drawText(words, fo.left + 26 * u, ccy + 4 * u, t);
+            }
+            drawCard(c);
+        }
+
+        private void drawStrip(Canvas c) {
             if (lay == null) return;
             final int[] k = kinds();
             for (int i = 0; i < k.length; ++i) {
@@ -1495,8 +1705,105 @@ final class Shell {
             c.restore();
         }
 
+        private float spread(MotionEvent e) {
+            return e.getPointerCount() < 2 ? 0 : (float) Math.hypot(e.getX(0) - e.getX(1), e.getY(0) - e.getY(1));
+        }
+
+        /** The battlefield's own touches - true: taken. A touch starting on the strip's buttons goes on as before. */
+        private boolean battleTouch(MotionEvent e) {
+            final int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                final RectF f = field();
+                onField = false;
+                pinching = panning = false;
+                if (f == null || !f.contains(e.getX(), e.getY())) return false;
+                // (a strip button over the picture's corner wins)
+                if (lay != null) {
+                    final int[] k = kinds();
+                    for (int i = 0; i < k.length; ++i)
+                        if (Math.hypot(e.getX() - bx(i), e.getY() - by(i)) < r() + 8 * dp) return false;
+                }
+                onField = true;
+                downX = lastX = e.getX();
+                downY = lastY = e.getY();
+                return true;
+            }
+            if (!onField) return false;
+            final CompLayout.Pic p = fieldPic();
+            switch (a) {
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    pinching = true;
+                    pinchStart = spread(e);
+                    removeCallbacks(singleTap);
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (pinching) {
+                        final float d = spread(e);
+                        if (pinchStart > 0 && d > 0) {
+                            if (d / pinchStart > 1.35f && battle.zoom < 2) {
+                                GoldBoxActivity.nativeMenu(OP_ZOOM, 1, 0);
+                                battle.zoom++;
+                                pinchStart = d;
+                                invalidate();
+                            } else if (d / pinchStart < 0.74f && battle.zoom > 0) {
+                                GoldBoxActivity.nativeMenu(OP_ZOOM, -1, 0);
+                                battle.zoom--;
+                                pinchStart = d;
+                                invalidate();
+                            }
+                        }
+                        return true;
+                    }
+                    if (!panning && Math.hypot(e.getX() - downX, e.getY() - downY) > 8 * dp && battle.pannable) {
+                        panning = true;
+                        lastX = e.getX();
+                        lastY = e.getY();
+                    }
+                    if (panning && p != null && p.rows > 0) {
+                        final float dx = (e.getX() - lastX) * CompLayout.SW / p.w, dy = (e.getY() - lastY) * p.rows / p.h;
+                        lastX = e.getX();
+                        lastY = e.getY();
+                        GoldBoxActivity.nativeMenu(OP_PAN, Math.round(dx * 100), Math.round(dy * 100));
+                    }
+                    return true;
+                case MotionEvent.ACTION_UP: {
+                    final boolean wasMove = pinching || panning || Math.hypot(e.getX() - downX, e.getY() - downY) > 8 * dp;
+                    onField = false;
+                    if (wasMove) return true;
+                    final RectF fo = followAt();
+                    if (fo != null && fo.contains(e.getX(), e.getY())) {
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                        GoldBoxActivity.nativeMenu(OP_FOLLOW, 0, 0);
+                        return true;
+                    }
+                    final long now = android.os.SystemClock.uptimeMillis();
+                    if (now - lastTap < 300 && Math.hypot(e.getX() - lastTapX, e.getY() - lastTapY) < 40 * dp) {
+                        // (a double tap: the next zoom - round the three)
+                        removeCallbacks(singleTap);
+                        lastTap = 0;
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                        GoldBoxActivity.nativeMenu(OP_ZOOM, 0, 0);
+                        battle.zoom = (battle.zoom + 1) % 3;
+                        invalidate();
+                        return true;
+                    }
+                    lastTap = now;
+                    lastTapX = tapX = e.getX();
+                    lastTapY = tapY = e.getY();
+                    postDelayed(singleTap, 300);
+                    return true;
+                }
+                case MotionEvent.ACTION_CANCEL:
+                    onField = false;
+                    return true;
+                default:
+                    return true;
+            }
+        }
+
         @Override
         public boolean onTouchEvent(MotionEvent e) {
+            if (battleTouch(e)) return true;
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     downX = e.getX();
@@ -1523,6 +1830,14 @@ final class Shell {
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         if (k[i] == 0) swapHands();
                         else if (k[i] == 7) music.toggle();
+                        else if (k[i] == 8 || k[i] == 9) {
+                            final int step = k[i] == 8 ? 1 : -1;
+                            if (battle.zoom + step >= 0 && battle.zoom + step <= 2) {
+                                battle.zoom += step;
+                                GoldBoxActivity.nativeMenu(OP_ZOOM, step, 0);
+                                invalidate();
+                            }
+                        }
                         else if (k[i] == 4) GoldBoxActivity.nativeMenu(OP_KEY, 0, 0);
                         else if (k[i] == 5) GoldBoxActivity.nativeMenu(24, 0, 0);     // (Developer Mode's Jump Here)     // (the map's key: the front end opens it in the journal's viewer)
                         else if (k[i] == 3) {

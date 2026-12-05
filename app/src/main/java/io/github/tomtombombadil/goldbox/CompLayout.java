@@ -20,7 +20,7 @@ final class CompLayout {
     static final int SW = 208, SH = 200;
     static final float ROW = 1.2f;
     // The strip: buttons 26dp round, 12dp apart, 36dp across
-    static final int NB = 6;      // (pin, swap sides, swap the pictures, the key - its legend button, the menu, Jump Here)
+    static final int NB = 10;     // (pin, swap sides, swap the pictures, the key, Jump Here, the music, the zoom in / out, the menu - room for all)
     // The buttons the strip makes room for: 5; 6 while Developer Mode is on (its Jump Here - Tom, 2026-11-30)
     static int shown = 5;
 
