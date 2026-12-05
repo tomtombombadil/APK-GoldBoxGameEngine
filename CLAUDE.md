@@ -568,6 +568,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Verdigris. **Tom, 21:12: compare against GameBanshee's maps; "don't hesitate to use developer mode to jump to a
   map or even an area so you can walk the maps in game."** **0.42.0** (PM 0.52.0, engine 0.263.0): the Mines' ten
   levels - every map of Secret's cluebook shown (GOG's book prints Level 1's map on Level 3's page: none there).
+- **Tom, 2026-12-04 (22:28) - the Dark Queen's cluebook maps next, "use the gamebanshee and other online resources"**
+  (GameBanshee has no Dark Queen; the Electronic Gamer's walkthrough used). **Built** (0.43.0, PM 0.53.0, engine
+  0.264.0): Naulidis, the Passageway / Air Bubble, Aldinanachru's Guest Room / Ground, the Tower of Flame's 2 / 3,
+  Hawkbluff's Level Three / Dungeon. Left (the engine's docs/TODO.md): Hulderfolk Wood, the Tower's Level 0, the
+  Abyss (a schematic).
 - **Tom, 2026-12-04 (18:18): Back at the chooser didn't exit the app** - 0.39.1: the app takes Back everywhere on
   Android 13+ (no longer left to Android's own gesture at the chooser) and leaves there itself.
 - **Tom, 2026-12-04 (18:31) - the Thor's top screen, 0.39.0**: the chooser's sideways carousel ran off the bottom (its
