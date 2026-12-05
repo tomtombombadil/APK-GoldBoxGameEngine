@@ -1,0 +1,3 @@
+The GBC music now stops when you leave a game.
+New in Audio: Check for GBC Music finds or refreshes your music pack without a full rescan.
+The scan now warns when a music pack is missing its game settings files.

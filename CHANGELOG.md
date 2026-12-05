@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.45.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.56.0 and the CYD engine 0.264.3.
+
+- **The GBC music stops when you leave the game** (Tom, 2026-12-05: it played on at the game chooser) - the front
+  end's music player.
+- **Audio - Check for GBC Music**: the music pack looked for and read again without Rescan Game Files.
+- The scan says when a music pack has no game settings files (nothing would play).
+
 ## [0.44.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.55.0 and the CYD engine 0.264.3 (PM 0.54.0's Thrown Strength and Scroll Bundles

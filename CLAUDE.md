@@ -584,6 +584,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   app; then no music in Phlan. **Built** (0.44.0, PM 0.55.0): ScanView's 0x03 line, Device Info's GBC Music Pack;
   the front end's log keeps the run before (`log-previous.txt`, in Report a Problem) and takes SDL's log lines
   (logcat alone before - the music player's); the report carries the pack's game settings files (`gbcmusic/`).
+- **Tom, 2026-12-05 (09:51)**: the pack's text files were missing (now in, PoolRad's music plays). **The music must
+  stop when the game is left** (it played on). **Audio › Check for GBC Music**: finds a pack, or reads it again after
+  changes, without a full Rescan. **Built** (0.45.0, PM 0.56.0). Asked: **an in-game music button** (play / pause,
+  next, previous) - mock-up first; the GBC is closed-source freeware (its music: BASS.dll; a HUD, Esc / right-click
+  stops, F1 / F2 volume).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
