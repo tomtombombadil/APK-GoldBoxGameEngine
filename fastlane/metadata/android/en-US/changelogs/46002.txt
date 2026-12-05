@@ -1,0 +1,1 @@
+Report a Problem now includes the log of the last game scan, so problems with finding or preparing game files can be diagnosed.

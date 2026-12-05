@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.46.2] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.57.3 and the CYD engine 0.264.3.
+
+- **Report a Problem sends the last scan's log** (`scanlog.txt` - Tom, 2026-12-06: the player's two reports had no
+  scan lines, log.txt being replaced at every start): the front end keeps every line of a scan that found games in
+  `_CYD/SCANLOG.TXT`; `Report.files` adds it by name (and leaves it out of the engine's notes).
+
 ## [0.46.1] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.57.2 and the CYD engine 0.264.3.

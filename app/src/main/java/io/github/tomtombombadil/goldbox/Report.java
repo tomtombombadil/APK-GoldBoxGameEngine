@@ -104,6 +104,9 @@ final class Report {
             // (the engine's notes: games/_CYD/*.TXT and one folder down - never a journal's BOOK.TXT, the scan's
             // marks or anything of the report's own folder; as sendlogs.sh takes them)
             final File cyd = new File(gamesDir, "_CYD");
+            // (the last scan's own log, by name - log.txt is replaced at each start: Tom, 2026-12-06)
+            final File scan = new File(cyd, "SCANLOG.TXT");
+            if (scan.isFile()) out.add(new String[] {scan.getPath(), "scanlog.txt"});
             final File[] top = cyd.listFiles();
             if (top != null) {
                 Arrays.sort(top);
@@ -132,7 +135,7 @@ final class Report {
 
     private static boolean note(File f) {
         final String n = f.getName().toUpperCase(Locale.ROOT);
-        return n.endsWith(".TXT") && !n.equals("BOOK.TXT") && !n.equals("PMSCAN.TXT");
+        return n.endsWith(".TXT") && !n.equals("BOOK.TXT") && !n.equals("PMSCAN.TXT") && !n.equals("SCANLOG.TXT");
     }
 
     /** DEVICE.TXT: what a handheld's report email says about the device (the relay's body), and the log's end. */

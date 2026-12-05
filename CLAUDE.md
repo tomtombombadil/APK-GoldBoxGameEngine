@@ -600,6 +600,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   (GOG): PoolRad's journal in GOG Galaxy's `!Downloads` never made (the journal step didn't look one folder down -
   fixed), Gateway's cluebook an edition not known (which file: its PDFS.TXT after a Rescan - the scan notes every
   PDF now). **Built** (0.46.1, PM 0.57.2).
+- **Tom, 2026-12-06 (11:24)**: **"Make sure that the logs sent with the Report a Problem include the scan logs"** -
+  **Built** (0.46.2, PM 0.57.3): the front end's `_CYD/SCANLOG.TXT` (every line of the last scan that found games),
+  in the report as `scanlog.txt`; the handhelds' Send Logs takes it too.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
