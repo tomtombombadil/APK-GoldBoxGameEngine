@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.48.3] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.60.3 and the CYD engine 0.266.2. Tom: "Did you check any other combinations of
+spells / abilities affecting visibility / detection?"
+
+- **Faerie Fire shows an invisible foe** on the battle map (the engine's; its outline - AD&D's rule). Every
+  visibility case checked in the engine's game test in five games (CHANGELOG of PM 0.60.3).
+
 ## [0.48.2] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.60.2 and the CYD engine 0.266.1 (unchanged). Tom, on his Thor: "I did not get any
