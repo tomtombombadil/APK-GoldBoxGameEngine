@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.41.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.51.0 and the CYD engine 0.262.0.
+
+- **Secret's Eastern Crevasses and the Ruins of Old Verdigris on the cluebook's own drawings** - the next of
+  Secret's big areas (the Ruins: the book's centre spread). Nothing of the app's own changed. The Mines' ten
+  levels are next.
+
 ## [0.40.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.50.0 and the CYD engine 0.261.0.
