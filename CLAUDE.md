@@ -587,7 +587,7 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-12-05 (09:51)**: the pack's text files were missing (now in, PoolRad's music plays). **The music must
   stop when the game is left** (it played on). **Audio › Check for GBC Music**: finds a pack, or reads it again after
   changes, without a full Rescan. **Built** (0.45.0, PM 0.56.0). Asked: **an in-game music button** (play / pause,
-  next, previous) - mock-up first; the GBC is closed-source freeware (its music: BASS.dll; a HUD, Esc / right-click
+  next, previous) - mock-up https://claude.ai/artifact/B6PQHFVEaWuo8jqdWp6CVt, Tom to choose; the GBC is closed-source freeware (its music: BASS.dll; a HUD, Esc / right-click
   stops, F1 / F2 volume).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
