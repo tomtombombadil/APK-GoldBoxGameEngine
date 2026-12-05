@@ -1,0 +1,1 @@
+Fixed a fault in 0.43.0 that could make the app read past its list of cluebooks.

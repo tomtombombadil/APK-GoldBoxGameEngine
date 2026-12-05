@@ -3,6 +3,13 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.43.1] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.53.1 and the CYD engine 0.264.1.
+
+- **0.43.0's cluebook lookup read past the engine's list of books** (its count one too many - the table tool counted
+  lines after the list; the engine's CI sanitizer caught it after the release). The count is now the list's own size.
+
 ## [0.43.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.53.0 and the CYD engine 0.264.0.
