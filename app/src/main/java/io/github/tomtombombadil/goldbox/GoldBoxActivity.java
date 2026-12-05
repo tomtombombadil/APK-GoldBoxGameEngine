@@ -505,6 +505,7 @@ public class GoldBoxActivity extends SDLActivity {
      */
     public int[] cutoutInsets() {
         final int[] r = new int[4];
+        if (Build.VERSION.SDK_INT < 23) return r;           // (Android 5: no insets to read - none counted, as before)
         final View v = getWindow() != null ? getWindow().getDecorView() : null;
         final WindowInsets wi = v != null ? v.getRootWindowInsets() : null;
         if (wi == null) return r;
