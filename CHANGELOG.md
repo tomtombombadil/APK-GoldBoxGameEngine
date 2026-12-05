@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.42.0] - 2026-12-04
+
+Built on PM-GoldBoxGameEngine 0.52.0 and the CYD engine 0.263.0.
+
+- **Secret's Mines - all ten levels on the cluebook's own drawings** (Tom, 21:12: GameBanshee's maps to compare, and
+  walking the maps in game). With them every map Secret's cluebook draws is shown (32; GOG's book misprints Level 3
+  as Level 1's map - there Level 3 keeps the drawn map). Nothing of the app's own changed.
+
 ## [0.41.0] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.51.0 and the CYD engine 0.262.0.
