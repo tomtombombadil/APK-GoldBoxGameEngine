@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.44.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.55.0 and the CYD engine 0.264.3 (PM 0.54.0's Thrown Strength and Scroll Bundles
+switches come with it).
+
+- **The scan waits at the end of its log again** (Tom, 2026-12-05: the music pack's lines "flashed past"): Continue,
+  then Your Games with Play. Since 0.21.0 the log had been replaced by Your Games the moment it was done.
+- **Your Games and Device Info show the GBC music pack**: found or not, beside the games or inside a game's folder
+  (which), and how many tracks it can play (`ScanView`: the front end's 0x03 line).
+- **Report a Problem sends more for the music**: the run before's log (`log-previous.txt` - a crash's last lines;
+  the front end keeps it at each start), the music player's own log lines (SDL's log reached logcat alone), and the
+  pack's game settings files (`gbcmusic/01. Pool of Radiance.txt` ...).
+
 ## [0.43.1] - 2026-12-04
 
 Built on PM-GoldBoxGameEngine 0.53.1 and the CYD engine 0.264.1.

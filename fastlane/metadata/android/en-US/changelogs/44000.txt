@@ -1,0 +1,3 @@
+The scan's list of what it did stays on screen until you tap Continue, then shows Your Games.
+Your Games and Device Info now show whether a GBC music pack was found, and whether it is beside your games or inside a game's folder.
+Report a Problem now includes the log from the previous run (useful after a crash) and the music pack's settings.

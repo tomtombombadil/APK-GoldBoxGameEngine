@@ -578,6 +578,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-12-04 (18:31) - the Thor's top screen, 0.39.0**: the chooser's sideways carousel ran off the bottom (its
   arrows cut), the tiles to the very edge - **a navigation bar that stays on screen is kept clear like the cutout**
   (0.39.2: `cutoutInsets()` takes the visible bars' overlap too).
+- **Tom, 2026-12-05 (09:20 - 09:26)**: **the GBC music pack on the scan's summary** - found or not, and whether it was
+  found inside a game's folder; **the pause at the end of the scan's log** had gone (0.21.0 replaced the log with Your
+  Games the moment it was done) - back: the log, Continue, then Your Games. His S2: GBC Music turned on crashed the
+  app; then no music in Phlan. **Built** (0.44.0, PM 0.55.0): ScanView's 0x03 line, Device Info's GBC Music Pack;
+  the front end's log keeps the run before (`log-previous.txt`, in Report a Problem) and takes SDL's log lines
+  (logcat alone before - the music player's); the report carries the pack's game settings files (`gbcmusic/`).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

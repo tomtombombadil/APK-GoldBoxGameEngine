@@ -260,8 +260,11 @@ final class Screens {
             // A game scan done: the nine games' state in place of its lines (Tom, 2026-11-29 - the first-start
             // screens' last page): each title a heading, under it a line of ticks and crosses
             final java.util.List<String[]> games = new java.util.ArrayList<>();
-            for (int i = 1; i < lines.length; ++i)
+            String[] music = null;
+            for (int i = 1; i < lines.length; ++i) {
                 if (lines[i].startsWith("\u0002")) games.add(lines[i].substring(1).split("\t", -1));
+                else if (lines[i].startsWith("\u0003")) music = lines[i].substring(1).split("\t", -1);
+            }
             if (done && !games.isEmpty()) {
                 title.setText("Your Games");
                 list.removeAllViews();
@@ -286,7 +289,29 @@ final class Screens {
                     l.setPadding(Math.round(8 * dp), Math.round(2 * dp), 0, 0);
                     list.addView(l);
                 }
+                // the GBC music pack (Tom, 2026-12-05): found or not, beside the games or inside a game's folder
+                if (music != null) {
+                    final boolean found = music[0].equals("1");
+                    final TextView h = text(c, 16, found ? GOLD : MUTED, false);
+                    h.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                    h.setText("GBC Music Pack");
+                    h.setPadding(0, Math.round(16 * dp), 0, 0);
+                    list.addView(h);
+                    final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+                    if (!found) mark(b, false, "Not Found");
+                    else {
+                        final String in = music.length > 1 ? music[1] : "";
+                        mark(b, true, in.isEmpty() ? "Beside Your Games" : "Inside a Game's Folder (" + in + ")");
+                        final int n = music.length > 2 ? Integer.parseInt("0" + music[2].replaceAll("[^0-9]", "")) : 0;
+                        mark(b, n > 0, n > 0 ? n + " Tracks" : "No Tracks It Can Play");
+                    }
+                    final TextView l = text(c, 13, CREAM, false);
+                    l.setText(b);
+                    l.setPadding(Math.round(8 * dp), Math.round(2 * dp), 0, 0);
+                    list.addView(l);
+                }
                 scroll.post(() -> scroll.scrollTo(0, 0));
+                if (go != null) go.setText(word);
                 if (go == null) {
                     foot.setVisibility(GONE);
                     go = button(c, word, true, v -> press(Shell.A));
@@ -317,6 +342,7 @@ final class Screens {
             }
             for (int k = list.getChildCount() - 1; k >= lines.length - 1; --k) list.removeViewAt(k);
             scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+            if (done && go != null) go.setText(word);
             if (done && go == null) {
                 foot.setVisibility(GONE);
                 go = button(c, word, true, v -> press(Shell.A));

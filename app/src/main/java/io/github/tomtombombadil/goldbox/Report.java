@@ -90,6 +90,11 @@ final class Report {
         if (logFile != null) {
             final File log = new File(logFile);
             if (log.isFile()) out.add(new String[] {log.getPath(), "log.txt"});
+            // (the run before this one's - a crash's last lines: the front end keeps it at each start)
+            final String n = log.getName();
+            final int dot = n.lastIndexOf('.');
+            final File prev = new File(log.getParentFile(), (dot > 0 ? n.substring(0, dot) : n) + "-previous.txt");
+            if (prev.isFile()) out.add(new String[] {prev.getPath(), "log-previous.txt"});
         }
         if (confDir != null) {
             final File cfg = new File(confDir, "settings.cfg");
@@ -112,6 +117,7 @@ final class Report {
                         if (f.isFile() && note(f)) out.add(new String[] {f.getPath(), "engine/" + d.getName() + "/" + f.getName()});
                 }
             }
+            musicPack(new File(gamesDir), out);
         }
         if (export && !shot.isEmpty() && new File(shot).isFile()) out.add(new String[] {shot, "screenshot.bmp"});
         if (withSave && saveAvailable()) {
@@ -249,6 +255,32 @@ final class Report {
             if (!made) zip.delete();
         }
         return zip;
+    }
+
+    /** The GBC music pack's game settings ("01. Pool of Radiance.txt" ...): beside the games, else in a game's folder. */
+    private static void musicPack(File games, List<String[]> out) {
+        File music = new File(games, "GBC/Music");
+        if (!music.isDirectory()) {
+            music = null;
+            final File[] tops = games.listFiles();
+            if (tops != null)
+                for (File t : tops) {
+                    final File m = new File(t, "GBC/Music");
+                    if (!t.getName().startsWith("_") && m.isDirectory()) {
+                        music = m;
+                        break;
+                    }
+                }
+        }
+        if (music == null) return;
+        final File[] txt = music.listFiles();
+        if (txt == null) return;
+        for (File f : txt) {
+            final String n = f.getName();
+            if (f.isFile() && n.toLowerCase(Locale.ROOT).endsWith(".txt") && f.length() < 256 * 1024
+                    && !n.isEmpty() && Character.isDigit(n.charAt(0)))
+                out.add(new String[] {f.getPath(), "gbcmusic/" + n});
+        }
     }
 
     /** The zip's text files (the log, settings, the engine's notes) - not the save's files or the screenshot. */
