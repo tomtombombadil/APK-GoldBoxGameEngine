@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.48.1] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.60.2 and the CYD engine 0.266.1. Tom: "Did you check spell effects and visibility?
+Such as a caster using detect invisibility?"
+
+- **The battle map and Detect Invisibility**: an invisible foe shows when a party member who can see it is standing -
+  Detect Invisibility's caster - unless that one is asleep, held, paralysed, stunned or blind (the engine's).
+- **Device Info counts each cluebook map once** (PM 0.60.1, the other session's: it said 508 maps for Champions' 15).
+
 ## [0.48.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.60.0 and the CYD engine 0.266.0. Tom, 2026-12-05: the Gold Box Companion's battle map

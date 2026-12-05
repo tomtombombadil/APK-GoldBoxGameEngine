@@ -1,0 +1,1 @@
+Invisible foes now appear on the battle map when one of your party can see them, such as a magic-user with Detect Invisibility - but not while that character is asleep, held or blinded. Device Info now counts each game's cluebook maps correctly.
