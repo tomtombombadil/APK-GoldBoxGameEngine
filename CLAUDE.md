@@ -11,6 +11,9 @@ The player brings their own game files.
   `python -m pip install`.
 - He does not want to repeat instructions: anything decided goes in this
   file the moment it is decided; open items in `docs/TODO.md`.
+- **Never wait on a player to report back** (Tom, 2026-12-05: confirmation of a fix is "a VERY rare case"): no
+  TODO line, note or plan that depends on a player confirming a fix or sending another report. Fix from what is in
+  hand; a report that comes in is new work then.
 
 ## Decisions (Tom, 2026-11-23)
 - The app's name is **Gold Box Game Engine**; the APK file
