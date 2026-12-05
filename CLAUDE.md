@@ -611,6 +611,20 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   known book found though its file differs, the scan log saying why one wasn't; a cluebook without maps: the star
   opens the player's own PDF. **Built** (0.47.0, PM 0.58.0, engine 0.265.0): nothing of the app's own - the front
   end's `jour::books` and cluemaps (its "F" lines), the engine's `cluebook::make(parts ...)` / `journal::recognise`.
+- **The battle map with hit points** (Tom, 2026-12-05 15:52 - 16:07; as the Gold Box Companion's): the Map / Party
+  battle view shows every fighter's **hit points in its box**, each box **its real footprint** (1 x 1, 1 x 2 tall -
+  a troll -, 2 x 1, 2 x 2: the engine's `combat::squares` sizes 1 - 4; `play::PanelDot` had cut them to 1 / 2), the
+  walls and obstacles as now. **No switch** (the original's Aim showed any target's name, AC and hit points).
+  **Nothing the party can't see is drawn** (invisible, hidden, otherwise undetectable foes). Colours: **red foes,
+  green the party, blue allies** (the party's side, not in the party - charmed, summoned); **a box's fill drains
+  as its hit points go** (0: the outline alone) - never another colour for health; **status marks** on the box.
+  **Zoom levels**: one showing most of the field (no numbers), then levels where the numbers read. **Android: pinch
+  to zoom, drag to pan, double-tap steps the zoom; a tap on a fighter: a card with what the game's Aim tells**
+  (name, hit points, AC, the readied weapon, condition); a room too small to pinch in (a phone): zoom buttons.
+  **The view follows the action until the player pans or zooms - then it stays where they put it.** Controllers /
+  handhelds: a Select combo for zoom (Tom suggested Select + R2 / L2 - Select + R2 is already GBC music's pause:
+  to settle). The maximised map mode applies in a fight. Mock-up first, then build (engine: footprints, hidden foes,
+  the card's facts; PM: the handhelds' view and combo; app: touch, card).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
