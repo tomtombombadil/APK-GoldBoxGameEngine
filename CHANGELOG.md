@@ -3,6 +3,23 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.46.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.57.1 and the CYD engine 0.264.3.
+
+- **The GBC music's controls** (Tom, 2026-12-05 10:15 - the mock-up https://claude.ai/artifact/B6PQHFVEaWuo8jqdWp6CVt
+  approved; titles tidied, the time shown): a **music button** in the Map / Party strip (`drawRound` kind 7, before
+  the menu's) - in the pad's column when the strip is away, on the second screen's strip too - opens
+  **`MusicPanel`**: the track's title, its folder and the place, the time and its bar (hidden until the length is
+  known), Previous / Pause-Play / Next, and the music volume (slider, - / +, mute). Its words are the front end's
+  channel 9; its taps ops 26 - 30. Sideways it stands over the game's middle, upright across the foot over the
+  controls; a tap on the game, X or Back closes it. The button only shows in a game with GBC Music. The menu has
+  the same as Audio › Now Playing (the handhelds' page).
+- **A GBC pack copied in since the last scan is found at the next start** (Tom's Thor: only Check for GBC Music had
+  found it) - the front end's.
+- Checked: built, lint clean; the front end's music player tested on the Gold Box Companion's Steam pack. **Not run on
+  the emulator or a device** - the panel's look and placing are untried.
+
 ## [0.45.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.56.0 and the CYD engine 0.264.3.

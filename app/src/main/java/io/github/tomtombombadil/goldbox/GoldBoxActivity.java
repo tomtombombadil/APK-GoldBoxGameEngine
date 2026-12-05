@@ -361,6 +361,10 @@ public class GoldBoxActivity extends SDLActivity {
             leave();
             return;
         }
+        if (shell.musicUp()) {
+            shell.musicClose();
+            return;
+        }
         if (shell.pdf().isUp() && shell.viewerKeys()) {
             shell.pdf().close();
             return;
@@ -391,6 +395,11 @@ public class GoldBoxActivity extends SDLActivity {
         // (a controller in use: no pad - a touch brings it back)
         if (shell != null && event.getAction() == KeyEvent.ACTION_DOWN && event.getKeyCode() != KeyEvent.KEYCODE_BACK
                 && fromController(event.getDevice(), event.getSource())) shell.controller(true);
+        // (the GBC music panel up: Back closes it)
+        if (shell != null && shell.musicUp() && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (event.getAction() == KeyEvent.ACTION_UP) back();
+            return true;
+        }
         // (a PDF or a journal entry up: Back, B and the rest are its own - not the game's)
         if (shell != null && shell.viewerKeys() && shell.pdf().key(event)) return true;
         // (the Character Editor: Back closes it, its changes kept - its typing box is a window of its own)

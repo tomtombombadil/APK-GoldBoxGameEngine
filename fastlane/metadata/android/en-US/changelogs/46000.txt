@@ -1,0 +1,2 @@
+New music button for GBC Music: in a game, tap the note in the Map / Party strip (or beside the controls) to see what's playing and to pause, skip to the next track or go back one, and set the music volume.
+A GBC music pack you copy in is now found the next time the app starts.

@@ -589,6 +589,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   changes, without a full Rescan. **Built** (0.45.0, PM 0.56.0). Asked: **an in-game music button** (play / pause,
   next, previous) - mock-up https://claude.ai/artifact/B6PQHFVEaWuo8jqdWp6CVt, Tom to choose; the GBC is closed-source freeware (its music: BASS.dll; a HUD, Esc / right-click
   stops, F1 / F2 volume).
+- **Tom, 2026-12-05 (10:15)**: the music controls' mock-up approved - **titles tidied** (yes), **the time and length
+  shown** ("so long as it doesn't impact the performance of the game"), the handhelds **both** a page and a combo.
+  The Steam GBC with its music is in the Project (`GBC_Steam_wMusic.zip`). **Built** (0.46.0, PM 0.57.1):
+  `MusicPanel` (channel 9, ops 26 - 30), the music button (strip kind 7 / the pad's item 15 / the second screen's
+  strip; `CompLayout.shown` counts it - `Shell.stripCount`). **10:36, his Thor**: the start's scan hadn't found a GBC
+  folder copied in with an update (it kept the old "none" list) - PM 0.57.1 looks again when the pack's place changed.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

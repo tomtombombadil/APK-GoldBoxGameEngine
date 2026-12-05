@@ -71,6 +71,7 @@ final class Shell {
     private JumpView jump;
     private final TextView badge;           // (Developer Mode: DEV MODE and Where Am I - channel 8)
     boolean devOn;
+    private final MusicPanel music;         // (the GBC music panel - channel 9; Tom, 2026-12-05)
     private final ChooserView chooser;
     private final Screens.ScanView scan;
     private final Screens.NoticeView notice;
@@ -134,6 +135,13 @@ final class Shell {
         badge.setClickable(false);
         root.addView(badge, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT));
+        music = new MusicPanel(a);
+        music.changed = () -> {
+            comp.invalidate();
+            pad.invalidate();
+            if (secondView != null) secondView.pics.invalidate();
+        };
+        root.addView(music, new FrameLayout.LayoutParams(Math.round(320 * dp), FrameLayout.LayoutParams.WRAP_CONTENT));
         notice = new Screens.NoticeView(a);
         root.addView(notice, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
@@ -164,6 +172,18 @@ final class Shell {
             case 6: lastEditor = t; editor.update(t); break;
             case 7: lastJump = t; jump.update(t); break;
             case 8: dev(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
+            case 9: {
+                final boolean was = music.available();
+                music.update(new String(t, java.nio.charset.StandardCharsets.UTF_8));
+                if (was != music.available()) {
+                    stripCount();
+                    relayout(false);
+                    comp.invalidate();
+                    pad.invalidate();
+                    if (secondView != null) secondView.pics.invalidate();
+                }
+                break;
+            }
             default: break;
         }
         act.updateBack();
@@ -204,10 +224,18 @@ final class Shell {
         badge.setVisibility(on ? View.VISIBLE : View.GONE);
         if (on != devOn) {
             devOn = on;
-            CompLayout.shown = on ? 6 : 5;
+            stripCount();
             relayout(false);
         }
     }
+
+    /** The strip's room: its five buttons, Developer Mode's Jump Here and the music button when they're shown. */
+    private void stripCount() { CompLayout.shown = 5 + (devOn ? 1 : 0) + (music.available() ? 1 : 0); }
+
+    /** The GBC music panel is up (Back closes it). */
+    boolean musicUp() { return music.isUp(); }
+
+    void musicClose() { music.hide(); }
 
     /** Developer Mode's square picker is up. */
     JumpView jump() { return jump; }
@@ -507,7 +535,8 @@ final class Shell {
         if (lay != null && lay.single && lay.stripVertical && land && phone && showPad) {
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
-            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0)) * (26 * dp + 12 * dp) + t.measureText("tap for the party") + 8 * dp;
+            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0) + (music.available() ? 1 : 0)) * (26 * dp + 12 * dp)
+                    + t.measureText("tap for the party") + 8 * dp;
             menuInStrip = cr.height() >= need;
         }
         comp.menuHere = menuInStrip;
@@ -519,6 +548,7 @@ final class Shell {
         pad.sideLeft = land ? left : !left;
         pad.keysLeft = !pad.sideLeft;
         pad.swapHere = cr.isEmpty();
+        pad.musicHere = music.available() && lay == null;      // (the strip away: the music button on the pad)
         place(comp, box.left, box.top, box.width(), box.height());
         place(pad, pr.left, pr.top, pr.width(), pr.height());
         comp.invalidate();
@@ -568,6 +598,7 @@ final class Shell {
             pics[i * 7 + 5] = q.top;
             pics[i * 7 + 6] = q.rows;
         }
+        music.place(area, game, land);
         final boolean noComp = lay == null;
         final int[] v = {game.left, game.top, game.width(), game.height(),
                 noComp ? 0 : box.left, noComp ? 0 : box.top, noComp ? 0 : box.width(), noComp ? 0 : box.height(), 4};
@@ -881,6 +912,7 @@ final class Shell {
         }
         secondView.show(there, tapMode && mw == 1);
         GoldBoxActivity.nativeRemote(there.length > 0);
+        music.place(area, game, area.width() >= area.height());
         final boolean noComp = col.isEmpty();
         final int[] v = {game.left, game.top, game.width(), game.height(),
                 noComp ? 0 : col.left, noComp ? 0 : col.top, noComp ? 0 : col.width(), noComp ? 0 : col.height(), 4};
@@ -962,6 +994,7 @@ final class Shell {
                 k.add(3);
                 if (content.key) k.add(4);
                 if (devOn) k.add(5);
+                if (music.available()) k.add(7);
             }
             k.add(2);
             final int[] out = new int[k.size()];
@@ -1065,6 +1098,7 @@ final class Shell {
                 if (Math.hypot(x - bx(), y - by(i, k.length)) >= r() + 10 * sdp) continue;
                 performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                 if (k[i] == 3) dualSwap();
+                else if (k[i] == 7) music.toggle();
                 else if (k[i] == 4) GoldBoxActivity.nativeMenu(CompView.OP_KEY, 0, 0);
                 else if (k[i] == 5) GoldBoxActivity.nativeMenu(24, 0, 0);
                 else buttonTap(START);
@@ -1140,6 +1174,30 @@ final class Shell {
             c.drawLine(cx, cy + 3 * u, cx, cy + 8.5f * u, w);
             c.drawLine(cx - 8.5f * u, cy, cx - 3 * u, cy, w);
             c.drawLine(cx + 3 * u, cy, cx + 8.5f * u, cy, w);
+            return;
+        }
+        if (kind == 7) {
+            // (the GBC music: a gold rim, a note in it - filled gold while its panel is up)
+            final boolean up = music.isUp();
+            if (up) c.drawCircle(cx, cy, r, paint(GOLD));
+            final Paint rim = paint(GOLD);
+            rim.setStyle(Paint.Style.STROKE);
+            rim.setStrokeWidth(1.2f * dp);
+            c.drawCircle(cx, cy, r, rim);
+            final Paint ink = paint(up ? NAVY : GOLD);
+            final float u = r / 10f;
+            c.drawCircle(cx - 3.5f * u, cy + 3.5f * u, 2.4f * u, ink);
+            c.drawCircle(cx + 3.5f * u, cy + 2 * u, 2.4f * u, ink);
+            final Paint stem = paint(up ? NAVY : GOLD);
+            stem.setStyle(Paint.Style.STROKE);
+            stem.setStrokeWidth(1.6f * dp);
+            stem.setStrokeJoin(Paint.Join.ROUND);
+            final Path n = new Path();
+            n.moveTo(cx - 1.3f * u, cy + 3.5f * u);
+            n.lineTo(cx - 1.3f * u, cy - 5 * u);
+            n.lineTo(cx + 5.8f * u, cy - 6.5f * u);
+            n.lineTo(cx + 5.8f * u, cy + 2 * u);
+            c.drawPath(n, stem);
             return;
         }
         if (kind == 2 || kind == 4) {
@@ -1257,6 +1315,12 @@ final class Shell {
                     }
                     return true;
                 }
+            }
+            // (the music panel up: a touch outside it, and not on a music button, closes it - that touch only)
+            if (music.isUp() && e.getActionMasked() == MotionEvent.ACTION_DOWN && !inside(music, (int) e.getX(), (int) e.getY())
+                    && !inside(comp, (int) e.getX(), (int) e.getY()) && !inside(pad, (int) e.getX(), (int) e.getY())) {
+                music.hide();
+                return true;
             }
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN && !drawer.isOpen() && !page() && !notice.isUp()) {
                 controller(false);
@@ -1390,6 +1454,7 @@ final class Shell {
             if (lay != null && (!lay.single || lay.max || picMode() != 0)) k.add(3);
             if (content.key) k.add(4);
             if (devOn) k.add(5);
+            if (music.available()) k.add(7);
             if (menuHere) k.add(2);
             final int[] out = new int[k.size()];
             for (int i = 0; i < out.length; ++i) out[i] = k.get(i);
@@ -1457,6 +1522,7 @@ final class Shell {
                         }
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         if (k[i] == 0) swapHands();
+                        else if (k[i] == 7) music.toggle();
                         else if (k[i] == 4) GoldBoxActivity.nativeMenu(OP_KEY, 0, 0);
                         else if (k[i] == 5) GoldBoxActivity.nativeMenu(24, 0, 0);     // (Developer Mode's Jump Here)     // (the map's key: the front end opens it in the journal's viewer)
                         else if (k[i] == 3) {
@@ -1488,7 +1554,7 @@ final class Shell {
     final class PadView extends View {
         int btn = 56;
         boolean tray;               // at the foot of an upright screen (rounded at the top only)
-        boolean sideLeft, keysLeft, swapHere, menuHere;
+        boolean sideLeft, keysLeft, swapHere, menuHere, musicHere;
         // pointer id -> the key it holds (-1 none, 0..8 the grid, 9 Back, 10 the pin, 11 the surface, 12 away, 13 swap,
         // 14 the menu)
         private final SparseIntArray held = new SparseIntArray();
@@ -1531,7 +1597,8 @@ final class Shell {
         }
 
         // The side column's buttons, top to bottom: the pin, Back, put away (+ swap)
-        private int items() { return 3 + (swapHere ? 1 : 0) + (menuHere ? 1 : 0); }
+        private int items() { return 3 + (swapHere ? 1 : 0) + (musicHere ? 1 : 0) + (menuHere ? 1 : 0); }
+        private int musicItem() { return 3 + (swapHere ? 1 : 0); }
         private float itemY(int k) {
             final float h = getHeight(), top = m() + 4 * dp, span = h - 2 * top;
             return top + span * (k + 0.5f) / items();
@@ -1555,6 +1622,7 @@ final class Shell {
             if (b.contains(x, y)) return 9;
             if (Math.hypot(x - sideX(), y - itemY(2)) < hr) return 12;
             if (swapHere && Math.hypot(x - sideX(), y - itemY(3)) < hr) return 13;
+            if (musicHere && Math.hypot(x - sideX(), y - itemY(musicItem())) < hr) return 15;
             if (menuHere && Math.hypot(x - sideX(), y - itemY(items() - 1)) < hr) return 14;
             return 11;
         }
@@ -1614,6 +1682,7 @@ final class Shell {
             c.drawText("Back", b.centerX(), b.centerY() + 4.5f * dp, t);
             drawRound(c, sideX(), itemY(2), smallR(), 1, isHeld(12));
             if (swapHere) drawRound(c, sideX(), itemY(3), smallR(), 0, isHeld(13));
+            if (musicHere) drawRound(c, sideX(), itemY(musicItem()), smallR(), 7, isHeld(15));
             if (menuHere) drawRound(c, sideX(), itemY(items() - 1), smallR(), 2, isHeld(14));
         }
 
@@ -1697,6 +1766,10 @@ final class Shell {
                     if (k == 14) {
                         performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
                         buttonTap(START);
+                    }
+                    if (k == 15) {
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                        music.toggle();
                     }
                     invalidate();
                     return true;
