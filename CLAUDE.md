@@ -642,6 +642,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   check each for what the app must do itself, not only move the pin - a new menu line comes through the drawer, but
   a new file layout or picture path may need the app's own code (`SetupActivity.countGames`) or the front end's
   Android-only path (`art::logo_rgba`, fixed in PM 0.63.1). **Built** (0.50.0, PM 0.63.1, engine 0.270.0).
+- **Tom, 2026-12-06 (17:47) - "v0.51.0 doesn't include the latest engine changes. The place names on Curse's overland
+  map do not appear. Check that everything is up to date with all the repo's latest."** The names were in 0.51.0 but
+  didn't draw in play (the engine's rule - fixed in engine 0.271.2); PM 0.64.1 / engine 0.271.1 had come out after
+  0.51.0. **Before a release: fetch all three repos and take the newest of each; check a feature the way a player
+  reaches it, not only by a jump straight to it.** **Built** (0.51.1, PM 0.64.2, engine 0.271.2).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

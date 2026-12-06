@@ -1,0 +1,2 @@
+Curse of the Azure Bonds: the town names on the travel map now show while you play (they were missing after visiting a town and on the northern map).
+Pool of Radiance with Paladins & Rangers on: half-elves can also be Cleric/Rangers.

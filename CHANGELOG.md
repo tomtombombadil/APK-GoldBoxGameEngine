@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.1] - 2026-12-06
+
+Built on PM-GoldBoxGameEngine 0.64.2 and the CYD engine 0.271.2 (was PM 0.64.0, engine 0.271.0). Tom, 2026-12-06:
+"v0.51.0 doesn't include the latest engine changes. The place names on Curse's overland map do not appear. Check that
+everything is up to date with all the repo's latest."
+
+- **Curse's travel map names show in play.** 0.49.0 - 0.51.0 had the code, but the engine drew the names only where
+  the party's square may show - hidden, as the original's, after a small town's picture, and from the start on the
+  northern map. Engine 0.271.2 shows them whenever the map is uncovered.
+- **The half-elf Cleric/Ranger** in Pool of Radiance with Paladins & Rangers on (PM 0.64.1, engine 0.271.1 - released
+  after 0.51.0 was built).
+- All three repos checked at their newest commits (the app, PM 0.64.2, engine 0.271.2): nothing else waiting.
+
 ## [0.51.0] - 2026-12-06
 
 Built on PM-GoldBoxGameEngine 0.64.0 and the CYD engine 0.271.0 (was PM 0.63.1, engine 0.270.0). Tom, 2026-12-06:
