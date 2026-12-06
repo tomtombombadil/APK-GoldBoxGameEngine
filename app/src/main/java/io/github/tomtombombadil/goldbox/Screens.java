@@ -272,13 +272,15 @@ final class Screens {
             }
             final boolean summary = done && !games.isEmpty();
             if (summary) list.removeAllViews();
-            // (the lines as the scan wrote them: "Found ..." gold, what is made for it under it, indented)
+            // (the lines as the scan wrote them: each game's one heading gold - "Found <game>" / "Updating <game>"
+            // (Tom, 2026-12-06: one gold line at the beginning of each game's section) - what is made for it under
+            // it, indented)
             final int have = list.getChildCount();
             for (int i = 1; i < logEnd; ++i) {
                 final String l = lines[i];
                 int indent = 0;
                 while (indent < l.length() && l.charAt(indent) == ' ') ++indent;
-                final boolean found = l.startsWith("Found");
+                final boolean found = l.startsWith("Found ") || l.startsWith("Updating ");
                 TextView t;
                 if (i - 1 < have) {
                     t = (TextView) list.getChildAt(i - 1);

@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.49.1] - 2026-12-06
+
+Built on PM-GoldBoxGameEngine 0.61.1 and the CYD engine 0.268.0. Tom, 2026-12-06: one gold heading line at the
+beginning of each game's section of the scan's page, never several.
+
+- **Each game's section of the scan has one gold heading**: "Found <game>", or "Updating <game>" when a game found
+  before has something made again (its cluebook maps, its picture - as after 0.49.0's update), its steps indented
+  under it. `ScanView` colours those two kinds of line gold; 0.49.0 and earlier left an update's "Preparing the ...
+  for <game>" lines white, one a step.
+
 ## [0.49.0] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.61.0 and the CYD engine 0.268.0 (with PM 0.60.4 / 0.60.5: the real Steam Secret

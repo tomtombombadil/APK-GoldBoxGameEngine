@@ -632,6 +632,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   on the same page, no tap between** ("list the scan log on screen ... and then summarize at the end, allowing the
   user to scroll back up"; 0.44.0's Continue between them was wrong): `ScanView`, opened at Your Games. **Built**
   (0.49.0, PM 0.61.0, engine 0.268.0).
+- **Tom, 2026-12-06 (11:32) - the scan's page: one gold heading line a game's section, never several** ("a visual
+  separator that draws the eye and neatens the appearance of the display ... easier to look over quickly and find the
+  information you need"): "Found <game>" or "Updating <game>" (the front end's `scan_heading`, PM 0.61.1), every step
+  indented under it; `ScanView` golds those two only. **Built** (0.49.1). (He also asked, 11:28, why things he hadn't
+  asked about were changed: 0.49.0 hadn't changed the gold rule - the update's own pass wrote "Preparing ..." lines,
+  never gold. Change only what is asked; when a screen looks wrong, find why before saying it wasn't changed.)
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
