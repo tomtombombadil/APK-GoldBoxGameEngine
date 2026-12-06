@@ -257,17 +257,56 @@ final class Screens {
             final String word = head.length > 3 && !head[3].isEmpty() ? head[3] : "Continue";
             final Context c = getContext();
             final float dp = dp(c);
-            // A game scan done: the nine games' state in place of its lines (Tom, 2026-11-29 - the first-start
-            // screens' last page): each title a heading, under it a line of ticks and crosses
+            // A game scan done: its log, then Your Games under it on the same page (Tom, 2026-12-05 22:34 - no tap
+            // between; the page opens at Your Games, the log a scroll up): each title a heading, under it a line of
+            // ticks and crosses
             final java.util.List<String[]> games = new java.util.ArrayList<>();
             String[] music = null;
+            int logEnd = lines.length;
             for (int i = 1; i < lines.length; ++i) {
-                if (lines[i].startsWith("\u0002")) games.add(lines[i].substring(1).split("\t", -1));
-                else if (lines[i].startsWith("\u0003")) music = lines[i].substring(1).split("\t", -1);
+                if (lines[i].startsWith("\u0002") || lines[i].startsWith("\u0003")) {
+                    logEnd = Math.min(logEnd, i);
+                    if (lines[i].startsWith("\u0002")) games.add(lines[i].substring(1).split("\t", -1));
+                    else music = lines[i].substring(1).split("\t", -1);
+                }
             }
-            if (done && !games.isEmpty()) {
-                title.setText("Your Games");
-                list.removeAllViews();
+            final boolean summary = done && !games.isEmpty();
+            if (summary) list.removeAllViews();
+            // (the lines as the scan wrote them: "Found ..." gold, what is made for it under it, indented)
+            final int have = list.getChildCount();
+            for (int i = 1; i < logEnd; ++i) {
+                final String l = lines[i];
+                int indent = 0;
+                while (indent < l.length() && l.charAt(indent) == ' ') ++indent;
+                final boolean found = l.startsWith("Found");
+                TextView t;
+                if (i - 1 < have) {
+                    t = (TextView) list.getChildAt(i - 1);
+                } else {
+                    t = text(c, 14, CREAM, false);
+                    list.addView(t);
+                }
+                t.setText(l.trim());
+                t.setTextColor(found ? GOLD : indent >= 4 ? MUTED : CREAM);
+                t.setTypeface(Typeface.create(found ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
+                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, found ? 16 : 14);
+                t.setPadding(Math.round(indent * 6 * dp), Math.round((found ? 12 : 2) * dp), 0, Math.round(2 * dp));
+            }
+            if (!summary) {
+                for (int k = list.getChildCount() - 1; k >= logEnd - 1; --k) list.removeViewAt(k);
+                scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+            } else {
+                // a gold rule, then "Your Games" as the summary's own heading
+                final View rule = new View(c);
+                rule.setBackgroundColor(GOLD);
+                final LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Math.round(dp)));
+                rp.topMargin = Math.round(20 * dp);
+                list.addView(rule, rp);
+                final TextView yg = text(c, 22, CREAM, false);
+                yg.setText("Your Games");
+                yg.setPadding(0, Math.round(12 * dp), 0, Math.round(2 * dp));
+                list.addView(yg);
                 for (String[] g : games) {
                     final boolean here = g.length > 1 && !g[1].equals("Not Present");
                     final TextView h = text(c, 16, here ? GOLD : MUTED, false);
@@ -310,38 +349,16 @@ final class Screens {
                     l.setPadding(Math.round(8 * dp), Math.round(2 * dp), 0, 0);
                     list.addView(l);
                 }
-                scroll.post(() -> scroll.scrollTo(0, 0));
-                if (go != null) go.setText(word);
-                if (go == null) {
-                    foot.setVisibility(GONE);
-                    go = button(c, word, true, v -> press(Shell.A));
-                    footBox.addView(go, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END));
-                }
-                return;
+                // open at Your Games: the rule's place, once it is laid out
+                final int gap = Math.round(8 * dp);
+                rule.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                    @Override
+                    public void onLayoutChange(View v, int l, int t, int r, int bo, int ol, int ot, int or, int ob) {
+                        v.removeOnLayoutChangeListener(this);
+                        scroll.post(() -> scroll.scrollTo(0, Math.max(0, t - gap)));
+                    }
+                });
             }
-            // (the lines as the scan wrote them: "Found ..." gold, what is made for it under it, indented)
-            final int have = list.getChildCount();
-            for (int i = 1; i < lines.length; ++i) {
-                final String l = lines[i];
-                int indent = 0;
-                while (indent < l.length() && l.charAt(indent) == ' ') ++indent;
-                final boolean found = l.startsWith("Found");
-                TextView t;
-                if (i - 1 < have) {
-                    t = (TextView) list.getChildAt(i - 1);
-                } else {
-                    t = text(c, 14, CREAM, false);
-                    list.addView(t);
-                }
-                t.setText(l.trim());
-                t.setTextColor(found ? GOLD : indent >= 4 ? MUTED : CREAM);
-                t.setTypeface(Typeface.create(found ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, found ? 16 : 14);
-                t.setPadding(Math.round(indent * 6 * dp), Math.round((found ? 12 : 2) * dp), 0, Math.round(2 * dp));
-            }
-            for (int k = list.getChildCount() - 1; k >= lines.length - 1; --k) list.removeViewAt(k);
-            scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
             if (done && go != null) go.setText(word);
             if (done && go == null) {
                 foot.setVisibility(GONE);

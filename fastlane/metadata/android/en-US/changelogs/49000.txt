@@ -1,0 +1,3 @@
+Curse of the Azure Bonds: the travel map now names every town on it, with your party's place in gold.
+After a scan, the list of your games now appears at the end of the scan's log on the same page - scroll up to read the log. No extra tap in between.
+The Steam Secret of the Silver Blades cluebook is now recognised, and the scan counts complete cluebook maps.

@@ -582,8 +582,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   arrows cut), the tiles to the very edge - **a navigation bar that stays on screen is kept clear like the cutout**
   (0.39.2: `cutoutInsets()` takes the visible bars' overlap too).
 - **Tom, 2026-12-05 (09:20 - 09:26)**: **the GBC music pack on the scan's summary** - found or not, and whether it was
-  found inside a game's folder; **the pause at the end of the scan's log** had gone (0.21.0 replaced the log with Your
-  Games the moment it was done) - back: the log, Continue, then Your Games. His S2: GBC Music turned on crashed the
+  found inside a game's folder; **the scan's log kept on screen at its end** (0.21.0 replaced the log with Your Games
+  the moment it was done) - 0.44.0 put a Continue between them, wrong: the log with Your Games under it (22:34, below). His S2: GBC Music turned on crashed the
   app; then no music in Phlan. **Built** (0.44.0, PM 0.55.0): ScanView's 0x03 line, Device Info's GBC Music Pack;
   the front end's log keeps the run before (`log-previous.txt`, in Report a Problem) and takes SDL's log lines
   (logcat alone before - the music player's); the report carries the pack's game settings files (`gbcmusic/`).
@@ -626,6 +626,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   to settle). The maximised map mode applies in a fight. Mock-up first, then build (engine: footprints, hidden foes,
   the card's facts; PM: the handhelds' view and combo; app: touch, card). Mock-up:
   https://claude.ai/artifact/UyH1Hc7uz9v1yiWBkM4bAM (to Tom 2026-12-05 16:1x).
+- **Tom, 2026-12-05 (21:46 / 22:34) - Curse's travel map names its places on the game's own map** (not the Map / Party
+  display), **all of them shown**: the engine's `play::map_labels` (0.268.0), drawn by the front end over the game
+  (PM 0.61.0's `video::set_labels`) - nothing of the app's own. **The scan's page: the log, then Your Games under it
+  on the same page, no tap between** ("list the scan log on screen ... and then summarize at the end, allowing the
+  user to scroll back up"; 0.44.0's Continue between them was wrong): `ScanView`, opened at Your Games. **Built**
+  (0.49.0, PM 0.61.0, engine 0.268.0).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

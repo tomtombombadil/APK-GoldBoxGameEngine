@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.49.0] - 2026-12-05
+
+Built on PM-GoldBoxGameEngine 0.61.0 and the CYD engine 0.268.0 (with PM 0.60.4 / 0.60.5: the real Steam Secret
+cluebook recognised, the scan counting complete maps; engine 0.267.0's area spells in a spiral from the centre).
+Tom, 2026-12-05 22:34.
+
+- **Curse's travel map names every place** on the game's own picture - each dot and square its name beside it, the
+  party's place in gold (the front end draws them over the game; SDL draws the game here too).
+- **The scan's page: the log, then Your Games under it** - no Continue between them (0.44.0 had put one there; Tom
+  wanted the summary at the end of the log, the log a scroll up). `ScanView` keeps the log's lines and adds a gold
+  rule, "Your Games" and the games' ticks and crosses under them, the page opened at Your Games; its one button Play
+  (Continue from the menu).
+
 ## [0.48.3] - 2026-12-05
 
 Built on PM-GoldBoxGameEngine 0.60.3 and the CYD engine 0.266.2. Tom: "Did you check any other combinations of
