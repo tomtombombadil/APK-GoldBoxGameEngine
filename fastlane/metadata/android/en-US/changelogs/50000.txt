@@ -1,0 +1,3 @@
+New in Enhancements: Spell Areas shows the squares an area spell will hit while you aim it, and Cloud Placement makes Stinking Cloud spread away from your party (both on, both can be turned off).
+Each blow and spell hit in a fight is now heard out before the next.
+GOG's Linux and Mac copies of the games are now found, with their art and PDFs.

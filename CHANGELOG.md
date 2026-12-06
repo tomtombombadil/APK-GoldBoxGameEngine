@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.50.0] - 2026-12-06
+
+Built on PM-GoldBoxGameEngine 0.63.1 and the CYD engine 0.270.0 (was PM 0.61.1, engine 0.268.0). Tom, 2026-12-06:
+"Review the latest engine and portmaster changes and releases and integrate them into the Android app."
+
+- **Spell Areas** and **Cloud Placement** (Menu › Game Play › Enhancements, both on; PM 0.62.0, engine 0.269.x): while a
+  caster aims an area spell the squares it will take are marked on the battlefield (Sleep frames each creature by
+  its chance); a 2 x 2 cloud spreads away from its caster. The drawer shows the two lines from the front end's menu -
+  nothing of the app's own.
+- **A fight's blows and an area's targets each heard out** before the next (engine 0.268.1).
+- **GOG's Linux and Mac releases** (PM 0.63.0, engine 0.270.0): a Linux install (`data/`, `docs/`, `support/`) and a
+  Mac `.app` copied whole are found with their art and PDFs; Clean Up keeps their icons. PM 0.63.1 (found here): the
+  chooser's logo for them - 0.63.0 had given the handhelds' list the new icon places but not the app's chooser
+  (`art::logo_rgba`). `SetupActivity.countGames` counts a Mac `.app` (its `Contents/Resources/game`) and passes over
+  a Mac's `._` files, as the engine's scan.
+
 ## [0.49.1] - 2026-12-06
 
 Built on PM-GoldBoxGameEngine 0.61.1 and the CYD engine 0.268.0. Tom, 2026-12-06: one gold heading line at the

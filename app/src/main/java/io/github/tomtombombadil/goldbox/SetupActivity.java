@@ -168,7 +168,8 @@ public class SetupActivity extends Activity {
      * The game folders in a games folder - as the front end's scan finds them (its library.cpp): the game's files
      * (*.DAX) in the folder or up to two folders down (a GOG install: one; a Steam / SNEG one: <folder>/GAME/<SHORT>
      * - Tom, 2026-11-25: all nine Steam games were "No games in it yet"), else a Krynn's *.TLB / *.GLB up to three
-     * down. Not the engine's own folders (_CYD ...), conf, nor the Steam collection's Launcher and GBC folders.
+     * down; a GOG Mac .app's from its Contents/Resources/game. Not the engine's own folders (_CYD ...), conf, nor the
+     * Steam collection's Launcher and GBC folders.
      */
     static int countGames(File games) {
         final File[] dirs = games.listFiles(File::isDirectory);
@@ -179,7 +180,11 @@ public class SetupActivity extends Activity {
             if (name.startsWith("_") || name.equalsIgnoreCase("conf") || name.equalsIgnoreCase("Launcher")
                     || name.equalsIgnoreCase("GBC"))
                 continue;
-            if (has(d, 2, ".dax") || has(d, 3, ".tlb", ".glb")) ++n;
+            // (GOG's Mac release copied as its .app folder: the game's files in Contents/Resources/game - the engine's
+            // game_find.h, 0.270.0)
+            final File mac = new File(d, "Contents/Resources/game");
+            final File base = mac.isDirectory() ? mac : d;
+            if (has(base, 2, ".dax") || has(base, 3, ".tlb", ".glb")) ++n;
         }
         return n;
     }
@@ -191,6 +196,7 @@ public class SetupActivity extends Activity {
         for (File f : in) {
             if (!f.isFile()) continue;
             final String n = f.getName().toLowerCase(Locale.ROOT);
+            if (n.startsWith("._")) continue;       // (a Mac's AppleDouble notes on a FAT card - no game files)
             for (String e : ends)
                 if (n.endsWith(e)) return true;
         }

@@ -638,6 +638,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   indented under it; `ScanView` golds those two only. **Built** (0.49.1). (He also asked, 11:28, why things he hadn't
   asked about were changed: 0.49.0 hadn't changed the gold rule - the update's own pass wrote "Preparing ..." lines,
   never gold. Change only what is asked; when a screen looks wrong, find why before saying it wasn't changed.)
+- **Tom, 2026-12-06 (13:53) - "Review the latest engine and portmaster changes and releases and integrate them"**:
+  check each for what the app must do itself, not only move the pin - a new menu line comes through the drawer, but
+  a new file layout or picture path may need the app's own code (`SetupActivity.countGames`) or the front end's
+  Android-only path (`art::logo_rgba`, fixed in PM 0.63.1). **Built** (0.50.0, PM 0.63.1, engine 0.270.0).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
