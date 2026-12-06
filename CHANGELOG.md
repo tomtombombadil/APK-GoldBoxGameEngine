@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.0] - 2026-12-06
+
+Built on PM-GoldBoxGameEngine 0.64.0 and the CYD engine 0.271.0 (was PM 0.63.1, engine 0.270.0). Tom, 2026-12-06:
+"Check the most recent engine and port builds and incorporate them into the Android app."
+
+- **PoolRad Paladins & Rangers** (Menu › Game Play › Enhancements, off by default): Pool of Radiance's Create New
+  Character offers a human the Paladin and the Ranger and a half-elf the Ranger, played as in Curse, to 8th level.
+  Turned on, a notice says saves with them will likely not work in the original game nor import into Curse
+  outside this engine. Original Games turns it off with the rest. The line, its help and its notice all come from
+  the front end (an ordinary switch line in the drawer, the notice in the app's message dialog) - nothing of the
+  app's own; checked that the switch isn't in the drawer's dry run (only choice lines are).
+
 ## [0.50.0] - 2026-12-06
 
 Built on PM-GoldBoxGameEngine 0.63.1 and the CYD engine 0.270.0 (was PM 0.61.1, engine 0.268.0). Tom, 2026-12-06:

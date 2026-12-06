@@ -1,0 +1,1 @@
+New in Enhancements: PoolRad Paladins & Rangers. Turn it on to create paladins and rangers in Pool of Radiance, played as in Curse of the Azure Bonds (off unless you turn it on). Saves with them will likely not work in the original game.
