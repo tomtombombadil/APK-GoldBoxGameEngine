@@ -717,7 +717,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   cluebook's key page at the right, that page with drag-to-pan and pinch-to-zoom of its own.** **Two screens: the map
   on whichever screen shows it larger**, the legend on the other. **The handhelds get the same view on wide
   screens.** Asked of Claude: pinch-to-zoom on the map itself (it is already maximised), and what a 4:3 handheld
-  should do - answered with the mock-up; nothing built until Tom has seen it.
+  should do - answered with the mock-up; nothing built until Tom has seen it. Mock-up (to Tom 17:5x):
+  https://claude.ai/artifact/GdgC3etQmzTu5DUxRpjM9z - phone sideways / upright, a 4:3 tablet (the map capped at two
+  thirds), a no-text cluebook (its key page beside the map), a 16:9 and a 4:3 handheld. Claude's suggestions in it:
+  the map keeps pinch-to-zoom and drag (a double-tap back to fit; a tap still picks a marker); a 4:3 handheld - the
+  same view at 60 / 40, Up / Down stepping marker to marker with its square lit.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
