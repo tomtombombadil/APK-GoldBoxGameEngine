@@ -1,0 +1,2 @@
+The main menu no longer shows help text under every line, so it is much shorter. The other menu pages are unchanged.
+On a phone held sideways, the Map / Party buttons now run down the edge of the screen instead of across the top of the map, so the map is larger. The "tap for the party" words no longer take space from the map.

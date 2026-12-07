@@ -64,6 +64,7 @@ final class CompLayout {
         // The strip's buttons: their centres, in order (pin, swap sides, swap the pictures, the key, menu); vertical or not
         float[] bx = new float[NB], by = new float[NB];
         boolean stripVertical;
+        int stripCols = 1;      // a strip down the side: its columns (the tap's words only with one)
         float stepX, stepY;     // from one button to the next (the words for the tap go on past the last)
         // Everything above in one box (the view that takes the Enhanced Map/Party Display's touches)
         float x0, y0, x1, y1;
@@ -113,6 +114,7 @@ final class CompLayout {
                             c.mapRows * ROW * sc, 0, c.mapRows)};
                     k.room = st.room;
                     k.strip = st.name;
+                    k.stripCols = st.cols;
                     k.stripRoom = st.name.equals("outside") ? outside : room;
                     best = k;
                 }
@@ -168,6 +170,7 @@ final class CompLayout {
                 if (s.room.w() <= 0 || s.room.h() <= 0) continue;
                 for (Cand k : arrangements(s.room, c, g, swap)) {
                     k.strip = s.name;
+                    k.stripCols = s.cols;
                     k.stripRoom = s.name.equals("outside") ? outside : room;
                     if (like != null && !(k.name.equals(like.name) && k.strip.equals(like.strip)
                             && k.room.name.equals(like.room.name))) continue;
@@ -176,6 +179,7 @@ final class CompLayout {
                 final Cand k = single(s.room, c, which);
                 if (k.scale <= 0) continue;
                 k.strip = s.name;
+                k.stripCols = s.cols;
                 k.stripRoom = s.name.equals("outside") ? outside : room;
                 if (one == null || k.scale > one.scale) one = k;
             }
@@ -184,7 +188,7 @@ final class CompLayout {
         Room beside = find(rooms, "beside"), over = find(rooms, "over");
         if (beside != null && over != null && beside.w() > 0 && over.w() > 0) {
             for (Strip s : strips(over, dp, outerLeft, new String[] {"top", "bottom"}, null)) {
-                if (s.room.w() <= 0 || s.room.h() <= 0) continue;
+                if (s.room.w() <= 0 || s.room.h() <= 0 || s.cols > 1) continue;
                 final Room a = swap ? s.room : beside, b = swap ? beside : s.room;
                 final int ra = c.mapRows, rb = c.partyRows();
                 final float sa = fit(a, ra), sb = fit(b, rb);
@@ -222,9 +226,12 @@ final class CompLayout {
     private static final class Strip {
         final String name;
         final Room room;        // the room the pictures have once the strip is placed
-        Strip(String name, Room room) {
+        final int cols;         // a strip down the side: its buttons in this many columns
+        Strip(String name, Room room) { this(name, room, 1); }
+        Strip(String name, Room room, int cols) {
             this.name = name;
             this.room = room;
+            this.cols = cols;
         }
     }
 
@@ -234,6 +241,7 @@ final class CompLayout {
         Pic[] pics;
         Room room;              // the pictures' room (after the strip)
         Room stripRoom;         // the room the strip stands in
+        int stripCols = 1;
     }
 
     private static Room find(Room[] rooms, String name) {
@@ -247,9 +255,20 @@ final class CompLayout {
     private static java.util.List<Strip> strips(Room room, float dp, boolean outerLeft, String[] edges, Room outside) {
         final java.util.List<Strip> out = new java.util.ArrayList<>();
         final float sw = 36 * dp;
-        if (room.h() >= stripLength(dp))
+        if (room.h() >= stripLength(dp)) {
             out.add(new Strip("side", outerLeft ? new Room(room.name, room.x0 + sw, room.y0, room.x1, room.y1)
                     : new Room(room.name, room.x0, room.y0, room.x1 - sw, room.y1)));
+        } else {
+            // A room too low for the buttons in one column down the side (a phone sideways once the strip has six or
+            // more - Tom, 2026-12-07, the Pixel 10a: the strip went across the top and took the map's height): the
+            // side still, in as many columns as it takes - the largest pictures decide between it and an edge
+            final int per = sidePer(room, dp);
+            if (per >= 2) {
+                final int cols = (shown + per - 1) / per;
+                out.add(new Strip("side", outerLeft ? new Room(room.name, room.x0 + cols * sw, room.y0, room.x1, room.y1)
+                        : new Room(room.name, room.x0, room.y0, room.x1 - cols * sw, room.y1), cols));
+            }
+        }
         if (room.w() >= stripLength(dp)) {
             for (String e : edges) {
                 if (e.equals("top")) out.add(new Strip("top", new Room(room.name, room.x0, room.y0 + sw, room.x1, room.y1)));
@@ -260,6 +279,9 @@ final class CompLayout {
             out.add(new Strip("outside", room));
         return out;
     }
+
+    /** How many buttons one column down the room's side holds. */
+    private static int sidePer(Room room, float dp) { return (int) ((room.h() - 16 * dp) / ((26 + 12) * dp)); }
 
     private static float fit(Room r, int rows) { return Math.min(r.w() / SW, r.h() / (rows * ROW)); }
 
@@ -355,10 +377,14 @@ final class CompLayout {
         if (k.strip.equals("side")) {
             r.stripVertical = true;
             final float cx = outerLeft ? room.x0 + 18 * dp : room.x1 - 18 * dp;
+            // (several columns: the first at the screen's edge, the next inward; each filled from the top)
+            final int per = k.stripCols > 1 ? Math.max(2, (shown + k.stripCols - 1) / k.stripCols) : NB;
             for (int i = 0; i < NB; ++i) {
-                r.bx[i] = cx;
-                r.by[i] = room.y0 + lead + rr + i * step;
+                final int col = i / per, row = i % per;
+                r.bx[i] = cx + (outerLeft ? 1 : -1) * col * 36 * dp;
+                r.by[i] = room.y0 + (col == 0 ? lead : 10 * dp) + rr + row * step;
             }
+            r.stripCols = k.stripCols;
         } else {
             final float cy;
             if (k.strip.equals("outside")) cy = outside.y0 + outside.h() / 2;
@@ -370,8 +396,8 @@ final class CompLayout {
                 r.by[i] = cy;
             }
         }
-        r.stepX = NB > 1 ? r.bx[1] - r.bx[0] : 0;
-        r.stepY = NB > 1 ? r.by[1] - r.by[0] : 0;
+        r.stepX = r.stripVertical ? 0 : r.bx[1] - r.bx[0];
+        r.stepY = r.stripVertical ? step : 0;
         // The box: the pictures and the strip
         float x0 = Float.MAX_VALUE, y0 = Float.MAX_VALUE, x1 = -Float.MAX_VALUE, y1 = -Float.MAX_VALUE;
         for (Pic p : k.pics) {

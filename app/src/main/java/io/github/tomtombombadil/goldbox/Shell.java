@@ -580,7 +580,7 @@ final class Shell {
         // (the menu's button in the strip - unless, a phone sideways with one picture, the turned words then won't fit
         // along it: then in the pad's column)
         boolean menuInStrip = true;
-        if (lay != null && lay.single && lay.stripVertical && land && phone && showPad) {
+        if (lay != null && lay.single && lay.stripVertical && lay.stripCols == 1 && land && phone && showPad) {
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);
             final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0) + (music.available() ? 1 : 0) + (battle.on ? 2 : 0)) * (26 * dp + 12 * dp)
@@ -1854,7 +1854,9 @@ final class Shell {
                 if (k[i] < 0) drawPin(c, bx(i), by(i), r(), compPin);
                 else drawRound(c, bx(i), by(i), r(), k[i], false);
             }
-            if (!lay.single || lay.max) return;
+            if (!lay.single || lay.max || lay.stripCols > 1) return;
+            // (one picture: the words for the tap - only where they fit along the strip without taking any of the
+            // pictures' room, else left out: Tom, 2026-12-07)
             // (one picture: the words for the tap, on past the strip's last button - turned along a strip down the side)
             final Paint t = paint(MUTED);
             t.setTextSize(11 * dp);

@@ -263,7 +263,9 @@ final class MenuDrawer extends FrameLayout {
         topPage = pageTitle.equals("Menu");
         if (rebuild) {
             build(items);
-            helpAll = topPage;
+            // (the main menu: no help text at all - Tom, 2026-12-07: "way too long showing all that help text. It's
+            // unnecessary"; the other pages as they were)
+            helpAll = false;
             if (!topPage) scroll.post(this::fitHelp);
         }
         else if (!dragging) refresh(items);
@@ -526,7 +528,7 @@ final class MenuDrawer extends FrameLayout {
             }
             // (the volume's controls say it all - its words are a controller's)
             final boolean has = r.item.kind != 'L' && !r.help.getText().toString().isEmpty();
-            r.help.setVisibility(has && (on || helpAll) ? VISIBLE : GONE);
+            r.help.setVisibility(has && !topPage && (on || helpAll) ? VISIBLE : GONE);
         }
         if (lit != null && !rebuilt) {
             final View v = lit.box;
@@ -553,7 +555,7 @@ final class MenuDrawer extends FrameLayout {
 
     /** A line's words shown (or hidden again) under it - a tap on its name; the others' put away. */
     private void helpFor(Row r) {
-        if (r.help.getText().toString().isEmpty() || helpAll) return;
+        if (r.help.getText().toString().isEmpty() || helpAll || topPage) return;
         final boolean show = r.help.getVisibility() != VISIBLE;
         for (Row o : rows) if (o != r && o.item.kind != 'L') o.help.setVisibility(GONE);
         r.help.setVisibility(show ? VISIBLE : GONE);

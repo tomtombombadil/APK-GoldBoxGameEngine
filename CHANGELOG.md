@@ -3,6 +3,23 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.5] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (10:31), from his
+Pixel 10a.
+
+- **The main menu shows no help text** ("way too long showing all that help text. It's unnecessary"): its lines
+  alone; the other pages as they were (`MenuDrawer`: `topPage`).
+- **A phone sideways: the Map / Party buttons down the side, never across the top of the map** ("the buttons impinge
+  on the map's usable area ... they should be moved out of the way and be vertical"): the room over the controls is
+  too low for the strip's buttons in one column, so the rule had fallen back to a row across the top - and took the
+  map's height. `CompLayout.strips`: a room too low for one column gets the side strip in as many columns as it
+  takes, and the largest pictures decide between it and an edge, as always. Simulated (Shell's rooms, 5 - 8 buttons):
+  the Pixel 10a sideways - the map 195 dp wide where it was 160 (two columns of buttons at the screen's edge);
+  the Pixel upright, the Tab S8+ and the Tab S2 both ways round - unchanged.
+- **"tap for the party"** is drawn only where it fits along a one-column strip without taking any of the pictures'
+  room; with the buttons in columns it is left out.
+
 ## [0.51.4] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (was PM 0.64.5, engine 0.271.5). Tom, 2026-12-07:

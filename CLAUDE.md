@@ -669,6 +669,16 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the named characters' icons, the Companion's Head / Body / World / font pictures and its Icons / Levels / XP /
   Effects lists: **"have cleanup keep those three categories ... We may use them later."** A change to what the scan
   reads is checked against Clean Up in the same version. **Built** (0.51.4, PM 0.64.6, engine 0.271.6).
+- **Tom, 2026-12-07 (10:31), his Pixel 10a**: **the main menu shows no help text** ("way too long ... It's
+  unnecessary. Leave the other menus as-is") - this replaces 2026-11-28 12:02's "the main menu shows each line's help
+  under it all the time"; the other pages keep their rule. **A phone sideways: the strip's buttons down the side,
+  never across the top of the map** ("the buttons impinge on the map's usable area ... I thought we had made the
+  layout smart"): the strip had grown (the key, the music, the battle zoom, Jump Here - `CompLayout.shown` 5 - 8) past
+  what one column holds in the low room over the controls, and the rule's only other choice was an edge. **The rule
+  now**: a room too low for one column has the side strip in as many columns as it takes; the largest pictures
+  decide. **"tap for the party" never takes the pictures' room**: with the buttons where it fits, else left out.
+  **A button added to the strip is simulated at every count** (the harness, 5 - 8 buttons) - the layout must hold as
+  the strip grows. **Built** (0.51.5).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
