@@ -1,0 +1,2 @@
+Cluebook maps are larger: the blank space to the right of and below each map is trimmed away, and the map now reaches the edges of its area.
+Cluebook maps are also much sharper, so the marker numbers on them are easier to read.

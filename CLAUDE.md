@@ -692,7 +692,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   what is really drawn - counts and sizes measured, never allowances; when it decides wrongly, look at its inputs
   first.** **Built** (0.51.7): `Shell.stripCount` from `kinds()`, `CompLayout.shownSingle` / `sideGap` (gaps 12dp
   down to 6dp for one column), a single picture by its own rows. **Open, the front end's**: the map's fixed 208-wide
-  canvas stops a square map at its width (about 6% on the Pixel sideways) - proposed to Tom. **The party's width
+  canvas stops a square map at its width (about 6% on the Pixel sideways) - proposed to Tom. **13:13 Tom: "Yes, build it.
+  But also check into the cropping of the map images. I feel we're losing usable space to white space surrounding
+  the map in the cropped image."** He was right, and the 6% was wrong: with the map sized by its own rows the
+  canvas's width costs nothing - the loss was the picture's blank right / bottom margins (1.1 squares each; the
+  numbers stand top and left) and the padding round it. **Built** (0.51.8, PM 0.64.7): the margins cut at the draw,
+  the map to its picture's edges, and the cluebook's own pixels drawn over the enlarged copy - sharp. **Work a
+  claimed gain out in numbers before telling Tom it.** **The party's width
   dynamic**: "we never discussed [it] ... we'll let that slide for now". **In reserve** (no gain today): the strip's
   buttons moved into the controls' area - the Back column closer to the arrow keys, the menu column beside it.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)

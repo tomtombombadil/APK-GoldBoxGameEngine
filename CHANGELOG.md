@@ -3,6 +3,24 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.8] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.7 and the CYD engine 0.271.6 (was PM 0.64.6). Tom, 2026-12-07 (13:13): "Yes,
+build it. But also check into the cropping of the map images. I feel we're losing usable space to white space
+surrounding the map in the cropped image."
+
+- **The cluebook map's blank margins are cut**: the picture kept a margin of 1.1 squares all round for the row and
+  column numbers, which stand at the top and the left only; the right and bottom margins, blank, are cut when the
+  map is drawn - the map's squares about 5% larger. The padding round the map inside its picture is down to a row.
+- **The cluebook map drawn sharp**: the map picture is 208 across and the app shows it two to three times that
+  size - a small copy enlarged, the marker numbers a blur. The cluebook's own pixels are now drawn over it at the
+  screen's sharpness (the front end's `video::set_clue`).
+- Nothing of the app's own changed: the layout sizes the map by the rows the front end reports (0.51.7).
+- **Corrected**: 0.51.7's note said the map's fixed 208-wide canvas cost about 6% on the Pixel sideways. Once the
+  map is sized by its own rows (0.51.7) the canvas's width costs nothing; what was left was these margins.
+- Checked on the PC build at the Pixel 10a's size with the app's placing (PM 0.64.7's notes) - not on a device or
+  the emulator.
+
 ## [0.51.7] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (12:05 - 12:06), two
