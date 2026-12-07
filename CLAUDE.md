@@ -701,6 +701,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   claimed gain out in numbers before telling Tom it.** **The party's width
   dynamic**: "we never discussed [it] ... we'll let that slide for now". **In reserve** (no gain today): the strip's
   buttons moved into the controls' area - the Back column closer to the arrow keys, the menu column beside it.
+- **Tom, 2026-12-07 (14:37), 0.51.8 on the Pixel 10a**: **"The sharpening is a great improvement. Let's keep
+  that."** **The padding between the map and its name narrowed** (PM 0.64.8). **The menu button stays in the strip
+  with the other buttons** ("Why did you do that when there is plenty of room for it") - 2026-11-25's rule that sent
+  it to the pad's column to make room for the "tap for the party" words is gone; the words never move a button
+  (0.51.9). **The Map Markers view, proposed by Tom** ("the markers are pretty illegible ... there's no substitute
+  for size"): the star opens **the map as large as possible on the left, the legend in a scrolling text window on
+  the right**; closing it returns to the layout as it was. **Sideways the map takes at most two thirds of the
+  width** (a third at least for the legend); **upright the map on top, the legend under it**. Claude's thoughts
+  given; mock-up before it is built.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

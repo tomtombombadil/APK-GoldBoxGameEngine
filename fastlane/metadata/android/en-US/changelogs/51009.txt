@@ -1,0 +1,2 @@
+On a phone held sideways, the menu button stays with the other Map / Party buttons instead of moving down to the controls.
+The cluebook map sits closer under its name, so it is a little larger.

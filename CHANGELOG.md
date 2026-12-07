@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.9] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.8 and the CYD engine 0.271.6 (was PM 0.64.7). Tom, 2026-12-07 (14:37), 0.51.8 on
+his Pixel 10a: "The sharpening is a great improvement. Let's keep that."
+
+- **The menu button stays with the strip's other buttons** ("the menu button moved down to the controls. Why did you
+  do that when there is plenty of room for it with the other buttons above?"): a rule from 2026-11-25 sent it to the
+  controls' column on a phone sideways whenever the turned "tap for the party" words would not fit along the strip
+  with it - and the words weren't shown either. Gone (`Shell.relayout`): the words never take a button's place.
+- **The cluebook map closer under its name** (PM 0.64.8): the blank strip outside the numbers cut, one row between
+  the name and the map.
+
 ## [0.51.8] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.7 and the CYD engine 0.271.6 (was PM 0.64.6). Tom, 2026-12-07 (13:13): "Yes,

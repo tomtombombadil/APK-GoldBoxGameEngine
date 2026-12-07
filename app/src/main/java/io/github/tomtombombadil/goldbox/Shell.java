@@ -595,16 +595,10 @@ final class Shell {
         final Rect box = new Rect();
         if (lay != null) box.set((int) Math.floor(lay.x0), (int) Math.floor(lay.y0), (int) Math.ceil(lay.x1), (int) Math.ceil(lay.y1));
         comp.lay = lay;
-        // (the menu's button in the strip - unless, a phone sideways with one picture, the turned words then won't fit
-        // along it: then in the pad's column)
-        boolean menuInStrip = true;
-        if (lay != null && lay.single && lay.stripVertical && lay.stripCols == 1 && land && phone && showPad) {
-            final Paint t = paint(MUTED);
-            t.setTextSize(11 * dp);
-            final float need = 10 * dp + ((content.key ? 4 : 3) + (devOn ? 1 : 0) + (music.available() ? 1 : 0) + (battle.on ? 2 : 0)) * (26 * dp + 12 * dp)
-                    + t.measureText("tap for the party") + 8 * dp;
-            menuInStrip = cr.height() >= need;
-        }
+        // (the menu's button always with the strip's other buttons - Tom, 2026-12-07: it had been sent down to the
+        // controls on a phone sideways to make room for the "tap for the party" words, which then weren't shown
+        // anyway; the words never take a button's place)
+        final boolean menuInStrip = true;
         comp.menuHere = menuInStrip;
         pad.menuHere = lay != null && !menuInStrip;
         pad.btn = btn;
