@@ -1,0 +1,4 @@
+The scan now uses the best of everything it finds, whether your games are from Steam, GOG or old floppies, in any mix.
+If you have GOG games and a Gold Box Companion folder (GBC) beside them, their journal entries now show as clean text instead of scanned pages. Maps still show as pictures.
+A game with no journal PDF gets its journal from the Companion.
+The app looks over your games once after this update.

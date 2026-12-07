@@ -3,6 +3,21 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.3] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.5 and the CYD engine 0.271.5 (was PM 0.64.4, engine 0.271.4). Tom, 2026-12-07:
+"the scan should choose the best resource depending on what is available, including all resources available" -
+Steam, GOG or floppy copies, mixed on one card; a Companion inside a game's folder, a GBC* folder beside the games,
+or both.
+
+- **A journal takes each entry from the best source there is**: every Gold Box Companion folder for the game is
+  found; the text from the fullest one, the map pictures from any. A GOG game with a Companion beside the games:
+  the entries as text (Android's type) where the Companion has them, the maps, the long first entry and the tales
+  from the PDF's pages; a game with no journal PDF and a Companion: its text journal. Nothing of the app's own
+  changed - the front end's `companions`, the engine's `journal::make(..., gbc_dat)`.
+- **Games found before are looked at again once** at the first start (Processing Game Files): a journal whose
+  sources changed is made again.
+
 ## [0.51.2] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.4 and the CYD engine 0.271.4 (was PM 0.64.2, engine 0.271.2). Tom, 2026-12-07.

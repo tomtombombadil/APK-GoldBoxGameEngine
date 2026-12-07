@@ -654,6 +654,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   it unzips to a GBC folder - copied beside the games; the music packs extracted into it). **The folder beside the
   games found by its name's start, GBC*** ("Use a wildcard in your search") - engine 0.271.4 `game_find::gbc_top`.
   **Built** (0.51.2, PM 0.64.4).
+- **Tom, 2026-12-07 (09:40 - 09:43) - the scan is smart about every asset**: "Regardless of whether the game versions
+  are Steam, GOG, or copied from old floppies, I want the scan to detect all the assets it has available to it,
+  including a separate GBC folder. And the scan should choose the best resource depending on what is available,
+  including all resources available." Per game (a card may mix Steam, GOG and floppy copies), from every source at
+  once - a game's own Companion and a GBC* folder beside the games together (Steam folders plus GOG's GBC download
+  too). GOG's Companion download (gbc.zorbus.net) has every game's journal text but no map pictures; Steam's has
+  both. A new asset kind follows the rule from the start (the PM repo's CLAUDE.md has it). **Built** (0.51.3, PM
+  0.64.5, engine 0.271.5): journals - the text from the fullest Game.dat, maps from any Companion's pictures, a GOG
+  scan's plain entries the Companion's text and the rest its pages.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
