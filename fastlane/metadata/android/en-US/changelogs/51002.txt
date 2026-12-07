@@ -1,0 +1,2 @@
+The Gold Box Companion folder is found beside your games whatever its name, as long as it starts with GBC (for example "GBC v2.65").
+The Companion's extra character icons are also found in the Steam games' own Companion folders.

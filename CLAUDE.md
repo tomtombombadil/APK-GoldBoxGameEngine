@@ -647,6 +647,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   didn't draw in play (the engine's rule - fixed in engine 0.271.2); PM 0.64.1 / engine 0.271.1 had come out after
   0.51.0. **Before a release: fetch all three repos and take the newest of each; check a feature the way a player
   reaches it, not only by a jump straight to it.** **Built** (0.51.1, PM 0.64.2, engine 0.271.2).
+- **Tom, 2026-12-07 (08:08 - 08:45) - the Gold Box Companion**: its files are never put in our repos or the app (no
+  licence of its own; SNEG licensed it from Joonas Hirvonen for their releases - "The All-Seeing Eye and Gold Box
+  Companion are licensed from Joonas Hirvonen", GOG's page; F-Droid takes free-licensed files only) - read from the
+  player's copy, as the music. **Steam's games carry it, GOG's don't** (GOG players: gbc.zip from gbc.zorbus.net -
+  it unzips to a GBC folder - copied beside the games; the music packs extracted into it). **The folder beside the
+  games found by its name's start, GBC*** ("Use a wildcard in your search") - engine 0.271.4 `game_find::gbc_top`.
+  **Built** (0.51.2, PM 0.64.4).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

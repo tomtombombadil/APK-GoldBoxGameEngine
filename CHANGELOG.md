@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.2] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.4 and the CYD engine 0.271.4 (was PM 0.64.2, engine 0.271.2). Tom, 2026-12-07.
+
+- **The Gold Box Companion beside the games under any name starting with GBC** ("GBC v2.65" - "Use a wildcard in
+  your search, such as GBC*"): its music, the GOG journals' sharper map pictures and the icon gallery's icons (PM
+  0.64.4, engine 0.271.4).
+- **The Companion's combat icons also from a game's own GBC folder** (the Steam releases'), kept by Clean Up (PM
+  0.64.3, engine 0.271.3 - another session's).
+
 ## [0.51.1] - 2026-12-06
 
 Built on PM-GoldBoxGameEngine 0.64.2 and the CYD engine 0.271.2 (was PM 0.64.0, engine 0.271.0). Tom, 2026-12-06:
