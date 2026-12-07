@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.4] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (was PM 0.64.5, engine 0.271.5). Tom, 2026-12-07:
+"have cleanup keep those three categories of files ... We may use them later."
+
+- **Clean Up Game Files keeps a game's own Gold Box Companion files for that game**: the named characters' icons,
+  the Companion's pictures and its lists, beside the journal text, map pictures, music and combat icons kept
+  already. A separate GBC folder beside the games is never touched (the engine's `tidy`).
+
 ## [0.51.3] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.5 and the CYD engine 0.271.5 (was PM 0.64.4, engine 0.271.4). Tom, 2026-12-07:

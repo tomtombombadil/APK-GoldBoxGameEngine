@@ -1,0 +1,1 @@
+Clean Up Game Files now keeps more of the Gold Box Companion's files inside a Steam game's folder: the named character icons and the Companion's own pictures and lists. Its journal text, map pictures, music and combat icons were already kept.

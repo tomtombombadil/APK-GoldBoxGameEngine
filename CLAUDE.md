@@ -663,6 +663,12 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   both. A new asset kind follows the rule from the start (the PM repo's CLAUDE.md has it). **Built** (0.51.3, PM
   0.64.5, engine 0.271.5): journals - the text from the fullest Game.dat, maps from any Companion's pictures, a GOG
   scan's plain entries the Companion's text and the rest its pages.
+- **Tom, 2026-12-07 (10:19 - 10:23) - Clean Up Game Files and the Companion**: "Did you also check the game file
+  cleanup script to make sure it isn't deleting things we want to keep?" - checked by running it (nothing the scan
+  uses was removed; a separate GBC folder is never touched). It did remove, from a Steam game's own GBC/Games/<game>/,
+  the named characters' icons, the Companion's Head / Body / World / font pictures and its Icons / Levels / XP /
+  Effects lists: **"have cleanup keep those three categories ... We may use them later."** A change to what the scan
+  reads is checked against Clean Up in the same version. **Built** (0.51.4, PM 0.64.6, engine 0.271.6).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
