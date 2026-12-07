@@ -710,6 +710,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the right**; closing it returns to the layout as it was. **Sideways the map takes at most two thirds of the
   width** (a third at least for the legend); **upright the map on top, the legend under it**. Claude's thoughts
   given; mock-up before it is built.
+- **Tom, 2026-12-07 (17:47) - the Map Markers view, his answers** (the portrait controls: "My mistake ... you are
+  correct"): **a tap on a marker's square scrolls the legend to its entry; a tap on a legend entry makes its
+  square stand out on the map - "highlighting that square in yellow would be easiest"**. **It covers the game while
+  open; no tap or gesture reaches the game.** **A book with no text (GOG Secret / Gateway): the map at the left, the
+  cluebook's key page at the right, that page with drag-to-pan and pinch-to-zoom of its own.** **Two screens: the map
+  on whichever screen shows it larger**, the legend on the other. **The handhelds get the same view on wide
+  screens.** Asked of Claude: pinch-to-zoom on the map itself (it is already maximised), and what a 4:3 handheld
+  should do - answered with the mock-up; nothing built until Tom has seen it.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
