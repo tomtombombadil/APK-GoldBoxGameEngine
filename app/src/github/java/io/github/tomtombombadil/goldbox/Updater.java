@@ -99,7 +99,7 @@ final class Updater {
                 try {
                     if (found != null) {
                         found.playing = playing;
-                        offer(a, found);
+                        offerWhenSettled(a, found, quiet);
                     } else if (!quiet)
                         message(a, "Check for Updates", err != null ? err
                                 : "Gold Box Game Engine is up to date (" + Notes.name(installed(a)) + ").");
@@ -108,6 +108,25 @@ final class Updater {
                 }
             });
         }, "update-check").start();
+    }
+
+    /**
+     * The start's own offer never comes up over a scan (one begun while the check was out on the network): it waits
+     * until the scan's page is gone - Tom, 2026-12-07.
+     */
+    private static void offerWhenSettled(Activity a, Found found, boolean quiet) {
+        if (a.isFinishing()) return;
+        if (quiet && !GoldBoxActivity.startSettled()) {
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                try {
+                    offerWhenSettled(a, found, true);
+                } catch (Throwable t) {
+                    android.util.Log.w("GoldBox", "updater: " + t);
+                }
+            }, 2000);
+            return;
+        }
+        offer(a, found);
     }
 
     /** Back from Android's settings: installs allowed now - the download goes on. */

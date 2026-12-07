@@ -62,7 +62,9 @@ public class GoldBoxActivity extends SDLActivity {
         mLayout.addView(shell.root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
         // (the update check when the app opens - quiet, the GitHub build's alone; a moment after, the chooser up)
-        if (saved == null) mLayout.postDelayed(() -> safely(() -> Updater.check(this, true, false)), 4000);
+        // Never over a scan (Tom, 2026-12-07 - a new version often makes the first start look the games over again):
+        // it waits until the scan's page is gone and the chooser or a game is up
+        if (saved == null) mLayout.postDelayed(this::startCheck, 4000);
         // (a second screen - Tom, 2026-12-04: watched for as it comes and goes)
         final android.hardware.display.DisplayManager dm =
                 (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
@@ -249,6 +251,21 @@ public class GoldBoxActivity extends SDLActivity {
     }
 
     /** Menu › System › Check for Updates (the front end calls this; `playing`: a game is open). */
+    private void startCheck() {
+        if (isFinishing() || mLayout == null) return;
+        if (!startSettled()) {
+            mLayout.postDelayed(this::startCheck, 2000);
+            return;
+        }
+        safely(() -> Updater.check(this, true, false));
+    }
+
+    /** No scan running and the chooser or a game on screen (the updater's quiet offer waits for it too). */
+    static boolean startSettled() {
+        final Shell s = shellNow();
+        return s != null && s.settled();
+    }
+
     public void checkUpdate(boolean playing) {
         runOnUiThread(() -> safely(() -> Updater.check(this, false, playing)));
     }

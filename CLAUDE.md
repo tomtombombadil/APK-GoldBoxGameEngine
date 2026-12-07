@@ -679,6 +679,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   decide. **"tap for the party" never takes the pictures' room**: with the buttons where it fits, else left out.
   **A button added to the strip is simulated at every count** (the harness, 5 - 8 buttons) - the layout must hold as
   the strip grows. **Built** (0.51.5).
+- **Tom, 2026-12-07 (10:47) - the update check never interrupts a scan**: "the app does an update lookup when it
+  starts. But so many of our new versions force a rescan upon start, the update can interrupt the scan, which is bad
+  ... wait until any running scans are complete." The start's check and its offer wait until no scan's page is up and
+  the chooser or a game is on screen (`Shell.settled`). Anything else the app starts by itself at a start waits the
+  same way. **Built** (0.51.6).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

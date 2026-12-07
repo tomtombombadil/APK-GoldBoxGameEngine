@@ -298,6 +298,13 @@ final class Shell {
     EditorView editor() { return editor; }
 
     /** Android's Back here leaves the app (Tom, 2026-11-24): the chooser up, nothing over it. */
+    /**
+     * The start is over: no scan's page up (Processing Game Files, to its Your Games and the player's tap), and the
+     * chooser or a game on screen - the update check waits for this (Tom, 2026-12-07: "the update can interrupt the
+     * scan, which is bad").
+     */
+    boolean settled() { return !scan.isUp() && (chooser.isUp() || state != PAGES); }
+
     boolean backLeaves() { return chooser.isUp() && !scan.isUp() && !drawer.isOpen() && !notice.isUp(); }
 
     /** The app's own page is up over the game (the chooser, the scan's page): no handles. */

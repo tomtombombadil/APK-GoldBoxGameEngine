@@ -3,6 +3,19 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.6] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (10:47): "so many of
+our new versions force a rescan upon start, the update can interrupt the scan, which is bad ... wait until any
+running scans are complete."
+
+- **The update check at the start waits for a scan to finish**: it ran 4 seconds after the app opened, whatever was
+  on screen. Now it waits until no scan's page is up (Processing Game Files, through Your Games and the player's
+  tap) and the chooser or a game is on screen (`Shell.settled`, `GoldBoxActivity.startCheck` - looked at every
+  2 seconds), and the offer itself waits the same way should a scan have begun while the check was out on the
+  network (`Updater.offerWhenSettled`). System › Check for Updates, asked for by the player, is as it was.
+- Checked by build and lint only - not run against a real update on a device or the emulator.
+
 ## [0.51.5] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (10:31), from his
