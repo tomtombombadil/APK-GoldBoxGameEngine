@@ -278,7 +278,17 @@ final class Shell {
     }
 
     /** The strip's room: its five buttons, Developer Mode's Jump Here and the music button when they're shown. */
-    private void stripCount() { CompLayout.shown = 5 + (devOn ? 1 : 0) + (music.available() ? 1 : 0) + (battle.on ? 1 : 0); }
+    /**
+     * The strip's buttons as ComponentView.kinds() draws them - counted, never a fixed allowance (Tom, 2026-12-07: the
+     * layout was told 5 with 4 on screen, and the room for one column came out 1dp short): the pin, swap sides, the
+     * key when the map has one, the battle map's two zooms, Jump Here, the music, the menu - and, with both pictures
+     * (or a swap mode set), swap the pictures.
+     */
+    private void stripCount() {
+        final int n = 3 + (content.key ? 1 : 0) + (battle.on ? 2 : 0) + (devOn ? 1 : 0) + (music.available() ? 1 : 0);
+        CompLayout.shownSingle = n + (picMode() != 0 ? 1 : 0);
+        CompLayout.shown = n + 1;
+    }
 
     /** The GBC music panel is up (Back closes it). */
     boolean musicUp() { return music.isUp(); }
@@ -546,6 +556,7 @@ final class Shell {
                 rooms.add(room("band", cr));
             }
             content.lead = cr.top <= area.top + 1 ? Math.max(10 * dp, cornerPad()) : 10 * dp;
+            stripCount();
             lay = CompLayout.choose(rooms.toArray(new CompLayout.Room[0]), outside, dp, content, left, !left, land,
                     land ? new String[] {"top", "bottom"} : new String[] {"bottom"}, land && phone, compView == 2 ? 1 : 0,
                     picMode() == 1, picMode() == 2);

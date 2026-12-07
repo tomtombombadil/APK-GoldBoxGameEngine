@@ -3,6 +3,30 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.51.7] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (12:05 - 12:06), two
+screenshots of 0.51.6 on his Pixel 10a sideways: "the buttons would all fit in one vertical row ... the 'smart'
+sizing/layout must be getting bad or inaccurate information, because it's not making the right decisions."
+
+It was. What the layout was told, and what was true:
+- **How many buttons the strip holds**: a fixed allowance of 5 (plus one for Developer Mode, the music, a fight) -
+  with 4 on screen; it always counted the swap-the-pictures button, which isn't there with one picture, and a key
+  button the map may not have, and one for a fight's two zoom buttons. `Shell.stripCount` now counts what
+  `kinds()` draws: `CompLayout.shown` (both pictures) and `shownSingle` (one with the tap).
+- **How long a column of buttons is**: 38dp a button plus 16dp, whatever the corner's lead - the Pixel's room came
+  out 1dp short for 5, so 0.51.6 made two columns. Now the real length (the lead, the buttons, the gaps), the gaps
+  closing from 12dp to as little as 6dp to keep one column (`sideGap`); two columns only past that. The Pixel
+  sideways: one column up to 5 buttons.
+- **How tall the map is**: with one picture and the tap, the map was sized by the taller of the two pictures - a
+  party of seven is taller than the map, so the map was held to the party's height. The choice between layouts
+  still goes by the taller (a tap never changes the layout); the picture shown is as large as its own rows allow.
+- Simulated (Shell's rooms, 3 - 7 buttons): only the Pixel 10a sideways changes; its upright, the Tab S8+ and the
+  Tab S2 both ways round are as they were.
+- **Not yet right** (the front end's, put to Tom): the map's picture is drawn on a fixed 208-wide canvas with
+  pixels 1.2 times as tall as wide, so a square cluebook map stops at the canvas's width and leaves rows under it
+  unused however wide the room is - about 6% of the map's size on the Pixel sideways.
+
 ## [0.51.6] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.6 and the CYD engine 0.271.6 (unchanged). Tom, 2026-12-07 (10:47): "so many of

@@ -23,6 +23,9 @@ final class CompLayout {
     static final int NB = 10;     // (pin, swap sides, swap the pictures, the key, Jump Here, the music, the zoom in / out, the menu - room for all)
     // The buttons the strip makes room for: 5; 6 while Developer Mode is on (its Jump Here - Tom, 2026-11-30)
     static int shown = 5;
+    // The buttons really there with one picture and the tap (no swap-the-pictures button then) - Tom, 2026-12-07:
+    // "the 'smart' sizing/layout must be getting bad or inaccurate information". Shell counts both from what it draws.
+    static int shownSingle = 4;
 
     static final class Room {
         final String name;
@@ -99,6 +102,7 @@ final class CompLayout {
      */
     static Result choose(Room[] rooms, Room outside, float dp, Content c, boolean outerLeft, boolean towardLeft,
                          boolean land, String[] edges, boolean phoneLand, int which, boolean swap, boolean mapMax) {
+        lead0 = c.lead < 0 ? 10 * dp : c.lead;
         if (mapMax) {
             Cand best = null;
             for (Room room : rooms) {
@@ -115,6 +119,7 @@ final class CompLayout {
                     k.room = st.room;
                     k.strip = st.name;
                     k.stripCols = st.cols;
+                    k.buttons = shown;
                     k.stripRoom = st.name.equals("outside") ? outside : room;
                     best = k;
                 }
@@ -171,15 +176,21 @@ final class CompLayout {
                 for (Cand k : arrangements(s.room, c, g, swap)) {
                     k.strip = s.name;
                     k.stripCols = s.cols;
+                    k.buttons = shown;
                     k.stripRoom = s.name.equals("outside") ? outside : room;
                     if (like != null && !(k.name.equals(like.name) && k.strip.equals(like.strip)
                             && k.room.name.equals(like.room.name))) continue;
                     if (both == null || k.scale > both.scale) both = k;
                 }
+            }
+            // (one picture with the tap: its own, shorter strip)
+            for (Strip s : strips(room, dp, outerLeft, edges, outside, shownSingle)) {
+                if (s.room.w() <= 0 || s.room.h() <= 0) continue;
                 final Cand k = single(s.room, c, which);
                 if (k.scale <= 0) continue;
                 k.strip = s.name;
                 k.stripCols = s.cols;
+                k.buttons = shownSingle;
                 k.stripRoom = s.name.equals("outside") ? outside : room;
                 if (one == null || k.scale > one.scale) one = k;
             }
@@ -189,6 +200,8 @@ final class CompLayout {
         if (beside != null && over != null && beside.w() > 0 && over.w() > 0) {
             for (Strip s : strips(over, dp, outerLeft, new String[] {"top", "bottom"}, null)) {
                 if (s.room.w() <= 0 || s.room.h() <= 0 || s.cols > 1) continue;
+                // (a tablet's two rooms as they were: the side strip there only at its full spacing)
+                if (s.name.equals("side") && over.h() < stripLength(dp, shown)) continue;
                 final Room a = swap ? s.room : beside, b = swap ? beside : s.room;
                 final int ra = c.mapRows, rb = c.partyRows();
                 final float sa = fit(a, ra), sb = fit(b, rb);
@@ -203,6 +216,7 @@ final class CompLayout {
                             new Pic(0, a.x0 + (a.w() - SW * sa) / 2, a.y0, SW * sa, ra * ROW * sa, 0, ra),
                             new Pic(1, b.x0 + (b.w() - SW * sb) / 2, b.y0, SW * sb, rb * ROW * sb, 0, rb)};
                     k.strip = s.name;
+                    k.buttons = shown;
                     k.stripRoom = over;
                     k.room = over;
                     both = k;
@@ -242,6 +256,7 @@ final class CompLayout {
         Room room;              // the pictures' room (after the strip)
         Room stripRoom;         // the room the strip stands in
         int stripCols = 1;
+        int buttons = 5;        // how many the strip holds for this candidate
     }
 
     private static Room find(Room[] rooms, String name) {
@@ -250,12 +265,27 @@ final class CompLayout {
         return null;
     }
 
-    private static float stripLength(float dp) { return shown * (26 + 12) * dp + 16 * dp; }
+    private static float stripLength(float dp, int n) { return n * (26 + 12) * dp + 16 * dp; }
+
+    // A strip down the side: the buttons 26dp round, 12dp apart - down to 6dp apart when that keeps them in one column
+    static final float GAP = 12, GAP_MIN = 6;
+    private static float lead0 = -1;        // (the first button's lead, px: choose() sets it)
+    /** The gap (dp) that fits n buttons in one column down the room's side; under GAP_MIN: they don't fit. */
+    private static float sideGap(Room room, float dp, int n) {
+        if (n <= 1) return GAP;
+        final float free = room.h() - (lead0 < 0 ? 10 * dp : lead0) - n * 26 * dp - 4 * dp;
+        return Math.min(GAP, free / ((n - 1) * dp));
+    }
 
     private static java.util.List<Strip> strips(Room room, float dp, boolean outerLeft, String[] edges, Room outside) {
+        return strips(room, dp, outerLeft, edges, outside, shown);
+    }
+
+    private static java.util.List<Strip> strips(Room room, float dp, boolean outerLeft, String[] edges, Room outside,
+                                                int shown) {
         final java.util.List<Strip> out = new java.util.ArrayList<>();
         final float sw = 36 * dp;
-        if (room.h() >= stripLength(dp)) {
+        if (sideGap(room, dp, shown) >= GAP_MIN) {
             out.add(new Strip("side", outerLeft ? new Room(room.name, room.x0 + sw, room.y0, room.x1, room.y1)
                     : new Room(room.name, room.x0, room.y0, room.x1 - sw, room.y1)));
         } else {
@@ -263,19 +293,19 @@ final class CompLayout {
             // more - Tom, 2026-12-07, the Pixel 10a: the strip went across the top and took the map's height): the
             // side still, in as many columns as it takes - the largest pictures decide between it and an edge
             final int per = sidePer(room, dp);
-            if (per >= 2) {
+            if (per >= 2 && shown > 0) {
                 final int cols = (shown + per - 1) / per;
                 out.add(new Strip("side", outerLeft ? new Room(room.name, room.x0 + cols * sw, room.y0, room.x1, room.y1)
                         : new Room(room.name, room.x0, room.y0, room.x1 - cols * sw, room.y1), cols));
             }
         }
-        if (room.w() >= stripLength(dp)) {
+        if (room.w() >= stripLength(dp, shown)) {
             for (String e : edges) {
                 if (e.equals("top")) out.add(new Strip("top", new Room(room.name, room.x0, room.y0 + sw, room.x1, room.y1)));
                 if (e.equals("bottom")) out.add(new Strip("bottom", new Room(room.name, room.x0, room.y0, room.x1, room.y1 - sw)));
             }
         }
-        if (outside != null && outside.h() >= 40 * dp && outside.w() >= stripLength(dp))
+        if (outside != null && outside.h() >= 40 * dp && outside.w() >= stripLength(dp, shown))
             out.add(new Strip("outside", room));
         return out;
     }
@@ -350,9 +380,12 @@ final class CompLayout {
         final Cand k = new Cand();
         k.scale = s;
         k.name = "single";
+        // (the choice between layouts by the taller of the two, so a tap never changes the layout; the picture shown as
+        // large as its own rows let it be - the map isn't held to the party's height: Tom, 2026-12-07)
         final int own = which == 1 ? c.partyRows() : c.mapRows;
-        k.pics = new Pic[] {new Pic(which == 1 ? 1 : 0, room.x0 + (room.w() - SW * s) / 2, room.y0, SW * s,
-                own * ROW * s, 0, own)};
+        final float so = fit(room, own);
+        k.pics = new Pic[] {new Pic(which == 1 ? 1 : 0, room.x0 + (room.w() - SW * so) / 2, room.y0, SW * so,
+                own * ROW * so, 0, own)};
         k.room = room;
         return k;
     }
@@ -366,8 +399,10 @@ final class CompLayout {
         r.single = k.name.equals("single");
         r.pics = k.pics;
         r.scale = k.scale;
-        final float rr = 13 * dp, step = 2 * rr + 12 * dp;
         final Room room = k.stripRoom;
+        float gap = GAP;
+        if (k.strip.equals("side") && k.stripCols == 1) gap = Math.max(GAP_MIN, Math.min(GAP, sideGap(room, dp, k.buttons)));
+        final float rr = 13 * dp, step = 2 * rr + gap * dp;
         float picBottom = -Float.MAX_VALUE, picTop = Float.MAX_VALUE;
         for (Pic p : k.pics) {
             picBottom = Math.max(picBottom, p.y + p.h);
@@ -378,7 +413,7 @@ final class CompLayout {
             r.stripVertical = true;
             final float cx = outerLeft ? room.x0 + 18 * dp : room.x1 - 18 * dp;
             // (several columns: the first at the screen's edge, the next inward; each filled from the top)
-            final int per = k.stripCols > 1 ? Math.max(2, (shown + k.stripCols - 1) / k.stripCols) : NB;
+            final int per = k.stripCols > 1 ? Math.max(2, (k.buttons + k.stripCols - 1) / k.stripCols) : NB;
             for (int i = 0; i < NB; ++i) {
                 final int col = i / per, row = i % per;
                 r.bx[i] = cx + (outerLeft ? 1 : -1) * col * 36 * dp;
@@ -406,7 +441,7 @@ final class CompLayout {
             x1 = Math.max(x1, p.x + p.w);
             y1 = Math.max(y1, p.y + p.h);
         }
-        for (int i = 0; i < shown; ++i) {
+        for (int i = 0; i < k.buttons; ++i) {
             x0 = Math.min(x0, r.bx[i] - rr - 6 * dp);
             y0 = Math.min(y0, r.by[i] - rr - 6 * dp);
             x1 = Math.max(x1, r.bx[i] + rr + 6 * dp);

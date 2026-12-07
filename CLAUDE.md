@@ -684,6 +684,17 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   ... wait until any running scans are complete." The start's check and its offer wait until no scan's page is up and
   the chooser or a game is on screen (`Shell.settled`). Anything else the app starts by itself at a start waits the
   same way. **Built** (0.51.6).
+- **Tom, 2026-12-07 (12:05 - 12:06), 0.51.6 on the Pixel 10a sideways (two screenshots)**: the buttons were in two
+  columns though four fit in one ("you could probably fit a fifth"), the map about 10% smaller than its room, the
+  party filling it. **"The 'smart' sizing/layout must be getting bad or inaccurate information, because it's not
+  making the right decisions."** It was: a fixed allowance of buttons (5) in place of the count on screen (4), a
+  column's length by a round formula 1dp too long, the map sized by the party's height. **The layout is told only
+  what is really drawn - counts and sizes measured, never allowances; when it decides wrongly, look at its inputs
+  first.** **Built** (0.51.7): `Shell.stripCount` from `kinds()`, `CompLayout.shownSingle` / `sideGap` (gaps 12dp
+  down to 6dp for one column), a single picture by its own rows. **Open, the front end's**: the map's fixed 208-wide
+  canvas stops a square map at its width (about 6% on the Pixel sideways) - proposed to Tom. **The party's width
+  dynamic**: "we never discussed [it] ... we'll let that slide for now". **In reserve** (no gain today): the strip's
+  buttons moved into the controls' area - the Back column closer to the arrow keys, the menu column beside it.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

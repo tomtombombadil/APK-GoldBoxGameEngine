@@ -1,0 +1,1 @@
+On a phone held sideways, the Map / Party buttons now sit in a single column at the edge of the screen (up to five of them), and the map is no longer held to the height of the party list.
