@@ -1,0 +1,2 @@
+Character Editor: arrows and quarrels can now be given a magic bonus (the Magic Bonus buttons were missing for them).
+Fights: a fallen party member's body no longer blocks the square it lies on.

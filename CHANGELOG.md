@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.57.1] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.70.2 (was 0.70.0) and the CYD engine 0.273.2 (was 0.273.0). Nothing of the app's own
+changed.
+
+- **The Character Editor: Magic Bonus on arrows and quarrels** (Tom, 17:37: "The magical enhancement buttons are
+  missing. They seem fine for other items") - the engine's rule took weapons, shields and armour by their slot;
+  arrows and quarrels are the quiver's. `EditorView` shows the stepper by the engine's flag, so it appears by itself.
+- With the pin (the other session's engine 0.273.1 / PM 0.70.1): a fallen member's body no longer a wall in a fight.
+- Checked in the engine's test program (Curse and Secret: Arrows +1 to +3 and back; Quarrels, Darts, Blessed
+  Quarrels); built and linted; not run on the emulator.
+
 ## [0.57.0] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.70.0 (was 0.69.0) and the CYD engine 0.273.0 (was 0.272.0). Tom, 15:56: "wrap up

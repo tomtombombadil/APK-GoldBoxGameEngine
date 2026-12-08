@@ -803,6 +803,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   (Champions' Shadowpeople's Tunnel, Duerghast 2nd Floor; Pools' Manshoon's levels 2 - 4; Death Knights' Vingaard inn)
   and the Flying Citadel's tower levels - the books draw them apart or unrolled and only the game's scripts say which
   squares they are; what was found is in the engine's docs/TODO.md (v0.273.0).
+- **Tom, 2026-12-08 (17:37): "Continue" (the map pieces) and the Character Editor - "You should be able to add
+  magical plusses to arrows in the items tab, but you can't. The magical enhancement buttons are missing."** **Built**
+  (0.57.1, PM 0.70.2, engine 0.273.2): arrows and quarrels take a magic bonus (the engine's `ed_bonus_ok`; the app's
+  stepper follows its flag).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
