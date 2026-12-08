@@ -807,6 +807,16 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   magical plusses to arrows in the items tab, but you can't. The magical enhancement buttons are missing."** **Built**
   (0.57.1, PM 0.70.2, engine 0.273.2): arrows and quarrels take a magic bonus (the engine's `ed_bonus_ok`; the app's
   stepper follows its flag).
+- **Tom, 2026-12-08 (17:37, "Continue" - the map pieces)**: **a piece the book draws apart is placed by the game's own
+  squares** (each square's event, its walls, a step onto it with the engine's playsim) - the book's drawing the guide,
+  never the proof (Duerghast's 2nd Floor is turned a quarter in the game; the Shadowpeople's Tunnel is unrolled and a
+  row short in the book). **Built** (0.58.0, PM 0.71.0, engine 0.274.0): Huerzyd 14 - 18, Duerghast's 17s (the west
+  column - his guessed row replaced, told), Vingaard 6 / 7 with the inn's piece, Manshoon's 11 - 16. **Not placed -
+  say so**: Manshoon's 17 - 20, the Flying Citadel's tower levels (needs the level: an engine call), Secret's mines /
+  Ruins, the Dark Queen. **The engine repo is never released by a tag unless Tom asks** (its CLAUDE.md; a release
+  dispatched there by mistake this day was cancelled before it made anything) - its pages come from a plain build.
+  **Before a pin move read the other session's engine commits for what the front end must do** (0.273.3's item list
+  needed PM's mark to carry a version).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

@@ -1,0 +1,3 @@
+Map Markers added for more places: the Shadowpeople's Tunnel and the Temple of Duerghast's upper floor in Champions of Krynn, the inn at Vingaard Keep in Death Knights of Krynn (now drawn on its map), and the upper levels of Manshoon's Tower in Pools of Darkness.
+Character Editor: the Add Item list showed wrong item names in Pools of Darkness, Treasures of the Savage Frontier and Death Knights of Krynn - fixed.
+The cluebook maps are prepared again the first time this version starts.

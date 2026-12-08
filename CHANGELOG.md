@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.58.0] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.71.0 (was 0.70.2) and the CYD engine 0.274.0 (was 0.273.2). Nothing of the app's own
+changed. Tom, 17:37: "Continue" - the map pieces.
+
+- **Map Markers on the maps the books draw in pieces**, each placed by the game's own squares: Champions' Temple of
+  Huerzyd 14 - 18 (the Shadowpeople's Tunnel) and Duerghast's three 17s (the 2nd Floor is the game's west column -
+  the book draws that floor turned a quarter; Tom's guessed row replaced); Death Knights' Vingaard Keep 6 / 7, the
+  inn now in the map's picture; Pools of Darkness's Manshoon's Tower 11 - 16 (its upper levels' rooms).
+- **Not placed**: Manshoon's 17 - 20, the Flying Citadel's tower levels, Secret's mines and most of its Ruins, the
+  Dark Queen (Tom's matrix).
+- The cluebook pictures are made again at the first start (a scan's page, then Your Games).
+- With the pin (the other session's engine 0.273.3): the Character Editor's Add Item list read Darkness's,
+  Treasures' and Death Knights' item files wrongly ("Club Long Sword") - put right; the list is made again once
+  (PM 0.71.0 - its "made" mark would have left an updated install with an empty list).
+
 ## [0.57.1] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.70.2 (was 0.70.0) and the CYD engine 0.273.2 (was 0.273.0). Nothing of the app's own
