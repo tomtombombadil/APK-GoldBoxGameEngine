@@ -776,6 +776,26 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   a number somewhere in a room, a walkthrough names the event's square), 6 farther (doors and rest spots the book
   doesn't number) - usable as flags for a look, never as corrections. Extra marks, if ever: a layer of their own
   (unnumbered or lettered), our words. Waiting on Tom.
+- **Tom, 2026-12-08 (14:58) - the markers Claude couldn't place, answered from his books** (the engine's work; its
+  docs/TODO.md has each): several of the "missing" numbers were **the key reader's mistakes, not the maps'** - entries
+  that don't exist (Curse's Grand Ruined Temple stops at 18, Oxam's Tower at 5, Gateway's Kraken HQ at 20), entries of
+  another map (Secret's 45 / 46 are Level 3's, the page before; Ascore's 19 - 26 are the next page's Final Combat) -
+  **"Note where the headings are in the text. That's where each map's marker text starts."** A key that shows a
+  player a wrong entry is a fault of its own: the keys are audited, not only the markers. Where he gave squares
+  (Wizard's Tower 8, Moander 1 / 4 - printed outside the map with an arrow in; Temple of Tyr 1; Dungeon Level 7's 24;
+  Manshoon's Tower 11 - 20 on the page's lower maps; the Tower of Marcus's Level 8; Gargath 1; Huerzyd's 14 - 18 on the
+  Shadow People's Tunnel; Duerghast's three 17s on its 2nd Floor; the Flying Citadel's 8 - 19 by level; Vingaard Keep
+  6 / 7) they go in as he gave them. **Neraka Prison: the book prints 22 twice - the one at 0,9 is 23** (the book's
+  misprint, corrected in our table). **Champions' Ogre Base 5: not on the book's map - left unknown.** **A number
+  printed mid-room lights every square it touches** (on the meeting point of a 2 x 2 room: all four). **The Dark
+  Queen: Tom is making a matrix of its maps, markers and coordinates himself** - its markers wait for it.
+  **Built** (0.56.0, PM 0.69.0, engine 0.272.0): Curse's keys made anew (the engine's `tools/cluebook/keys_curse.py`),
+  the other books patched where their numbering jumped, Tom's squares, every touched square lit (5,319 rows; the
+  app draws adjoining squares as one shape). **Open** (the engine's docs/TODO.md): the other books' keys not yet
+  looked over page by page (Champions first); map pieces not drawn yet (Huerzyd's Shadow People's Tunnel, Duerghast's
+  2nd Floor - its 17s are in by Tom's guess -, Manshoon's levels 2 - 4); the Flying Citadel's tower levels (the game
+  plays them all in three shared boxes); Vingaard Keep's 6 / 7 not found in our picture; Secret's Temple of Tyr 1 is
+  on the page's other map.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

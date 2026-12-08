@@ -957,6 +957,8 @@ final class JournalView extends FrameLayout {
         interface Tapper { void tap(float x, float y); }
         Tapper tapper;
         private List<RectF> lit = new ArrayList<>();        // (squares lit yellow, in the picture's pixels)
+        private final android.graphics.Path litShape = new android.graphics.Path(), litOne = new android.graphics.Path();
+        private final RectF litRect = new RectF();
         private final Paint litFill = new Paint(), litEdge = new Paint(Paint.ANTI_ALIAS_FLAG);
         private android.animation.ValueAnimator anim;
         /** A page turner (PdfView): a sideways swipe while fitted whole turns the page. */
@@ -1145,12 +1147,17 @@ final class JournalView extends FrameLayout {
             litEdge.setColor(0xFFFFE000);
             litEdge.setStyle(Paint.Style.STROKE);
             litEdge.setStrokeWidth(Math.max(2f, getResources().getDisplayMetrics().density * 2));
-            final RectF r = new RectF();
+            // (squares side by side - a number printed mid-room lights every square it touches, Tom 2026-12-08 - are
+            // one shape: the edge round the whole, none across the number in their middle)
+            litShape.rewind();
             for (RectF b : lit) {
-                m.mapRect(r, b);
-                c.drawRect(r, litFill);
-                c.drawRect(r, litEdge);
+                m.mapRect(litRect, b);
+                litOne.rewind();
+                litOne.addRect(litRect, android.graphics.Path.Direction.CW);
+                litShape.op(litOne, android.graphics.Path.Op.UNION);
             }
+            c.drawPath(litShape, litFill);
+            c.drawPath(litShape, litEdge);
         }
 
         /** Squares lit yellow (the Map Markers view: an entry's places); zoomed in, the view slides to the first. */

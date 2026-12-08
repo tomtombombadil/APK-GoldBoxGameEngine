@@ -27,6 +27,9 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
       game, exploring), Jump to Map (a map, then drag the gold square, a facing, Jump), the strip's red Jump Here, Doors
       That Move You, a save (it says No Saving In Developer Mode!), Export Game State (your email app), then Off (the
       game back as it was). Not run on an emulator here - the badge's place and the picker's look unseen on a device.
+- [ ] **0.56.0's keys and markers** (Tom's 14:58 answers; the engine's TODO has the open list): at the next start each game
+      is updated once; then the star in Curse (any map: every numbered entry there, none extra), a number in a 2 x 2
+      room lighting the whole room.
 - [ ] **0.55.0's Map Markers on two screens** (never run on two screens here): the star on the Thor / RG DS / Retroid -
       the map on the larger screen, the key on the other; a marker's tap scrolls the other screen's key, an entry's
       tap lights the map; X on either closes both; a GOG Secret / Gateway book's page on the other screen.

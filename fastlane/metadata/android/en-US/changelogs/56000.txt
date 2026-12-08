@@ -1,0 +1,5 @@
+Map Markers:
+- Curse of the Azure Bonds: every map's list of markers read again from your cluebook - entries that were missing or run together are now each their own, and entries that never existed are gone.
+- Fixes to the marker lists of Gateway (Kraken Headquarters, Ascore), Secret (Dungeon Level 3), Champions (Jelek, Neraka, Huerzyd, Kernen) and Pools of Darkness (Phlan, Kalistes' Temple).
+- A number printed in the middle of a room now lights the whole room.
+- Your games are updated once at the next start.

@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.56.0] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.69.0 (was 0.68.0) and the CYD engine 0.272.0 (was 0.271.10). Tom, 2026-12-08 (14:58),
+answering which markers couldn't be placed - from his own cluebooks.
+
+- **The map keys put right** (the engine's; the front end's list stamp "23" makes each game's lists again at the next
+  start - "Updating <game>", stopping at Your Games): Curse's keys read anew (whole columns had been lost, entries run
+  together, stray numbers taken for entries); Gateway's Kraken Headquarters and Ascore, Secret's Level 3, Champions'
+  Jelek / Neraka / Huerzyd / Kernen / Duerghast, Pools' Phlan and Kalistes' Temple patched.
+- **Markers**: the squares Tom gave; the Neraka Prison's second "22" is 23 (the book's misprint).
+- **A number printed mid-room lights every square it touches** (Tom: "in the intersection of a 2x2 square room,
+  highlight all four") - the engine's table; `ZoomImage.onDraw` draws squares side by side as one shape (the edge
+  round the whole, none across the number).
+- Built and linted; not run on the emulator. The handhelds' view (the same table) seen on the PC build: the Slums'
+  entry 5 lights its 2 x 2 room.
+
 ## [0.55.0] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.68.0 (was 0.67.1 - the handhelds' Map Markers view, nothing the app shows; its new
