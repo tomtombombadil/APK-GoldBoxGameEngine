@@ -3,6 +3,25 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.54.0] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.67.0 and the CYD engine 0.271.9 (was PM 0.66.1 / engine 0.271.8). The Map Markers
+view's third stage - Tom, 2026-12-07 (17:47): "Tapping a square would scroll to it in the legend. And tapping a
+legend entry would ... highlight ... the square the marker is in - maybe highlighting that square in yellow".
+
+- **A tap on a marker brings its entry up** (`JournalView.markers`, `ZoomImage.tapper`): the square tapped - or the
+  nearest marked square within about a square - scrolls the legend to that number's entry and tints it.
+- **A tap on a legend entry lights its squares yellow** (`ZoomImage.light`): every square of the map carrying that
+  number; with the map zoomed in, the view slides to the first when it is out of sight. An entry whose number is not
+  placed on the map takes no tap.
+- The markers come from the engine's new table (`cluebook::markers`, the front end's "N" lines): 3,503 markers on
+  183 maps, each kept only where the map's own key has that number and nothing crowds it. **About one key number in
+  nine is not placed yet** (faint print, digits run together, the Dark Queen's lettered numbers); five maps were
+  looked over by eye, every kept number right. The books without text (GOG Secret / Gateway) show their page: no
+  taps there.
+- Seen on the emulator upright in Pool of Radiance's Slums: a tap on marker 9 brought entry 9 up and lit its
+  square; a tap on entry 3 lit its square. Not seen: sideways, a zoomed map sliding to a square, another game.
+
 ## [0.53.0] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.66.1 and the CYD engine 0.271.8 (was PM 0.65.0 / engine 0.271.6). The Map Markers

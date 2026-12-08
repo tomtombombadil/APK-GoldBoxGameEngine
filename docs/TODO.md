@@ -30,7 +30,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **0.52.0's Map Markers view**: the star in a game with a cluebook - the map large, the legend beside it
       (upright: under it); pinch, drag and double-tap on the map; X / Back. On a tablet near 4:3 the map stops at two
       thirds. 0.53.0: GOG Secret / GOG Gateway - the cluebook's page beside the map, opened at the map's entries (try
-      Secret's too, and sideways). **To build**: the marker table and its taps (the engine's docs/TODO.md), the handhelds' view, the map on the larger of two
+      Secret's too, and sideways). 0.54.0: taps - a marker's square scrolls the legend to its entry, an entry lights its squares yellow
+      (try several maps: any number that lights the wrong square, or scrolls to the wrong entry?). **To build**: the rest of the marker table and its taps (the engine's docs/TODO.md), the handhelds' view, the map on the larger of two
       screens.
 - [ ] **0.30.0's Teshwave ruins** (Curse): the app prepares the cluebook maps again at its first start; then in the
       ruins (Hillsfar's graveyard ruins) the Enhanced Map/Party Display's map - Cluebook Maps on: the book's whole picture, the

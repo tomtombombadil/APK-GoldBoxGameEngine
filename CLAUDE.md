@@ -744,6 +744,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   upright in GOG Gateway's Yartar. **Tom, 22:09: the engine's newest (Curse's travel map names, 0.271.8) goes into
   the next release** - in 0.53.0. (The emulator on this machine: its system dies in a loop unless given 3 GB -
   `-memory 3072` - and a wiped start; install only after it has settled.)
+  **Built** (0.54.0, PM 0.67.0, engine 0.271.9 - stage 3): the marker table - the engine's `cluebook::markers`
+  (3,503 markers on 183 maps, read from the Steam books' map pictures enlarged and sharpened - 150 dpi is the finest
+  any edition in hand has -, its `tools/cluebook/markers/`): **precision first** - a number is kept only where its
+  map's key has it and nothing crowds it; about one key number in nine is not placed yet; five maps looked over by
+  eye, every kept number right. The taps: `ZoomImage.tapper` (a marker's square -> the legend scrolls to its entry,
+  tinted), an entry's tap -> `ZoomImage.light` (its squares yellow). **Open**: the flagged maps filled in by hand,
+  GameBanshee's and walkthroughs' maps set beside ours (their extra marks), the handhelds' view, two screens.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

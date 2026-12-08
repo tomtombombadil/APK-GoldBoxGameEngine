@@ -1,0 +1,2 @@
+Map Markers: tap a numbered marker on the map and the legend scrolls to its description. Tap a description and its squares light up in yellow on the map.
+Most markers are in; a few numbers on some maps are not linked yet and will follow.

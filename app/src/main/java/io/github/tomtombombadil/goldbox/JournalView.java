@@ -207,6 +207,7 @@ final class JournalView extends FrameLayout {
         int texts = 0;
         String[] mapLine = null;        // (the Map Markers view: the map's picture beside the key)
         String[] bookLine = null;       // (a cluebook with no words: its key's page beside the map instead)
+        final List<int[]> marks = new ArrayList<>();    // (the map's numbered markers: square x, y, number)
         final List<String[]> parts = new ArrayList<>();
         for (int i = 1; i < lines.length; ++i) {
             final String[] f = lines[i].split("\t", -1);
@@ -217,11 +218,17 @@ final class JournalView extends FrameLayout {
                 mapLine = f;
             } else if (f.length >= 6 && f[0].equals("B")) {
                 bookLine = f;
+            } else if (f.length >= 4 && f[0].equals("N")) {
+                try {
+                    marks.add(new int[] {Integer.parseInt(f[1].trim()), Integer.parseInt(f[2].trim()), Integer.parseInt(f[3].trim())});
+                } catch (NumberFormatException ignored) {
+                    // (a line that isn't a marker)
+                }
             } else if (f.length >= 4 && f[0].equals("P")) {
                 parts.add(f);
             }
         }
-        if (key && mapLine != null && (texts > 0 || bookLine != null) && markers(mapLine, parts, name, bookLine)) {
+        if (key && mapLine != null && (texts > 0 || bookLine != null) && markers(mapLine, parts, name, bookLine, marks)) {
             // (the Map Markers view is up)
         } else if (texts == 0 && parts.size() == 1) {
             // (one picture: the viewer, fitted whole)
@@ -288,7 +295,7 @@ final class JournalView extends FrameLayout {
      * dark (1), a square's size, the middle of the party's square from that part's corner, and the party's step
      * ((dx + 1) * 3 + dy + 1).
      */
-    private boolean markers(String[] m, List<String[]> parts, String name, String[] book) {
+    private boolean markers(String[] m, List<String[]> parts, String name, String[] book, List<int[]> marks) {
         final Bitmap map = mapPicture(m);
         if (map == null) return false;
         bitmaps.add(map);
@@ -369,20 +376,105 @@ final class JournalView extends FrameLayout {
         final LinearLayout list = new LinearLayout(c);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(px(16), px(12), px(16), px(24));
+        // (an entry a view of its own: a tap on it lights its squares on the map, a tap on a marker's square brings
+        // its entry up - Tom, 2026-12-07)
+        final List<TextView> entries = new ArrayList<>();
         for (String[] f : parts) {
             if (!f[0].equals("T")) continue;
-            final TextView tv = new TextView(c);
-            tv.setTextColor(0xFFF0E6C8);
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            tv.setText(numbered(f[1].replace('\u001f', '\n').trim(), tv.getPaint()));
-            tv.setLineSpacing(0, 1.25f);
-            list.addView(tv);
+            for (String item : f[1].replace('\u001f', '\n').trim().split("\n\\s*\n")) {
+                if (item.trim().isEmpty()) continue;
+                final TextView tv = new TextView(c);
+                tv.setTextColor(0xFFF0E6C8);
+                tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                tv.setText(numbered(item.trim(), tv.getPaint()));
+                tv.setLineSpacing(0, 1.25f);
+                tv.setPadding(px(6), px(5), px(6), px(5));
+                final int gap = item.trim().indexOf("  ");
+                tv.setTag(gap > 0 && gap <= 8 ? item.trim().substring(0, gap) : "");
+                entries.add(tv);
+                list.addView(tv);
+            }
         }
         scroll.addView(list);
+        int gx0 = 0, gy0 = 0, sq0 = 0;
+        try {
+            if (m.length >= 13) {
+                sq0 = Integer.parseInt(m[7].trim());
+                gx0 = Integer.parseInt(m[11].trim());
+                gy0 = Integer.parseInt(m[12].trim());
+            }
+        } catch (NumberFormatException e) {
+            sq0 = 0;
+        }
+        final int gx = gx0, gy = gy0, sq = sq0;
+        if (sq > 0 && !marks.isEmpty()) {
+            final ScrollView sv = scroll;
+            final Lighter light = tv -> {
+                for (TextView e : entries) e.setBackgroundColor(0);
+                tv.setBackground(round(0x33E8B840, px(6)));
+                final List<RectF> boxes = new ArrayList<>();
+                for (int[] k : marks)
+                    if (labelHas((String) tv.getTag(), k[2]))
+                        boxes.add(new RectF(gx + k[0] * sq, gy + k[1] * sq, gx + (k[0] + 1) * sq, gy + (k[1] + 1) * sq));
+                zi.light(boxes);
+            };
+            for (TextView tv : entries) {
+                boolean any = false;
+                for (int[] k : marks) any |= labelHas((String) tv.getTag(), k[2]);
+                if (!any) continue;         // (a number not placed on the map: nothing to light)
+                tv.setOnClickListener(v -> {
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    light.on((TextView) v);
+                });
+            }
+            zi.tapper = (bx, by) -> {
+                // (the square tapped; a tap beside a number counts for the nearest marked square within a square)
+                final float u = (bx - gx) / sq, v = (by - gy) / sq;
+                int[] best = null;
+                float bd = 1.2f * 1.2f;
+                for (int[] k : marks) {
+                    final float du = k[0] + 0.5f - u, dv = k[1] + 0.5f - v;
+                    final float d2 = du * du + dv * dv;
+                    if (d2 < bd) {
+                        bd = d2;
+                        best = k;
+                    }
+                }
+                if (best == null) return;
+                for (TextView tv : entries)
+                    if (labelHas((String) tv.getTag(), best[2])) {
+                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                        light.on(tv);
+                        final int top = tv.getTop();
+                        sv.post(() -> sv.smoothScrollTo(0, Math.max(0, top - px(8))));
+                        return;
+                    }
+            };
+        }
         col.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         split.addView(col);
         body.addView(split, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return true;
+    }
+
+    private interface Lighter { void on(TextView entry); }
+
+    private static final java.util.regex.Pattern RANGE = java.util.regex.Pattern.compile("^\\s*(\\d+)\\s*-\\s*(\\d+)\\s*$"),
+            LEAD = java.util.regex.Pattern.compile("^\\s*(\\d+)");
+
+    /** Whether a key entry's label - "7", "14,15", "1-6", "49a" - is for that number. */
+    static boolean labelHas(String label, int n) {
+        if (label == null) return false;
+        for (String part : label.split(",")) {
+            final java.util.regex.Matcher r = RANGE.matcher(part);
+            if (r.matches()) {
+                if (n >= Integer.parseInt(r.group(1)) && n <= Integer.parseInt(r.group(2))) return true;
+                continue;
+            }
+            final java.util.regex.Matcher d = LEAD.matcher(part);
+            if (d.find() && Integer.parseInt(d.group(1)) == n) return true;
+        }
+        return false;
     }
 
     private int bookTurn;       // (a page being rendered for a view since closed is dropped)
@@ -812,6 +904,11 @@ final class JournalView extends FrameLayout {
         private float fit = 1, scale = 1;
         private boolean placed;
         private float startX0 = -1, startX1, startY;       // (startAt: fractions of the picture)
+        /** A tap on the picture (the Map Markers view): where, in the picture's own pixels. */
+        interface Tapper { void tap(float x, float y); }
+        Tapper tapper;
+        private List<RectF> lit = new ArrayList<>();        // (squares lit yellow, in the picture's pixels)
+        private final Paint litFill = new Paint(), litEdge = new Paint(Paint.ANTI_ALIAS_FLAG);
         private android.animation.ValueAnimator anim;
         /** A page turner (PdfView): a sideways swipe while fitted whole turns the page. */
         interface Pager { void turn(int dir); }
@@ -845,6 +942,17 @@ final class JournalView extends FrameLayout {
                 public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
                     if (pager == null || !fitted() || Math.abs(vx) < 2 * Math.abs(vy) || Math.abs(vx) < 600) return false;
                     pager.turn(vx < 0 ? 1 : -1);
+                    return true;
+                }
+
+                @Override
+                public boolean onSingleTapConfirmed(MotionEvent e) {
+                    if (tapper == null) return false;
+                    final Matrix inv = new Matrix();
+                    if (!m.invert(inv)) return false;
+                    final float[] p = {e.getX(), e.getY()};
+                    inv.mapPoints(p);
+                    tapper.tap(p[0], p[1]);
                     return true;
                 }
 
@@ -983,6 +1091,31 @@ final class JournalView extends FrameLayout {
         @Override
         protected void onDraw(Canvas c) {
             if (!bmp.isRecycled()) c.drawBitmap(bmp, m, paint);
+            if (lit.isEmpty()) return;
+            litFill.setColor(0x38FFE000);       // (thin: the number under it stays readable)
+            litEdge.setColor(0xFFFFE000);
+            litEdge.setStyle(Paint.Style.STROKE);
+            litEdge.setStrokeWidth(Math.max(2f, getResources().getDisplayMetrics().density * 2));
+            final RectF r = new RectF();
+            for (RectF b : lit) {
+                m.mapRect(r, b);
+                c.drawRect(r, litFill);
+                c.drawRect(r, litEdge);
+            }
+        }
+
+        /** Squares lit yellow (the Map Markers view: an entry's places); zoomed in, the view slides to the first. */
+        void light(List<RectF> boxes) {
+            lit = boxes;
+            if (!boxes.isEmpty() && !fitted()) {
+                final RectF r = new RectF();
+                m.mapRect(r, boxes.get(0));
+                if (r.left < 0 || r.top < 0 || r.right > getWidth() || r.bottom > getHeight()) {
+                    m.postTranslate(getWidth() / 2f - r.centerX(), getHeight() / 2f - r.centerY());
+                    clampPan();
+                }
+            }
+            invalidate();
         }
     }
 }
