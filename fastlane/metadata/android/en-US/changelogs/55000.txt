@@ -1,0 +1,1 @@
+Two-screen devices: Map Markers now shows the map on the screen where it is larger and its descriptions on the other. Tap a marker on one screen and the other scrolls to it; tap a description and its squares light up on the map. Close it from either screen.

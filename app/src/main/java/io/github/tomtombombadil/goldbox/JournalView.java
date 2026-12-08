@@ -181,6 +181,67 @@ final class JournalView extends FrameLayout {
         hints.addView(w);
     }
 
+    /**
+     * Two screens (Tom, 2026-12-07: "map on whichever screen it will appear larger", the legend on the other): the
+     * Map Markers view in two views - this one shows the map alone (1) or the key alone (2), the two tied by the
+     * link they share; 0: the whole view here.
+     */
+    void setPart(int part, MarkLink link) {
+        if (part != this.part || link != shared) last = "";
+        this.part = part;
+        shared = link;
+    }
+
+    private int part;
+    private MarkLink shared;
+
+    /** What ties a map to its key: the map's picture, the key's entries, the markers between them. */
+    static final class MarkLink {
+        ZoomImage zi;
+        List<TextView> entries;
+        ScrollView sv;
+        List<int[]> marks = new ArrayList<>();
+        int gx, gy, sq;
+        float dp = 1;
+
+        void light(TextView tv) {
+            if (entries == null) return;
+            for (TextView e : entries) e.setBackgroundColor(0);
+            tv.setBackground(round(0x33E8B840, Math.round(6 * dp)));
+            final List<RectF> boxes = new ArrayList<>();
+            for (int[] k : marks)
+                if (labelHas((String) tv.getTag(), k[2]))
+                    boxes.add(new RectF(gx + k[0] * sq, gy + k[1] * sq, gx + (k[0] + 1) * sq, gy + (k[1] + 1) * sq));
+            if (zi != null) zi.light(boxes);
+        }
+
+        /** A tap on the map, in its picture's pixels: the nearest marked square within about a square. */
+        void tap(float bx, float by) {
+            if (sq <= 0 || entries == null || sv == null) return;
+            final float u = (bx - gx) / sq, v = (by - gy) / sq;
+            int[] best = null;
+            float bd = 1.2f * 1.2f;
+            for (int[] k : marks) {
+                final float du = k[0] + 0.5f - u, dv = k[1] + 0.5f - v;
+                final float d2 = du * du + dv * dv;
+                if (d2 < bd) {
+                    bd = d2;
+                    best = k;
+                }
+            }
+            if (best == null) return;
+            for (TextView tv : entries)
+                if (labelHas((String) tv.getTag(), best[2])) {
+                    sv.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    light(tv);
+                    final int top = tv.getTop();
+                    final ScrollView s = sv;
+                    s.post(() -> s.smoothScrollTo(0, Math.max(0, top - Math.round(8 * dp))));
+                    return;
+                }
+        }
+    }
+
     /** The front end's text: an entry, or "" (closed there). */
     void update(byte[] t) {
         final String s = new String(t, StandardCharsets.UTF_8);
@@ -300,12 +361,39 @@ final class JournalView extends FrameLayout {
         if (map == null) return false;
         bitmaps.add(map);
         final Context c = getContext();
+        final MarkLink link = part != 0 && shared != null ? shared : new MarkLink();
+        link.dp = dp;
+        link.marks = marks;
+        try {
+            if (m.length >= 13) {
+                link.sq = Integer.parseInt(m[7].trim());
+                link.gx = Integer.parseInt(m[11].trim());
+                link.gy = Integer.parseInt(m[12].trim());
+            }
+        } catch (NumberFormatException e) {
+            link.sq = 0;
+        }
+        if (part == 1) {
+            // (two screens, this one the map's: the map alone under the bar - its name there, and the close button)
+            mover.setVisibility(GONE);
+            final ZoomImage only = new ZoomImage(c, map);
+            only.setBackgroundColor(0xFF000000);
+            only.setContentDescription("The map: pinch to zoom, drag to move it, double-tap to zoom");
+            only.tapper = link::tap;
+            link.zi = only;
+            body.addView(only, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            return true;
+        }
         bar.setVisibility(GONE);        // (its name and close button stand over the key: the map has the full height)
-        final Split split = new Split(c, (float) map.getWidth() / map.getHeight());
-        final ZoomImage zi = new ZoomImage(c, map);
-        zi.setBackgroundColor(0xFF000000);
-        zi.setContentDescription("The map: pinch to zoom, drag to move it, double-tap to zoom");
-        split.addView(zi);
+        final ViewGroup split = part == 2 ? new FrameLayout(c) : new Split(c, (float) map.getWidth() / map.getHeight());
+        final ZoomImage zi = part == 2 ? null : new ZoomImage(c, map);
+        if (zi != null) {
+            zi.setBackgroundColor(0xFF000000);
+            zi.setContentDescription("The map: pinch to zoom, drag to move it, double-tap to zoom");
+            zi.tapper = link::tap;
+            link.zi = zi;
+            split.addView(zi);
+        }
 
         final LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -335,7 +423,7 @@ final class JournalView extends FrameLayout {
             names.addView(t2);
         }
         head.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        if (move != null) {
+        if (move != null && part == 0) {
             final TextView mv = new TextView(c);
             mv.setText("⇅");
             mv.setTextColor(0xFFE8B840);
@@ -396,68 +484,24 @@ final class JournalView extends FrameLayout {
             }
         }
         scroll.addView(list);
-        int gx0 = 0, gy0 = 0, sq0 = 0;
-        try {
-            if (m.length >= 13) {
-                sq0 = Integer.parseInt(m[7].trim());
-                gx0 = Integer.parseInt(m[11].trim());
-                gy0 = Integer.parseInt(m[12].trim());
-            }
-        } catch (NumberFormatException e) {
-            sq0 = 0;
-        }
-        final int gx = gx0, gy = gy0, sq = sq0;
-        if (sq > 0 && !marks.isEmpty()) {
-            final ScrollView sv = scroll;
-            final Lighter light = tv -> {
-                for (TextView e : entries) e.setBackgroundColor(0);
-                tv.setBackground(round(0x33E8B840, px(6)));
-                final List<RectF> boxes = new ArrayList<>();
-                for (int[] k : marks)
-                    if (labelHas((String) tv.getTag(), k[2]))
-                        boxes.add(new RectF(gx + k[0] * sq, gy + k[1] * sq, gx + (k[0] + 1) * sq, gy + (k[1] + 1) * sq));
-                zi.light(boxes);
-            };
+        link.entries = entries;
+        link.sv = scroll;
+        if (link.sq > 0 && !marks.isEmpty()) {
             for (TextView tv : entries) {
                 boolean any = false;
                 for (int[] k : marks) any |= labelHas((String) tv.getTag(), k[2]);
                 if (!any) continue;         // (a number not placed on the map: nothing to light)
                 tv.setOnClickListener(v -> {
                     v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                    light.on((TextView) v);
+                    link.light((TextView) v);
                 });
             }
-            zi.tapper = (bx, by) -> {
-                // (the square tapped; a tap beside a number counts for the nearest marked square within a square)
-                final float u = (bx - gx) / sq, v = (by - gy) / sq;
-                int[] best = null;
-                float bd = 1.2f * 1.2f;
-                for (int[] k : marks) {
-                    final float du = k[0] + 0.5f - u, dv = k[1] + 0.5f - v;
-                    final float d2 = du * du + dv * dv;
-                    if (d2 < bd) {
-                        bd = d2;
-                        best = k;
-                    }
-                }
-                if (best == null) return;
-                for (TextView tv : entries)
-                    if (labelHas((String) tv.getTag(), best[2])) {
-                        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                        light.on(tv);
-                        final int top = tv.getTop();
-                        sv.post(() -> sv.smoothScrollTo(0, Math.max(0, top - px(8))));
-                        return;
-                    }
-            };
         }
         col.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         split.addView(col);
         body.addView(split, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return true;
     }
-
-    private interface Lighter { void on(TextView entry); }
 
     private static final java.util.regex.Pattern RANGE = java.util.regex.Pattern.compile("^\\s*(\\d+)\\s*-\\s*(\\d+)\\s*$"),
             LEAD = java.util.regex.Pattern.compile("^\\s*(\\d+)");
@@ -809,7 +853,11 @@ final class JournalView extends FrameLayout {
         }
         hide();
         GoldBoxActivity.nativeMenu(OP_CLOSE, 0, 0);
+        if (closed != null) closed.run();
     }
+
+    /** Told when this view is closed here (its X, Back, B): two screens' Map Markers view closes its other half. */
+    Runnable closed;
 
     private void hide() {
         if (!up) return;
@@ -822,6 +870,7 @@ final class JournalView extends FrameLayout {
 
     private void clear() {
         bar.setVisibility(VISIBLE);
+        mover.setVisibility(move == null ? GONE : VISIBLE);
         body.removeAllViews();
         scroll = null;
         zoom = null;

@@ -755,6 +755,27 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   DAX games, three of the Dark Queen's: 262 numbers added, 5 taken out (3,760). **Open**: the Dark Queen's other
   maps (its letter-and-digit signs - A1, E3 - misread as numbers: its weak book), the 104 maps found complete not
   looked over, the walkthrough comparison, the handhelds' view, two screens.
+- **Tom, 2026-12-08 (07:50) - the order**: "Finish the two screen devices first, then the handhelds' version."
+  **GameBanshee: an agent reviews their maps against the cluebook findings and reports - "don't actually change
+  anything yet. I'm afraid their map markers won't match up and I don't want to mess up what we already have."**
+  Nothing from GameBanshee or any walkthrough goes into the marker table until Tom has read the report and said so.
+  **Built** (0.55.0 - two screens): `Shell.journalText` - the Map Markers text to both journal views, `JournalView.setPart`
+  (1 the map alone under the bar, 2 the key alone) and the `MarkLink` they share; the map's screen by `Shell.inches`
+  (the shorter side, the display's own dpi); `closed` -> `Shell.unsplit` closes both. **Not run on two screens** (the
+  emulator's second display ran it out of memory - 8 GB here): Tom's Thor / RG DS / Retroid are its first test. Seen
+  on the way: the second screen's map is the soft enlarged copy, not the sharp one of 0.51.8 - to look at.
+  **The handhelds' view** (PM 0.68.0, `markview.*`, in 0.55.0's pin - nothing the app shows; its source in
+  `app/jni/CMakeLists.txt`): Y from the map - the map at the left (60% of a 4:3 panel at most, two thirds of a wider
+  one), the key at the right, the picked entry gold and its squares yellow; Up / Down an entry, the shoulders a
+  page, B back, Y away. Seen on the PC build at 640 x 480 and 1280 x 720; Tom's handhelds are its test.
+  **The agent's report** (2026-12-08; nothing changed by it): GameBanshee covers four games (Pool of Radiance, Curse,
+  Secret, Pools of Darkness) and **numbers its maps its own way** - in the Slums the same 16 places, 5 numbers the
+  same; its squares are only in pictures the agent could not open (unverified). **Tom's worry was right: its numbers
+  must never be mixed into the cluebook-numbered table.** The text walkthroughs at rpggamers.com give squares as
+  text in our own convention: 59 set against the table on 14 maps - 36 the same square, 17 one off (the book prints
+  a number somewhere in a room, a walkthrough names the event's square), 6 farther (doors and rest spots the book
+  doesn't number) - usable as flags for a look, never as corrections. Extra marks, if ever: a layer of their own
+  (unnumbered or lettered), our words. Waiting on Tom.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

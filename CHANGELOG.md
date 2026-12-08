@@ -3,6 +3,26 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.55.0] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.68.0 (was 0.67.1 - the handhelds' Map Markers view, nothing the app shows; its new
+`markview.cpp` in `app/jni/CMakeLists.txt`) and the CYD engine 0.271.10 (unchanged). Tom, 2026-12-07 (17:47): "Two screen
+devices ... map on whichever screen it will appear larger"; 2026-12-08: "Finish the two screen devices first".
+
+- **Map Markers on two screens** (`Shell.journalText`, `JournalView.setPart` / `MarkLink`): the star puts the map
+  alone on the screen where it comes out larger - each screen's shorter side in inches, from Android's own figures
+  for it - and the key (or, for a cluebook without text, its page) on the other. A tap on a marker on one screen
+  scrolls the key on the other to its entry; a tap on an entry lights its squares on the map's screen. The X on
+  either screen, Back or a controller's B closes both. While it is up the map or the key covers the game, as on one
+  screen; no move button (the larger screen decides). A second screen unplugged while it is up: the whole view on
+  the one screen.
+- One screen: as 0.54.1 (the same code builds both; the linking moved into `MarkLink`).
+- **Not run on two screens.** The emulator here ran out of memory with a second display (it got as far as the game
+  on one and the map and party on the other, then died at the star's tap). Tom's devices are the test. On one
+  screen (the emulator, Pool of Radiance's Slums, upright): the star's view as before, a tap on an entry lights its
+  square; a tap on a marker was not seen to register this time (the emulator too slow for a tap to count as one -
+  the same code as 0.54.0's, where it was seen).
+
 ## [0.54.1] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.67.1 and the CYD engine 0.271.10 (was PM 0.67.0 / engine 0.271.9). Nothing of the

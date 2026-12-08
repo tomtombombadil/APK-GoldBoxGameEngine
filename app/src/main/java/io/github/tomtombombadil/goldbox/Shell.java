@@ -174,7 +174,7 @@ final class Shell {
             case 4: companion(new String(t, java.nio.charset.StandardCharsets.UTF_8)); break;
             case 5:
                 lastJournal = t;
-                journal.update(t);
+                journalText(t);
                 viewerOpened();
                 break;
             case 6: lastEditor = t; editor.update(t); break;
@@ -699,7 +699,63 @@ final class Shell {
     private boolean otherFocus;
 
     /** A controller's keys go to the journal / PDF viewer: it is over the game, or it was tapped last (two screens). */
-    boolean viewerKeys() { return secondView == null || journalHere() || otherFocus; }
+    boolean viewerKeys() { return secondView == null || journalHere() || otherFocus || markSplit; }
+
+    // (two screens, the Map Markers view - Tom, 2026-12-07: "map on whichever screen it will appear larger", the key on
+    // the other: both journal views up, one the map's, one the key's)
+    private boolean markSplit;
+
+    private static boolean isMarkers(byte[] t) {
+        final String s = new String(t, java.nio.charset.StandardCharsets.UTF_8);
+        final int nl = s.indexOf('\n');
+        return nl > 0 && s.substring(0, nl).contains("\tMap Markers") && s.contains("\nM\t");
+    }
+
+    /** A view's shorter side in inches: how large a square map can be on it. */
+    private static float inches(View v) {
+        if (v == null || v.getWidth() <= 0 || v.getHeight() <= 0) return 0;
+        final android.util.DisplayMetrics m = v.getResources().getDisplayMetrics();
+        final float x = m.xdpi > 40 ? m.xdpi : m.densityDpi, y = m.ydpi > 40 ? m.ydpi : m.densityDpi;
+        return Math.min(v.getWidth() / x, v.getHeight() / y);
+    }
+
+    /** The Map Markers view on both screens put away: each view whole again, closed. */
+    private void unsplit() {
+        if (!markSplit) return;
+        markSplit = false;
+        journal1.setPart(0, null);
+        journal1.update(new byte[0]);
+        if (journal2 != null) {
+            journal2.setPart(0, null);
+            journal2.update(new byte[0]);
+        }
+        if (secondView != null) secondView.invalidate();
+        act.updateBack();
+    }
+
+    /** The journal's text to its view - on two screens the Map Markers view to both. */
+    private void journalText(byte[] t) {
+        final boolean split = secondView != null && journal2 != null && isMarkers(t);
+        if (!split) unsplit();
+        if (!split) {
+            journal.update(t);
+            return;
+        }
+        final boolean first = inches((View) journal1.getParent()) >= inches(secondView);
+        final JournalView.MarkLink link = new JournalView.MarkLink();
+        journal1.setPart(first ? 1 : 2, link);
+        journal2.setPart(first ? 2 : 1, link);
+        // (the key's view first: the map's taps find its entries)
+        (first ? journal2 : journal1).update(t);
+        (first ? journal1 : journal2).update(t);
+        markSplit = true;
+        // (closed on either screen - its X, Back, a controller's B: the other half goes with it; the front end may
+        // have let the viewer go - the journal on the other screen - and then sends nothing back)
+        journal1.closed = this::unsplit;
+        journal2.closed = this::unsplit;
+        act.updateBack();
+        if (secondView != null) secondView.invalidate();
+    }
 
     /** A journal entry / PDF opened: on the other screen the controller stays with the game until it's tapped. */
     private void viewerOpened() {
@@ -708,7 +764,7 @@ final class Shell {
     }
 
     /** The viewer on the other screen is up (the journal or a PDF). */
-    private boolean viewerAway() { return secondView != null && !journalHere() && (journal.isUp() || pdf.isUp()); }
+    private boolean viewerAway() { return secondView != null && !markSplit && !journalHere() && (journal.isUp() || pdf.isUp()); }
 
     boolean twoScreens() { return secondView != null; }
 
@@ -742,7 +798,16 @@ final class Shell {
         secondView = null;
         twoUp = false;
         otherFocus = false;
+        final boolean wasSplit = markSplit;
+        if (wasSplit) {
+            // (the Map Markers view was on both screens: whole on the game's screen now)
+            markSplit = false;
+            journal1.closed = null;
+            journal1.setPart(0, null);
+            journal1.update(new byte[0]);
+        }
         route();
+        if (wasSplit && lastJournal != null) journal.update(lastJournal);
         if (pdf2 != null) pdf2.close();
         if (was.getParent() instanceof ViewGroup) ((ViewGroup) was.getParent()).removeView(was);
         second = null;
