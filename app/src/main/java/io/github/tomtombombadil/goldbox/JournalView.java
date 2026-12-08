@@ -68,7 +68,7 @@ final class JournalView extends FrameLayout {
         addView(col, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // The bar: the entry's name, the close button
-        final LinearLayout bar = new LinearLayout(c);
+        bar = new LinearLayout(c);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setBackgroundColor(0xFF0B1024);
@@ -122,6 +122,7 @@ final class JournalView extends FrameLayout {
     }
 
     private final TextView mover;
+    private final LinearLayout bar;
     private Runnable move;
 
     /** Two screens: the button that moves the journal to the other one (null: one screen - no button). */
@@ -204,17 +205,22 @@ final class JournalView extends FrameLayout {
         final String name = head.length > 1 ? head[1] : "";
         final boolean key = name.equals("Map Key") || name.startsWith("Key: ") || name.startsWith("Map Markers");
         int texts = 0;
+        String[] mapLine = null;        // (the Map Markers view: the map's picture beside the key)
         final List<String[]> parts = new ArrayList<>();
         for (int i = 1; i < lines.length; ++i) {
             final String[] f = lines[i].split("\t", -1);
             if (f.length >= 2 && f[0].equals("T")) {
                 parts.add(f);
                 ++texts;
+            } else if (f.length >= 11 && f[0].equals("M")) {
+                mapLine = f;
             } else if (f.length >= 4 && f[0].equals("P")) {
                 parts.add(f);
             }
         }
-        if (texts == 0 && parts.size() == 1) {
+        if (key && mapLine != null && texts > 0 && markers(mapLine, parts, name)) {
+            // (the Map Markers view is up)
+        } else if (texts == 0 && parts.size() == 1) {
             // (one picture: the viewer, fitted whole)
             final Bitmap b = load(parts.get(0)[1]);
             if (b != null) {
@@ -268,6 +274,203 @@ final class JournalView extends FrameLayout {
         setVisibility(VISIBLE);
         bringToFront();
         showHints();
+    }
+
+    /**
+     * The Map Markers view (Tom, 2026-12-07: "the markers are pretty illegible ... there's no substitute for size"):
+     * the map as large as it goes at the left - the screen's height, at most two thirds of its width - and the key in
+     * a scrolling list at the right; upright the map on top (at most two thirds of the height), the key under it. The
+     * map takes a pinch, a drag and a double-tap of its own. It covers the game; closing it puts everything back as
+     * it was. The front end's "M" line: the cluebook picture's file, the part shown (x, y, w, h), light paper turned
+     * dark (1), a square's size, the middle of the party's square from that part's corner, and the party's step
+     * ((dx + 1) * 3 + dy + 1).
+     */
+    private boolean markers(String[] m, List<String[]> parts, String name) {
+        final Bitmap map = mapPicture(m);
+        if (map == null) return false;
+        bitmaps.add(map);
+        final Context c = getContext();
+        bar.setVisibility(GONE);        // (its name and close button stand over the key: the map has the full height)
+        final Split split = new Split(c, (float) map.getWidth() / map.getHeight());
+        final ZoomImage zi = new ZoomImage(c, map);
+        zi.setBackgroundColor(0xFF000000);
+        zi.setContentDescription("The map: pinch to zoom, drag to move it, double-tap to zoom");
+        split.addView(zi);
+
+        final LinearLayout col = new LinearLayout(c);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setBackgroundColor(0xFF141B36);
+        final LinearLayout head = new LinearLayout(c);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setBackgroundColor(0xFF0B1024);
+        head.setPadding(px(16), px(4), px(4), px(4));
+        final LinearLayout names = new LinearLayout(c);
+        names.setOrientation(LinearLayout.VERTICAL);
+        final TextView t1 = new TextView(c);
+        t1.setText("Map Markers");
+        t1.setTextColor(0xFFE8B840);
+        t1.setTypeface(Typeface.DEFAULT_BOLD);
+        t1.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        t1.setSingleLine(true);
+        names.addView(t1);
+        final int colon = name.indexOf(": ");
+        if (colon > 0) {
+            final TextView t2 = new TextView(c);
+            t2.setText(name.substring(colon + 2));
+            t2.setTextColor(0xFFB9B08F);
+            t2.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            t2.setSingleLine(true);
+            t2.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            names.addView(t2);
+        }
+        head.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (move != null) {
+            final TextView mv = new TextView(c);
+            mv.setText("⇅");
+            mv.setTextColor(0xFFE8B840);
+            mv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+            mv.setGravity(Gravity.CENTER);
+            mv.setContentDescription("Move the map markers to the other screen");
+            mv.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                if (move != null) move.run();
+            });
+            head.addView(mv, new LinearLayout.LayoutParams(px(48), px(48)));
+        }
+        final TextView close = new TextView(c);
+        close.setText("✕");
+        close.setTextColor(0xFFE8B840);
+        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        close.setGravity(Gravity.CENTER);
+        close.setContentDescription("Close the map markers");
+        close.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            back();
+        });
+        head.addView(close, new LinearLayout.LayoutParams(px(48), px(48)));
+        col.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        scroll = new ScrollView(c);
+        final LinearLayout list = new LinearLayout(c);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(px(16), px(12), px(16), px(24));
+        for (String[] f : parts) {
+            if (!f[0].equals("T")) continue;
+            final TextView tv = new TextView(c);
+            tv.setTextColor(0xFFF0E6C8);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            tv.setText(numbered(f[1].replace('\u001f', '\n').trim(), tv.getPaint()));
+            tv.setLineSpacing(0, 1.25f);
+            list.addView(tv);
+        }
+        scroll.addView(list);
+        col.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        split.addView(col);
+        body.addView(split, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        return true;
+    }
+
+    /** The map and the key: side by side on a wide screen (the map at most two thirds across), stacked on a tall one. */
+    private static final class Split extends ViewGroup {
+        private final float aspect;         // the map's width over its height
+        private int mapW, mapH;
+        private boolean wide;
+
+        Split(Context c, float aspect) {
+            super(c);
+            this.aspect = aspect > 0 ? aspect : 1;
+        }
+
+        @Override
+        protected void onMeasure(int ws, int hs) {
+            final int w = MeasureSpec.getSize(ws), h = MeasureSpec.getSize(hs);
+            setMeasuredDimension(w, h);
+            if (getChildCount() < 2) return;
+            wide = w >= h;
+            if (wide) {
+                mapH = h;
+                mapW = Math.min(Math.round(h * aspect), w * 2 / 3);
+                getChildAt(1).measure(MeasureSpec.makeMeasureSpec(w - mapW, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
+            } else {
+                mapW = w;
+                mapH = Math.min(Math.round(w / aspect), h * 2 / 3);
+                getChildAt(1).measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(h - mapH, MeasureSpec.EXACTLY));
+            }
+            getChildAt(0).measure(MeasureSpec.makeMeasureSpec(mapW, MeasureSpec.EXACTLY),
+                    MeasureSpec.makeMeasureSpec(mapH, MeasureSpec.EXACTLY));
+        }
+
+        @Override
+        protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            if (getChildCount() < 2) return;
+            getChildAt(0).layout(0, 0, mapW, mapH);
+            if (wide) getChildAt(1).layout(mapW, 0, r - l, b - t);
+            else getChildAt(1).layout(0, mapH, r - l, b - t);
+        }
+    }
+
+    /**
+     * The cluebook's map from the front end's own picture file ("CMI1", a square's size, the width and the height -
+     * two bytes each, low first - then RGB): the part the "M" line names, light paper turned dark as the front end
+     * turns it, the party's arrow drawn on its square.
+     */
+    private static Bitmap mapPicture(String[] m) {
+        try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(m[1], "r")) {
+            final int x = Integer.parseInt(m[2]), y = Integer.parseInt(m[3]), w = Integer.parseInt(m[4]),
+                    h = Integer.parseInt(m[5]), sq = Integer.parseInt(m[7]), px = Integer.parseInt(m[8]),
+                    py = Integer.parseInt(m[9]), dir = Integer.parseInt(m[10].trim());
+            final boolean flip = m[6].equals("1");
+            final byte[] head = new byte[10];
+            f.readFully(head);
+            if (head[0] != 'C' || head[1] != 'M' || head[2] != 'I' || head[3] != '1') return null;
+            final int pw = (head[6] & 255) | (head[7] & 255) << 8, ph = (head[8] & 255) | (head[9] & 255) << 8;
+            if (w <= 0 || h <= 0 || x < 0 || y < 0 || x + w > pw || y + h > ph || w > 4096 || h > 4096) return null;
+            if (f.length() != 10L + (long) pw * ph * 3) return null;
+            final int[] px32 = new int[w * h];
+            final byte[] row = new byte[w * 3];
+            for (int j = 0; j < h; ++j) {
+                f.seek(10L + ((long) (y + j) * pw + x) * 3);
+                f.readFully(row);
+                for (int i = 0; i < w; ++i) {
+                    int r = row[i * 3] & 255, g = row[i * 3 + 1] & 255, b = row[i * 3 + 2] & 255;
+                    if (flip) {         // (each colour's lightness turned over, its hue kept - the front end's own sum)
+                        final int l = (r * 3 + g * 6 + b) / 10, shift = 255 - 2 * l;
+                        r = Math.max(0, Math.min(255, r + shift));
+                        g = Math.max(0, Math.min(255, g + shift));
+                        b = Math.max(0, Math.min(255, b + shift));
+                    }
+                    px32[j * w + i] = 0xFF000000 | r << 16 | g << 8 | b;
+                }
+            }
+            final Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            bmp.setPixels(px32, 0, w, 0, 0, w, h);
+            if (sq > 0 && px >= 0 && py >= 0 && px < w && py < h) {
+                // The party's arrow: its square's middle, pointing the way the party faces
+                final int dx = dir / 3 - 1, dy = dir % 3 - 1;
+                final float a = sq * 0.40f;
+                final android.graphics.Path p = new android.graphics.Path();
+                p.moveTo(px + dx * a, py + dy * a);
+                p.lineTo(px - dx * a - dy * a * 0.8f, py - dy * a + dx * a * 0.8f);
+                p.lineTo(px - dx * a + dy * a * 0.8f, py - dy * a - dx * a * 0.8f);
+                p.close();
+                final Canvas cv = new Canvas(bmp);
+                final Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
+                pt.setStyle(Paint.Style.FILL);
+                pt.setColor(0xFF28FF28);
+                cv.drawPath(p, pt);
+                pt.setStyle(Paint.Style.STROKE);
+                pt.setStrokeWidth(Math.max(2f, sq / 14f));
+                pt.setStrokeJoin(Paint.Join.ROUND);
+                pt.setColor(0xFF004000);
+                cv.drawPath(p, pt);
+            }
+            return bmp;
+        } catch (java.io.IOException | RuntimeException | OutOfMemoryError e) {
+            return null;
+        }
     }
 
     /**
@@ -438,6 +641,7 @@ final class JournalView extends FrameLayout {
     }
 
     private void clear() {
+        bar.setVisibility(VISIBLE);
         body.removeAllViews();
         scroll = null;
         zoom = null;

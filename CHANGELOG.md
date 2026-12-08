@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.52.0] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.65.0 and the CYD engine 0.271.6 (was PM 0.64.8). Tom, 2026-12-07 (14:37 - 18:07): the
+Map Markers view - "the markers are pretty illegible ... there's no substitute for size". Stage 1 of it.
+
+- **The star opens the map large beside its legend** (`JournalView.markers`, `Split`): sideways the cluebook's map at
+  the left as high as the screen (two thirds of the width at most), the legend scrolling at the right; upright the
+  map on top (two thirds of the height at most), the legend under it. It covers the game - no touch reaches it -
+  and X or Back returns to the layout as it was.
+- **The map there zooms**: pinch, drag, a double-tap in and back to fit (`ZoomImage`); drawn from the cluebook
+  picture's own pixels, the party's arrow on it (PM 0.65.0's "M" line: the picture's file, its crop, the party's
+  square and facing).
+- Not in this version: a tap on a marker / a legend entry (the marker table is still to be made), the cluebook's
+  page beside the map for the books without text, the map on the larger of two screens (a key on the second screen
+  opens there as this view).
+
 ## [0.51.9] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.64.8 and the CYD engine 0.271.6 (was PM 0.64.7). Tom, 2026-12-07 (14:37), 0.51.8 on

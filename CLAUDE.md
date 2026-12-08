@@ -722,6 +722,21 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   thirds), a no-text cluebook (its key page beside the map), a 16:9 and a 4:3 handheld. Claude's suggestions in it:
   the map keeps pinch-to-zoom and drag (a double-tap back to fit; a tap still picks a marker); a 4:3 handheld - the
   same view at 60 / 40, Up / Down stepping marker to marker with its square lit.
+- **Tom, 2026-12-07 (17:57) - the mock-up: "I think they look great! Run with it."** One addition: **a book shown as
+  a picture of its page (no text) opens zoomed to one column's width, at the start of that map's marker
+  descriptions** - "for known cluebooks, you should be able to create a matrix to reference exactly how to show
+  them"; a book not recognised: nothing (no page is known). **18:07** (Claude had said the marker-to-square table
+  existed; it does not - **check a thing is there before saying so**): "Carry on" - built in stages: the split view
+  first; then the no-text books' key column; then the marker table (the engine's), **the maps read at the highest
+  resolution and sharpened, checked against GameBanshee and other walkthroughs, their extra marks worth adding**
+  (in our own words); then the taps (marker -> legend entry, entry -> its square in yellow); the handhelds; two
+  screens.
+  **Built** (0.52.0, PM 0.65.0 - stage 1): the star's key with text opens as `JournalView.markers` - `Split` (sideways
+  the map at the left, as high as the screen, two thirds of the width at most; upright the map on top, two thirds of
+  the height at most), the map a `ZoomImage` (pinch, drag, double-tap) drawn from the cluebook picture's file with
+  the party's arrow (the front end's "M" line), the legend the numbered list under "Map Markers" and the area's
+  name, X / Back closing to the layout as it was. Seen on the emulator both ways round (Pool of Radiance's Slums).
+  Not yet: the markers' taps, the no-text books' page beside the map, the map on the larger of two screens.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
