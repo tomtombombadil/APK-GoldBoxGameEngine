@@ -1,0 +1,6 @@
+Map Markers - lists that were missing are now shown:
+- Secret of the Silver Blades: all ten Mine levels, the Ruins of Old Verdigris, the Western and Eastern Crevasses.
+- Champions of Krynn: Gargath Keep and Kernen Base.
+- Pools of Darkness: the upper Tower of Marcus and the Ruined City.
+- Pool of Radiance: Sorcerer's Island and Valjevo Castle's Inner Tower, each level with its own list.
+- Your games are updated once at the next start.

@@ -3,6 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.57.0] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.70.0 (was 0.69.0) and the CYD engine 0.273.0 (was 0.272.0). Tom, 15:56: "wrap up
+those outstanding items." Nothing of the app's own changed.
+
+- **Every cluebook's keys checked** (the engine's `tools/cluebook/keycheck.py`, the flagged pages looked at): keys
+  never shown before - Secret's mines, Ruins and both Crevasses, Champions' Gargath Keep and Kernen Base, Pools'
+  Upper Tower of Marcus and Ruined City; Pool of Radiance's Sorcerer's Island and Valjevo Inner Tower a list a
+  level. Markers for the maps that gained a key (5,416 rows). The lists are made again at the next start (stamp "24").
+- **Not done** (the engine's docs/TODO.md): the map pieces the books draw apart - Champions' Shadowpeople's Tunnel
+  and Duerghast 2nd Floor, Pools' Manshoon's Tower upper levels, Death Knights' Vingaard Keep inn - and the Flying
+  Citadel's tower levels: each needs the game's scripts to say which squares they are.
+- Built and linted; not run on the emulator. The scan checked on the PC build (Secret: 435 key entries on 25 maps).
+
 ## [0.56.0] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.69.0 (was 0.68.0) and the CYD engine 0.272.0 (was 0.271.10). Tom, 2026-12-08 (14:58),

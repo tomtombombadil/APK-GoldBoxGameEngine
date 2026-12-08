@@ -796,6 +796,13 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   2nd Floor - its 17s are in by Tom's guess -, Manshoon's levels 2 - 4); the Flying Citadel's tower levels (the game
   plays them all in three shared boxes); Vingaard Keep's 6 / 7 not found in our picture; Secret's Temple of Tyr 1 is
   on the page's other map.
+- **Tom, 2026-12-08 (15:56): "Go ahead and wrap up those outstanding items."** **Built** (0.57.0, PM 0.70.0, engine
+  0.273.0): every book's keys set against its text by a checker and the flagged pages looked at - Secret's mines,
+  Ruins and Crevasses, Champions' Gargath Keep and Kernen Base, Pools' Upper Tower of Marcus and Ruined City, Pool of
+  Radiance's levels each their own list; their markers. **Not done - say so, don't call it finished**: the map pieces
+  (Champions' Shadowpeople's Tunnel, Duerghast 2nd Floor; Pools' Manshoon's levels 2 - 4; Death Knights' Vingaard inn)
+  and the Flying Citadel's tower levels - the books draw them apart or unrolled and only the game's scripts say which
+  squares they are; what was found is in the engine's docs/TODO.md (v0.273.0).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
