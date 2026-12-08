@@ -751,6 +751,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   eye, every kept number right. The taps: `ZoomImage.tapper` (a marker's square -> the legend scrolls to its entry,
   tinted), an entry's tap -> `ZoomImage.light` (its squares yellow). **Open**: the flagged maps filled in by hand,
   GameBanshee's and walkthroughs' maps set beside ours (their extra marks), the handhelds' view, two screens.
+  **0.54.1** (PM 0.67.1, engine 0.271.10; 2026-12-08): the table looked over by eye - every flagged map of the eight
+  DAX games, three of the Dark Queen's: 262 numbers added, 5 taken out (3,760). **Open**: the Dark Queen's other
+  maps (its letter-and-digit signs - A1, E3 - misread as numbers: its weak book), the 104 maps found complete not
+  looked over, the walkthrough comparison, the handhelds' view, two screens.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

@@ -1,0 +1,1 @@
+Map Markers: many more numbered markers are now linked to their descriptions, in every game but The Dark Queen of Krynn, which is partly done.

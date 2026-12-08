@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.54.1] - 2026-12-08
+
+Built on PM-GoldBoxGameEngine 0.67.1 and the CYD engine 0.271.10 (was PM 0.67.0 / engine 0.271.9). Nothing of the
+app's own changed.
+
+- **More Map Markers linked** (the engine's table: 3,760 markers, was 3,503): every map of Pool of Radiance, Curse,
+  Secret, Pools of Darkness, Champions, Death Knights, Gateway and Treasures that had a key number unplaced was
+  looked over by eye - 262 numbers added, 5 wrong ones taken out. The Dark Queen's maps are only partly done (three
+  of thirteen looked over). The maps the reading found complete were not looked over. Not tried on a device.
+
 ## [0.54.0] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.67.0 and the CYD engine 0.271.9 (was PM 0.66.1 / engine 0.271.8). The Map Markers
