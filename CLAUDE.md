@@ -736,7 +736,14 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   the height at most), the map a `ZoomImage` (pinch, drag, double-tap) drawn from the cluebook picture's file with
   the party's arrow (the front end's "M" line), the legend the numbered list under "Map Markers" and the area's
   name, X / Back closing to the layout as it was. Seen on the emulator both ways round (Pool of Radiance's Slums).
-  Not yet: the markers' taps, the no-text books' page beside the map, the map on the larger of two screens.
+  Not yet: the markers' taps, the map on the larger of two screens.
+  **Built** (0.53.0, PM 0.66.1, engine 0.271.8 - stage 2): a book with no words - `JournalView.bookPage` (the front
+  end's "B" line: the PDF, the key's page, the column's edges and the first entry's top, the engine's
+  `cluebook::key_col`, made by its `tools/cluebook/keycols.py` from the Steam edition's key boxes): the half of the
+  spread the key is in, opened one column wide at the map's first entry (`ZoomImage.startAt`). Seen on the emulator
+  upright in GOG Gateway's Yartar. **Tom, 22:09: the engine's newest (Curse's travel map names, 0.271.8) goes into
+  the next release** - in 0.53.0. (The emulator on this machine: its system dies in a loop unless given 3 GB -
+  `-memory 3072` - and a wiped start; install only after it has settled.)
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

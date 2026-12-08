@@ -206,6 +206,7 @@ final class JournalView extends FrameLayout {
         final boolean key = name.equals("Map Key") || name.startsWith("Key: ") || name.startsWith("Map Markers");
         int texts = 0;
         String[] mapLine = null;        // (the Map Markers view: the map's picture beside the key)
+        String[] bookLine = null;       // (a cluebook with no words: its key's page beside the map instead)
         final List<String[]> parts = new ArrayList<>();
         for (int i = 1; i < lines.length; ++i) {
             final String[] f = lines[i].split("\t", -1);
@@ -214,11 +215,13 @@ final class JournalView extends FrameLayout {
                 ++texts;
             } else if (f.length >= 11 && f[0].equals("M")) {
                 mapLine = f;
+            } else if (f.length >= 6 && f[0].equals("B")) {
+                bookLine = f;
             } else if (f.length >= 4 && f[0].equals("P")) {
                 parts.add(f);
             }
         }
-        if (key && mapLine != null && texts > 0 && markers(mapLine, parts, name)) {
+        if (key && mapLine != null && (texts > 0 || bookLine != null) && markers(mapLine, parts, name, bookLine)) {
             // (the Map Markers view is up)
         } else if (texts == 0 && parts.size() == 1) {
             // (one picture: the viewer, fitted whole)
@@ -285,7 +288,7 @@ final class JournalView extends FrameLayout {
      * dark (1), a square's size, the middle of the party's square from that part's corner, and the party's step
      * ((dx + 1) * 3 + dy + 1).
      */
-    private boolean markers(String[] m, List<String[]> parts, String name) {
+    private boolean markers(String[] m, List<String[]> parts, String name, String[] book) {
         final Bitmap map = mapPicture(m);
         if (map == null) return false;
         bitmaps.add(map);
@@ -351,6 +354,17 @@ final class JournalView extends FrameLayout {
         head.addView(close, new LinearLayout.LayoutParams(px(48), px(48)));
         col.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        if (book != null) {
+            // (a cluebook with no words - GOG Secret / Gateway; Tom, 2026-12-07: the book's own page here, with a
+            // pinch and a drag of its own, opened one column wide where this map's entries start)
+            final FrameLayout holder = new FrameLayout(c);
+            holder.setBackgroundColor(0xFF141B36);
+            col.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            split.addView(col);
+            body.addView(split, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            bookPage(holder, book);
+            return true;
+        }
         scroll = new ScrollView(c);
         final LinearLayout list = new LinearLayout(c);
         list.setOrientation(LinearLayout.VERTICAL);
@@ -369,6 +383,80 @@ final class JournalView extends FrameLayout {
         split.addView(col);
         body.addView(split, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return true;
+    }
+
+    private int bookTurn;       // (a page being rendered for a view since closed is dropped)
+
+    /**
+     * The key's page of the player's own cluebook, in the Map Markers view. The front end's "B" line: the PDF, its
+     * page (from 1), the key column's left and right edges and the first entry's top in thousandths of that page. A
+     * scan of an open book (two pages a PDF page): the half the column is in. Rendered off the screen's thread.
+     */
+    private void bookPage(final FrameLayout holder, String[] b) {
+        final String path = b[1];
+        final int page, x0, x1, top;
+        try {
+            page = Integer.parseInt(b[2].trim());
+            x0 = Integer.parseInt(b[3].trim());
+            x1 = Integer.parseInt(b[4].trim());
+            top = Integer.parseInt(b[5].trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+        final int turn = ++bookTurn;
+        new Thread(() -> {
+            Bitmap bmp = null;
+            float fx0 = x0 / 1000f, fx1 = x1 / 1000f;
+            final float fy = top / 1000f;
+            try (android.os.ParcelFileDescriptor fd = android.os.ParcelFileDescriptor.open(new java.io.File(path),
+                    android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+                 android.graphics.pdf.PdfRenderer r = new android.graphics.pdf.PdfRenderer(fd)) {
+                if (page >= 1 && page <= r.getPageCount()) {
+                    try (android.graphics.pdf.PdfRenderer.Page p = r.openPage(page - 1)) {
+                        final float pw = p.getWidth(), ph = p.getHeight();
+                        final boolean spread = pw > ph * 1.15f;
+                        final boolean right = spread && (fx0 + fx1) / 2 >= 0.5f;
+                        final float partW = spread ? pw / 2 : pw;
+                        final int bw = 1800, bh = Math.max(1, Math.round(bw * ph / partW));
+                        bmp = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+                        bmp.eraseColor(0xFFFFFFFF);
+                        final Matrix mx = new Matrix();
+                        mx.setScale(bw / partW, bh / ph);
+                        if (right) mx.postTranslate(-bw, 0);
+                        p.render(bmp, null, mx, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                        if (spread) {
+                            fx0 = (fx0 - (right ? 0.5f : 0)) * 2;
+                            fx1 = (fx1 - (right ? 0.5f : 0)) * 2;
+                        }
+                    }
+                }
+            } catch (Exception | OutOfMemoryError e) {
+                android.util.Log.w("GoldBox", "the cluebook's key page: " + e);
+                bmp = null;
+            }
+            final Bitmap got = bmp;
+            final float a = Math.max(0, fx0), z = Math.min(1, fx1);
+            post(() -> {
+                if (turn != bookTurn || !up || holder.getParent() == null) {
+                    if (got != null) got.recycle();
+                    return;
+                }
+                if (got == null) {
+                    final TextView tv = new TextView(getContext());
+                    tv.setText("This page of the cluebook could not be shown.");
+                    tv.setTextColor(0xFFF0E6C8);
+                    tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                    tv.setPadding(px(16), px(16), px(16), px(16));
+                    holder.addView(tv);
+                    return;
+                }
+                bitmaps.add(got);
+                final ZoomImage zi = new ZoomImage(getContext(), got);
+                zi.setContentDescription("The cluebook's page: pinch to zoom, drag to move it, double-tap to zoom");
+                if (z > a) zi.startAt(a, z, fy);
+                holder.addView(zi, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            });
+        }, "cluebook-page").start();
     }
 
     /** The map and the key: side by side on a wide screen (the map at most two thirds across), stacked on a tall one. */
@@ -723,6 +811,7 @@ final class JournalView extends FrameLayout {
         private final GestureDetector gestures;
         private float fit = 1, scale = 1;
         private boolean placed;
+        private float startX0 = -1, startX1, startY;       // (startAt: fractions of the picture)
         private android.animation.ValueAnimator anim;
         /** A page turner (PdfView): a sideways swipe while fitted whole turns the page. */
         interface Pager { void turn(int dir); }
@@ -779,9 +868,28 @@ final class JournalView extends FrameLayout {
             if (w <= 0 || h <= 0) return;
             final boolean wasFitted = !placed || fitted();
             fit = Math.min((float) w / bmp.getWidth(), (float) h / bmp.getHeight());
-            if (wasFitted) toFit();
+            if (!placed && startX0 >= 0) toStart();
+            else if (wasFitted) toFit();
             else clampPan();
             placed = true;
+        }
+
+        /** Opens with that part of the picture's width filling the view, that height at its top (a book's column). */
+        void startAt(float x0, float x1, float y) {
+            startX0 = x0;
+            startX1 = x1;
+            startY = y;
+        }
+
+        private void toStart() {
+            final float gap = 0.03f * (startX1 - startX0);          // (a little air each side of the column)
+            final float span = Math.max(1f, (startX1 - startX0 + 2 * gap) * bmp.getWidth());
+            scale = Math.max(fit, Math.min(max(), getWidth() / span));
+            m.reset();
+            m.postScale(scale, scale);
+            m.postTranslate(-(startX0 - gap) * bmp.getWidth() * scale, -(startY * bmp.getHeight() * scale - getHeight() * 0.04f));
+            clampPan();
+            invalidate();
         }
 
         private void toFit() {

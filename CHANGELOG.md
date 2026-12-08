@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.53.0] - 2026-12-07
+
+Built on PM-GoldBoxGameEngine 0.66.1 and the CYD engine 0.271.8 (was PM 0.65.0 / engine 0.271.6). The Map Markers
+view's second stage - Tom, 2026-12-07 (17:47 / 17:57): "start the zoom at 1 column width at the beginning of where it
+starts the marker descriptions"; and (22:09) "Include the latest changes to the engine (fixed Curse place names on
+world map) in your next release."
+
+- **A cluebook with no words in the Map Markers view** (GOG Secret, GOG Gateway; `JournalView.bookPage`): the star
+  opens the map large with the book's own page beside it (under it upright) - the half of the scanned spread the key
+  is in, rendered by Android's PdfRenderer off the screen's thread, opened one column wide at that map's first
+  entry (`ZoomImage.startAt`; the front end's "B" line, the engine's `cluebook::key_col`), with a pinch, a drag and
+  a double-tap of its own. It had opened the PDF viewer at the page. Cluebook Maps off: the PDF viewer as before.
+  Seen on the emulator upright (GOG Gateway, Yartar: the page opens at entry 1); not sideways, not Secret.
+- **Curse's travel map names only on the map itself** (engine 0.271.8): they had stayed over a fight on the road,
+  its treasure, the camp and View.
+
 ## [0.52.0] - 2026-12-07
 
 Built on PM-GoldBoxGameEngine 0.65.0 and the CYD engine 0.271.6 (was PM 0.64.8). Tom, 2026-12-07 (14:37 - 18:07): the

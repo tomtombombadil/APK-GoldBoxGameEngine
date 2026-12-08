@@ -29,8 +29,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
       game back as it was). Not run on an emulator here - the badge's place and the picker's look unseen on a device.
 - [ ] **0.52.0's Map Markers view**: the star in a game with a cluebook - the map large, the legend beside it
       (upright: under it); pinch, drag and double-tap on the map; X / Back. On a tablet near 4:3 the map stops at two
-      thirds. **To build**: the no-text books' key page beside the map (opened one column wide at the key's start),
-      the marker table and its taps (the engine's docs/TODO.md), the handhelds' view, the map on the larger of two
+      thirds. 0.53.0: GOG Secret / GOG Gateway - the cluebook's page beside the map, opened at the map's entries (try
+      Secret's too, and sideways). **To build**: the marker table and its taps (the engine's docs/TODO.md), the handhelds' view, the map on the larger of two
       screens.
 - [ ] **0.30.0's Teshwave ruins** (Curse): the app prepares the cluebook maps again at its first start; then in the
       ruins (Hillsfar's graveyard ruins) the Enhanced Map/Party Display's map - Cluebook Maps on: the book's whole picture, the

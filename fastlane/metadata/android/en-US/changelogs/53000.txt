@@ -1,0 +1,2 @@
+Map Markers for the GOG cluebooks of Secret of the Silver Blades and Gateway to the Savage Frontier: the star now shows the map large with your cluebook's own page beside it, opened at that map's descriptions. Pinch and drag the page as you like.
+Curse of the Azure Bonds: the place names on the travel map no longer stay on screen during a fight, in camp or while viewing a character.
