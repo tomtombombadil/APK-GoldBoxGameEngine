@@ -3,6 +3,11 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.58.2] - 2026-12-10
+
+Built on PM-GoldBoxGameEngine 0.71.3 and the CYD engine 0.274.3 (a name in the engine's code - its own tests had not
+built). 0.58.1 was not released; its notes:
+
 ## [0.58.1] - 2026-12-10
 
 Built on PM-GoldBoxGameEngine 0.71.2 (was 0.71.0) and the CYD engine 0.274.2 (was 0.274.0). Nothing of the app's own
