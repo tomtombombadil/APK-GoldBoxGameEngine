@@ -1,0 +1,2 @@
+Treasures of the Savage Frontier: a new magic-user now chooses its spells as in the original game, so training offers a new spell at every level (it had been given every low-level spell, leaving nothing to learn). Characters made earlier can choose again with Modify Character - Keep.
+Treasures: the scene where Siulajia fights the sorceress now plays as in the original when you cast spells.

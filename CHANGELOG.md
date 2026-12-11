@@ -3,6 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.58.1] - 2026-12-10
+
+Built on PM-GoldBoxGameEngine 0.71.2 (was 0.71.0) and the CYD engine 0.274.2 (was 0.274.0). Nothing of the app's own
+changed.
+
+- **Treasures: a new magic-user chooses its spells, as the original** (Tom, 2026-12-08: "my magic-user is not getting
+  new spells when I level up with the cheat trainer"): it was given every magic-user spell of levels 1 - 3 (Darkness's
+  rule, wrongly shared), so training - which offers a spell not yet known - had nothing to offer until the 4th-level
+  slots. Now, at the new character's save and at Modify's Keep, "Spells to Choose" - four picks for every three slots
+  of the 1st, 2nd and 3rd levels; training then offers a spell at every magic-user level. A character made before
+  keeps its full book (Modify - Keep chooses anew).
+- **Treasures' Siulajia scene** (PM 0.71.1, engine 0.274.1): a spell cast from the camp breaks the camp to the
+  exploring screen as the original, "Guards! Guards!" shows the sorceress, "Cast Spell on whom" shows the 3D view.
+
 ## [0.58.0] - 2026-12-08
 
 Built on PM-GoldBoxGameEngine 0.71.0 (was 0.70.2) and the CYD engine 0.274.0 (was 0.273.2). Nothing of the app's own

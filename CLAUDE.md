@@ -817,6 +817,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   dispatched there by mistake this day was cancelled before it made anything) - its pages come from a plain build.
   **Before a pin move read the other session's engine commits for what the front end must do** (0.273.3's item list
   needed PM's mark to carry a version).
+- **Tom, 2026-12-08 (19:49): "In Treasures, my magic-user is not getting new spells when I level up with the cheat
+  trainer"** - the engine's: a new Treasures magic-user was given Darkness's book (every spell of levels 1 - 3), so
+  training had nothing to offer; Treasures' original has the player choose them (four for every three slots, at the
+  save and at Modify's Keep). **Built** (0.58.1, PM 0.71.2, engine 0.274.2) - nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
