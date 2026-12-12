@@ -1,0 +1,2 @@
+Leaving a character's spell list with Back now returns to the character, not the camp. After a treasure this had left the party unable to move.
+Secret of the Silver Blades: the treasure screen offers Detect as in the original, and magic items are marked.

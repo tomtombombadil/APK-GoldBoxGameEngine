@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.1] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.2 (was 0.72.1) and the CYD engine 0.275.2 (was 0.275.1). Tom, 2026-12-12: "Check
+the new version of the PM repo and integrate the fixes into a new APK release." Nothing of the app's own changed.
+
+- **B on View Character's Spells list goes back to View** (the engine's): it opened the camp's Magic menu (every
+  game); from a treasure the party then stood at the exploring menu unable to move - a player's Secret report.
+- **Secret's treasure menu has its Detect** (the original's): with Detect Magic memorized the member casts it there,
+  and magic items show "* " in Take.
+
 ## [0.59.0] - 2026-12-11
 
 Built on PM-GoldBoxGameEngine 0.72.1 (was 0.71.3) and the CYD engine 0.275.1 (was 0.274.3). Tom, 2026-12-11: "Go
