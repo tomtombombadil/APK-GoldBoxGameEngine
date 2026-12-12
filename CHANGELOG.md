@@ -3,6 +3,16 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.2] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.3 (was 0.72.2) and the CYD engine 0.275.3 (was 0.275.2). Tom, 2026-12-12: "the
+save slot and load slot preview does not show inside the game display as originally intended. It replaces the
+current party's display, which is not intended." Nothing of the app's own changed.
+
+- **Save Slot Info inside the game picture**: while Save / Load asks, the highlighted slot's place, square and time at
+  the left of the game, its party at the right. **The Map / Party display keeps the party in play and the current
+  map** (it had switched to the slot's party and map).
+
 ## [0.59.1] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.2 (was 0.72.1) and the CYD engine 0.275.2 (was 0.275.1). Tom, 2026-12-12: "Check

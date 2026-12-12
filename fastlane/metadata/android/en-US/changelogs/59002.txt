@@ -1,0 +1,1 @@
+Saving and loading: the highlighted save's party and place now show inside the game picture, and the Map / Party display keeps showing your current party and map.
