@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.3] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.4 (was 0.72.3) and the CYD engine 0.275.4 (was 0.275.3). Tom, 2026-12-12: in
+Secret's Ruins of Old Verdigris the arrow sat one square north-west of the party, the Map Markers lit wrong squares or
+none, and the Map Markers map couldn't zoom out. Nothing of the app's own changed.
+
+- **The arrow on Secret's big areas' cluebook maps** (the Ruins, the Crevasses, the Mines) on the party's square - on
+  marker 1 arriving from New Verdigris.
+- **The Map Markers view shows the whole map** there (the "M" line had carried only the part round the party).
+- **The Ruins' 17 markers and the Crevasses' 39** placed (engine); the Mines' not yet.
+
 ## [0.59.2] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.3 (was 0.72.2) and the CYD engine 0.275.3 (was 0.275.2). Tom, 2026-12-12: "the
