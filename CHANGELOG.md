@@ -3,6 +3,24 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.0] - 2026-12-11
+
+Built on PM-GoldBoxGameEngine 0.72.1 (was 0.71.3) and the CYD engine 0.275.1 (was 0.274.3). Tom, 2026-12-11: "Go
+ahead and take care of those as well as the ones you listed as yours."
+
+- **A two-screen device draws a cluebook map sharp on its second screen** (`Shell.secondClue`, SecondView): the
+  front end now says where the cluebook's own picture goes in the Map / Party picture; the second screen draws the
+  book's pixels there and the party's arrow on top, as the game's screen has since 0.51.8 (it showed the small
+  picture enlarged, soft). Not run on two screens here.
+- **Treasures' pictures cycle their colours as the original's** (the engine's): PIC 130's crown sparkles and the
+  others that name a range.
+- **AD&D 1E Rules: Faerie Fire** (its line comes from the engine): an invisible creature outlined by Faerie Fire is
+  attacked without the -4. Original Games keeps it off.
+- **Champions' and Death Knights' gods' Bless** skips anyone an enemy stands next to, as Bless does.
+- **Developer Mode's Jump to Map lists the Dark Queen's maps.**
+- **Treasures' Quick Reference Card** (Steam and GOG) opens in the engine's reader (the app's own PDF viewer
+  always opened it).
+
 ## [0.58.2] - 2026-12-10
 
 Built on PM-GoldBoxGameEngine 0.71.3 and the CYD engine 0.274.3 (a name in the engine's code - its own tests had not

@@ -641,7 +641,7 @@ final class JournalView extends FrameLayout {
      * two bytes each, low first - then RGB): the part the "M" line names, light paper turned dark as the front end
      * turns it, the party's arrow drawn on its square.
      */
-    private static Bitmap mapPicture(String[] m) {
+    static Bitmap mapPicture(String[] m) {
         try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(m[1], "r")) {
             final int x = Integer.parseInt(m[2]), y = Integer.parseInt(m[3]), w = Integer.parseInt(m[4]),
                     h = Integer.parseInt(m[5]), sq = Integer.parseInt(m[7]), px = Integer.parseInt(m[8]),

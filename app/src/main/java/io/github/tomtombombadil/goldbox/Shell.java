@@ -208,6 +208,7 @@ final class Shell {
         try {
             final int mapRows = Integer.parseInt(f[1]), n = Integer.parseInt(f[2]), pitch = Integer.parseInt(f[3]);
             final boolean key = f.length > 5 && f[5].trim().equals("1");
+            secondClue(f);
             if (mapRows == content.mapRows && n == content.members && pitch == content.pitch && key == content.key) return;
             content.key = key;
             content.mapRows = Math.max(1, Math.min(CompLayout.SH, mapRows));
@@ -917,6 +918,49 @@ final class Shell {
         viewerOpened();
     }
 
+    // The cluebook's map sharp on the second screen (the comp line's fields 6 - 19: the cluebook picture's file, its part
+    // x y w h, turned dark, where in the 208-wide picture x y w h, the arrow's box x y w h): its own pixels drawn over the
+    // enlarged picture, the arrow on top - as the front end does on the game's screen (its view 4, PM 0.64.7)
+    private String clueKey = "";
+    private android.graphics.Bitmap clueBmp, clueArrow;
+    private final int[] clueAt = new int[8];
+
+    private void secondClue(String[] f) {
+        if (f.length < 20) {
+            clueKey = "";
+            clueBmp = null;
+            clueArrow = null;
+            return;
+        }
+        try {
+            for (int i = 0; i < 8; ++i) clueAt[i] = Integer.parseInt(f[12 + i].trim());
+        } catch (NumberFormatException e) {
+            clueKey = "";
+            clueBmp = null;
+            return;
+        }
+        final String key = f[6] + "|" + f[7] + "|" + f[8] + "|" + f[9] + "|" + f[10] + "|" + f[11];
+        if (!key.equals(clueKey)) {
+            clueKey = key;
+            clueBmp = JournalView.mapPicture(new String[] {"M", f[6], f[7], f[8], f[9], f[10], f[11], "0", "-1", "-1", "4"});
+        }
+        clueArrowFrom();
+    }
+
+    /** The arrow's own pixels (its green and its dark edge) out of the map's picture, the rest clear. */
+    private void clueArrowFrom() {
+        clueArrow = null;
+        final android.graphics.Bitmap p = picture[0];
+        final int x = clueAt[4], y = clueAt[5], w = clueAt[6], h = clueAt[7];
+        if (p == null || clueBmp == null || w <= 0 || h <= 0 || x < 0 || y < 0 || x + w > CompLayout.SW || y + h > CompLayout.SH)
+            return;
+        final int[] px = new int[w * h];
+        p.getPixels(px, 0, w, x, y, w, h);
+        for (int i = 0; i < px.length; ++i)
+            if (px[i] != 0xFF28FF28 && px[i] != 0xFF004000) px[i] = 0;
+        clueArrow = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888);
+    }
+
     /** The Map / Party pictures' pixels from the front end (a null `a`: none shown now). */
     void pictures(int[] a, int[] b) {
         if (a == null) {
@@ -930,6 +974,7 @@ final class Shell {
                 picture[i].setPixels(px, 0, CompLayout.SW, 0, 0, CompLayout.SW, CompLayout.SH);
             }
             pictures = true;
+            if (clueBmp != null) clueArrowFrom();
         }
         if (secondView != null) secondView.pics.invalidate();
     }
@@ -1235,6 +1280,21 @@ final class Shell {
                     pix.setFilterBitmap(at[i].width() < CompLayout.SW * 2);
                     final Rect src = new Rect(0, 0, CompLayout.SW, rowsOf(which[i]));
                     c.drawBitmap(b, src, at[i], pix);
+                    // (a cluebook map shown larger than it is drawn: the book's own pixels over it, the arrow on top)
+                    if (which[i] == 0 && clueBmp != null && at[i].width() > CompLayout.SW
+                            && clueAt[1] + clueAt[3] <= rowsOf(0)) {
+                        final float sx = at[i].width() / CompLayout.SW, sy = at[i].height() / rowsOf(0);
+                        final RectF d = new RectF(at[i].left + clueAt[0] * sx, at[i].top + clueAt[1] * sy,
+                                at[i].left + (clueAt[0] + clueAt[2]) * sx, at[i].top + (clueAt[1] + clueAt[3]) * sy);
+                        pix.setFilterBitmap(true);
+                        c.drawBitmap(clueBmp, null, d, pix);
+                        if (clueArrow != null) {
+                            pix.setFilterBitmap(false);
+                            final RectF ad = new RectF(at[i].left + clueAt[4] * sx, at[i].top + clueAt[5] * sy,
+                                    at[i].left + (clueAt[4] + clueAt[6]) * sx, at[i].top + (clueAt[5] + clueAt[7]) * sy);
+                            c.drawBitmap(clueArrow, null, ad, pix);
+                        }
+                    }
                 }
                 if (tap && which.length == 1) {
                     final Paint t = paint(GOLD);

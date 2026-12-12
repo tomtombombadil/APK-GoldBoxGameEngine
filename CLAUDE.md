@@ -821,6 +821,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   trainer"** - the engine's: a new Treasures magic-user was given Darkness's book (every spell of levels 1 - 3), so
   training had nothing to offer; Treasures' original has the player choose them (four for every three slots, at the
   save and at Modify's Keep). **Built** (0.58.1, PM 0.71.2, engine 0.274.2) - nothing of the app's own.
+- **Tom, 2026-12-11 (18:29)**: **GameBanshee's and the walkthroughs' maps: left alone** ("no, let's leave them alone" -
+  nothing from them in the marker table, not even as flags); **the battle map and the Map Markers work on his Thor's
+  two screens**; the handhelds' Character Editor gets the magic bonus (PM 0.72.0); the Dark Queen's markers and the
+  help text still his to do; F-Droid's resubmission from 2027-02-23 as planned.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

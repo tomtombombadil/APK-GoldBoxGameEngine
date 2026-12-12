@@ -3,8 +3,6 @@
 Tick off with the version that did it. Never ask Tom the same thing twice.
 
 ## Tom
-- [ ] **0.48.2 the battle map on the Thor's second screen**: tap a fighter (its card), tap again to close; pinch; drag
-      (Follow the Action); the second screen's + / -.
 - [ ] **0.48.0 the battle map** (phone and tablet): in a fight the hit points in the boxes; the strip's + / - (and
       Select + Up / Down on a controller); pinch; drag the field (Follow the Action appears - tap it); double-tap; tap a
       fighter for its card, tap again / elsewhere to close; a phone sideways with Party on a Tap: a tap off the fighters
@@ -30,10 +28,6 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **0.56.0's keys and markers** (Tom's 14:58 answers; the engine's TODO has the open list): at the next start each game
       is updated once; then the star in Curse (any map: every numbered entry there, none extra), a number in a 2 x 2
       room lighting the whole room.
-- [ ] **0.55.0's Map Markers on two screens** (never run on two screens here): the star on the Thor / RG DS / Retroid -
-      the map on the larger screen, the key on the other; a marker's tap scrolls the other screen's key, an entry's
-      tap lights the map; X on either closes both; a GOG Secret / Gateway book's page on the other screen.
-      Claude: the second screen's ordinary map is soft (not 0.51.8's sharp overlay) - look at `SecondView`.
 - [ ] **0.52.0's Map Markers view**: the star in a game with a cluebook - the map large, the legend beside it
       (upright: under it); pinch, drag and double-tap on the map; X / Back. On a tablet near 4:3 the map stops at two
       thirds. 0.53.0: GOG Secret / GOG Gateway - the cluebook's page beside the map, opened at the map's entries (try
@@ -191,3 +185,10 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
   GOG) made by tools/cluebook - each map's page, place and square size - the scan cutting each from the player's
   PDF; the Enhanced Map/Party Display drawing it with the party's arrow. Area names from the cluebooks.
 
+## Done
+- [x] 0.59.0: **the second screen's map sharp** - the comp line's cluebook fields (PM 0.72.1): `Shell.secondClue` reads
+      the cluebook picture's part once (JournalView.mapPicture) and SecondView draws it over the enlarged picture, the
+      arrow's own pixels on top. Built and linted here; not run on two screens (the emulator's second display runs out
+      of memory) - Tom's Thor / RG DS / Retroid show it.
+- [x] (Tom, 2026-12-11: "the battle map and the markers work fine on my Thor") 0.48.2's battle map on the Thor's second
+      screen and 0.55.0's Map Markers on two screens.
