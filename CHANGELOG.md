@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.4] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.5 and the CYD engine 0.275.5.
+
+- Secret of the Silver Blades' cluebook maps reviewed (both editions): six maps' grids corrected and the ten Mine
+  levels', so the party's arrow sits in the drawn square; every map's markers checked, the Mines' placed - letters
+  too (B, C, J, M, U): `JournalView.labelHas` matches a one-letter entry (the engine's 1000 + the capital).
+  Mine Level 10's key entries added; the Black Circle Headquarters named. The maps are remade at the first start.
+
 ## [0.59.3] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.4 (was 0.72.3) and the CYD engine 0.275.4 (was 0.275.3). Tom, 2026-12-12: in

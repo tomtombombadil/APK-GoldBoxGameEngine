@@ -506,10 +506,18 @@ final class JournalView extends FrameLayout {
     private static final java.util.regex.Pattern RANGE = java.util.regex.Pattern.compile("^\\s*(\\d+)\\s*-\\s*(\\d+)\\s*$"),
             LEAD = java.util.regex.Pattern.compile("^\\s*(\\d+)");
 
-    /** Whether a key entry's label - "7", "14,15", "1-6", "49a" - is for that number. */
+    /**
+     * Whether a key entry's label - "7", "14,15", "1-6", "49a", or a letter alone ("B": the engine's mark 1000 + its
+     * capital - Secret's Mines' B, C, J, M, U) - is for that number.
+     */
     static boolean labelHas(String label, int n) {
         if (label == null) return false;
         for (String part : label.split(",")) {
+            final String t = part.trim();
+            if (t.length() == 1 && Character.isLetter(t.charAt(0))) {
+                if (n == 1000 + Character.toUpperCase(t.charAt(0))) return true;
+                continue;
+            }
             final java.util.regex.Matcher r = RANGE.matcher(part);
             if (r.matches()) {
                 if (n >= Integer.parseInt(r.group(1)) && n <= Integer.parseInt(r.group(2))) return true;

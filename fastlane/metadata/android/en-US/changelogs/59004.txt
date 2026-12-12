@@ -1,0 +1,1 @@
+Secret of the Silver Blades' cluebook maps checked one by one: the party's arrow now sits in the right square on every map, including all ten Mine levels. The Mines' markers are added, letters included (bags, fumes, diggings, the lift, umber hulks), and Mine Level 10's notes. The maps are remade once when the app starts.
