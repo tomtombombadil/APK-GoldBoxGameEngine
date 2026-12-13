@@ -825,6 +825,11 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   nothing from them in the marker table, not even as flags); **the battle map and the Map Markers work on his Thor's
   two screens**; the handhelds' Character Editor gets the magic bonus (PM 0.72.0); the Dark Queen's markers and the
   help text still his to do; F-Droid's resubmission from 2027-02-23 as planned.
+- **Tom, 2026-12-12 (20:09) - Secret's Character Editor**: Most Hit Points to the rulebook's figure (each class's
+  dice at their highest with its Constitution bonus, added, divided once by the classes - his F6 / M7 / T7 with 18
+  Constitution: 60; the engine's `hp_rule_most`); **the 18/xx + lit while the xx can rise** (the engine's `can_up` /
+  `can_down`, channel 6's "f" 10th field); **− / + held repeat** (every stepper - `EditorView.hold`); a Ring of
+  Protection's bonus editable; **the spell lists with a heading a level**. Built 0.59.5 (PM 0.72.6, engine 0.275.6).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

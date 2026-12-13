@@ -1,0 +1,1 @@
+Character Editor: hold − or + to keep changing a number. The Strength + now works for 18/xx. Most Hit Points goes as high as the rules allow for multi-class characters (an 18-Constitution Fighter / Magic-User / Thief was held too low). Rings and cloaks of protection can have their magic bonus changed. Spells are listed under a heading for each level.

@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.5] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.6 and the CYD engine 0.275.6. Tom's notes on Secret's Character Editor.
+
+- The editor's − / + **repeat while held** (`EditorView.hold`: a step at once, then every 120 ms after 400 ms, 60 ms
+  after 1.5 s, five steps a tick after 4 s; stopped by the finger's lift in `dispatchTouchEvent` - the page is made
+  again after each step, so the pressed button goes) - the stats and the items' Quantity / Magic Bonus / Charges.
+- **+ / − lit by the engine's say** (the "f" line's 10th field: 1 down, 2 up) - Strength 18/xx's + while the xx can rise.
+- **Spells: a heading a level** ("Level 3"; the class too when a list mixes classes), in both lists.
+- From the engine: Most Hit Points to the rulebook's figure (an 18-Constitution F6 / M7 / T7: 60, was 55); rings and
+  cloaks of protection's magic bonus editable.
+
 ## [0.59.4] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.5 and the CYD engine 0.275.5.

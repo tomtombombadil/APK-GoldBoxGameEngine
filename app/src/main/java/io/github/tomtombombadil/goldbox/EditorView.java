@@ -65,6 +65,9 @@ final class EditorView extends FrameLayout {
         long value, lo, hi;
         boolean choice, big;
         String[] words = new String[0];
+        int steps = -1;             // (1 down, 2 up - the engine's own say, Strength's 18/xx; -1: an older front end)
+        boolean canDown() { return steps >= 0 ? (steps & 1) != 0 : value > lo; }
+        boolean canUp() { return steps >= 0 ? (steps & 2) != 0 : value < hi; }
     }
 
     /** An item carried (play::EditItem). */
@@ -87,6 +90,9 @@ final class EditorView extends FrameLayout {
     private final List<Field> fields = new ArrayList<>();
     private final List<Item> items = new ArrayList<>();
     private final List<String> plain = new ArrayList<>();         // (Add Item's, Spells' to learn, Effects' names)
+    // (Spells: the heading over each - "Level 3" where a level starts, "" otherwise; Tom, 2026-12-12: "insert headers for
+    // each level")
+    private final List<String> plainHead = new ArrayList<>(), bookHead = new ArrayList<>();
     private final List<String> book = new ArrayList<>();          // (Spells: the spell book as it is)
     private String rowsWere = "", shapeWas = "";
     private int itemOpen = -1;                  // (the item card opened by a tap)
@@ -137,6 +143,61 @@ final class EditorView extends FrameLayout {
             return;
         }
         send(CLOSE, 0, null);
+    }
+
+    // ---- A − / + held down repeats (Tom, 2026-12-12: "you should be able to hold a plus or minus button to get a
+    // continuously increasing number until you release it"): a step at once, then after 400 ms a step every 120 ms,
+    // quicker the longer it's held (60 ms after 1.5 s, five steps a tick after 4 s). The page is made again after
+    // each step - the button pressed goes and Android cancels its touch - so the repeat is the editor's, stopped by
+    // the finger's own lift (dispatchTouchEvent) or the editor going away.
+    private final android.os.Handler holdH = new android.os.Handler(android.os.Looper.getMainLooper());
+    private int holdOp, holdArg;
+    private String holdText;
+    private long holdSince;
+    private boolean holding;
+    private final Runnable holdTick = new Runnable() {
+        @Override public void run() {
+            if (!holding) return;
+            final long held = android.os.SystemClock.uptimeMillis() - holdSince;
+            final int n = held > 4000 ? 5 : 1;
+            for (int i = 0; i < n; ++i) send(holdOp, holdArg, holdText);
+            holdH.postDelayed(this, held > 1500 ? 60 : 120);
+        }
+    };
+
+    private void hold(TextView b, int op, int arg, String text) {
+        // (a click - accessibility's, a controller's A - one step)
+        b.setOnClickListener(v -> { tap(v); send(op, arg, text); });
+        b.setOnTouchListener((v, e) -> {
+            if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+                tap(v);
+                stopHold();
+                holdOp = op;
+                holdArg = arg;
+                holdText = text;
+                holdSince = android.os.SystemClock.uptimeMillis();
+                holding = true;
+                send(op, arg, text);
+                holdH.postDelayed(holdTick, 400);
+            }
+            return true;
+        });
+    }
+
+    private void stopHold() {
+        holding = false;
+        holdH.removeCallbacks(holdTick);
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        final int a = e.getActionMasked();
+        if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL) stopHold();
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        stopHold();
+        super.onDetachedFromWindow();
     }
 
     private static void send(int op, int arg, String text) {
@@ -194,6 +255,8 @@ final class EditorView extends FrameLayout {
         fields.clear();
         items.clear();
         plain.clear();
+        plainHead.clear();
+        bookHead.clear();
         book.clear();
         for (int i = 1; i < lines.length; ++i) {
             final String[] f = lines[i].split("\t", -1);
@@ -229,6 +292,7 @@ final class EditorView extends FrameLayout {
                     x.choice = f.length > 6 && f[6].equals("1");
                     x.big = f.length > 7 && f[7].equals("1");
                     if (f.length > 8 && !f[8].isEmpty()) x.words = f[8].split("\u001f", -1);
+                    if (f.length > 9) x.steps = num(f[9], -1);
                     fields.add(x);
                     rows.append(lines[i]).append('\n');
                     break;
@@ -253,10 +317,12 @@ final class EditorView extends FrameLayout {
                 case "s":
                 case "e":
                     plain.add(f.length > 1 ? f[1] : "");
+                    plainHead.add(f[0].equals("s") && f.length > 2 ? f[2] : "");
                     rows.append(lines[i]).append('\n');
                     break;
                 case "b":
                     book.add(f.length > 1 ? f[1] : "");
+                    bookHead.add(f.length > 2 ? f[2] : "");
                     rows.append(lines[i]).append('\n');
                     break;
                 default: break;
@@ -604,15 +670,15 @@ final class EditorView extends FrameLayout {
                 });
                 r.addView(v, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, px(36)));
             } else {
-                final TextView less = round("−", f.value > f.lo);
+                final TextView less = round("−", f.canDown());
                 less.setContentDescription("Less");
-                less.setOnClickListener(x -> { tap(x); send(STEP, k, "-1"); });
+                hold(less, STEP, k, "-1");
                 final TextView v = value(f.shown);
                 v.setMinWidth(px(88));
                 v.setOnClickListener(x -> { tap(x); send(TYPE, k, null); });
-                final TextView more = round("+", f.value < f.hi);
+                final TextView more = round("+", f.canUp());
                 more.setContentDescription("More");
-                more.setOnClickListener(x -> { tap(x); send(STEP, k, "1"); });
+                hold(more, STEP, k, "1");
                 r.addView(less, new LinearLayout.LayoutParams(px(36), px(36)));
                 r.addView(v, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, px(36)));
                 r.addView(more, new LinearLayout.LayoutParams(px(36), px(36)));
@@ -769,7 +835,7 @@ final class EditorView extends FrameLayout {
         r.addView(t);
         final TextView less = round("−", canLess);
         less.setContentDescription(name + " down");
-        less.setOnClickListener(v -> { tap(v); send(ITEM, lessArg, null); });
+        hold(less, ITEM, lessArg, null);
         if (ringLess) ring(less, true);
         final TextView c = Screens.text(act, 15, CREAM, true);
         c.setText(value);
@@ -777,7 +843,7 @@ final class EditorView extends FrameLayout {
         c.setMinWidth(px(44));
         final TextView more = round("+", canMore);
         more.setContentDescription(name + " up");
-        more.setOnClickListener(v -> { tap(v); send(ITEM, moreArg, null); });
+        hold(more, ITEM, moreArg, null);
         if (ringMore) ring(more, true);
         r.addView(less, new LinearLayout.LayoutParams(px(36), px(36)));
         r.addView(c);
@@ -801,6 +867,7 @@ final class EditorView extends FrameLayout {
             col.addView(panel);
             for (int i = 0; i < plain.size(); ++i) {
                 final int k = i;
+                if (i < plainHead.size() && !plainHead.get(i).isEmpty()) panel.addView(levelHead(plainHead.get(i)));
                 final View r = nameRow(plain.get(i), "Learn", ctl && row == i, v -> { tap(v); send(LEARN, k, null); });
                 panel.addView(r, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(52)));
                 if (ctl && row == i) chosen = r;
@@ -814,7 +881,9 @@ final class EditorView extends FrameLayout {
             panel.setOrientation(LinearLayout.VERTICAL);
             panel.setBackground(Screens.round(SURFACE, 12 * dp));
             col.addView(panel);
-            for (String b : book) {
+            for (int i = 0; i < book.size(); ++i) {
+                final String b = book.get(i);
+                if (i < bookHead.size() && !bookHead.get(i).isEmpty()) panel.addView(levelHead(bookHead.get(i)));
                 final TextView n = Screens.text(act, 15, CREAM, false);
                 n.setText(b);
                 n.setGravity(Gravity.CENTER_VERTICAL);
@@ -824,6 +893,15 @@ final class EditorView extends FrameLayout {
             }
         }
         return chosen;
+    }
+
+    /** A spell level's heading inside a list's panel ("Level 3"). */
+    private TextView levelHead(String s) {
+        final TextView t = Screens.text(act, 13, GOLD, true);
+        t.setText(s);
+        t.setPadding(px(14), px(10), px(14), px(4));
+        t.setBackground(new Underline(RULE, Math.max(1, px(1))));
+        return t;
     }
 
     private TextView heading(String s) {
