@@ -3,6 +3,13 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.7] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.9 and the CYD engine 0.275.8 - nothing of the app's own. The cluebook map's arrow
+in Secret's big areas (the Crevasses, the Ruins of Old Verdigris, the Mines) faces as the book's map does - their blocks
+are laid turned and the arrow had taken the game's facing in the block (Tom: out of sync, then right again). PM 0.72.8's
+zoom for the handhelds' Map Markers view is in the pin too (not shown by the app).
+
 ## [0.59.6] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.7 and the CYD engine 0.275.7 - nothing of the app's own. The Character Editor:

@@ -1,0 +1,1 @@
+Secret of the Silver Blades: in the Ruins of Old Verdigris, the Crevasses and the Mines, the party's arrow on the cluebook map now always points the way the party is facing (it could point the wrong way in parts of those areas).

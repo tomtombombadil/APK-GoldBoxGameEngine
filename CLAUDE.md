@@ -833,6 +833,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **20:51 - 20:53**: Demeltina's + still lit at 18/50 (her in-use Strength apart from her own - a step had counted
   any byte changed); **Most Hit Points the rulebook's figure alone** (Florentz, Cleric 8, CON 18: 80 - Secret's two
   dice at 1st level had given 90; two dice for rangers / monks only). Built 0.59.6 (PM 0.72.7, engine 0.275.7).
+  **22:20 - the Ruins' arrow out of sync with his facing, then right again**: Secret's big areas are blocks laid
+  turned in the book's world - the arrow takes the engine's `play::map_dir()` (the block's turn learnt at each step).
+  Built 0.59.7 (PM 0.72.9, engine 0.275.8).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
