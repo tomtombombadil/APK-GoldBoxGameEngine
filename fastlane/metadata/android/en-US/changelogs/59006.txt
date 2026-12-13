@@ -1,0 +1,1 @@
+Character Editor: the Strength + no longer lights up when a character is already at their highest 18/xx. Most Hit Points now follows the rulebook for every class (an 8th-level cleric with 18 Constitution tops out at 80).

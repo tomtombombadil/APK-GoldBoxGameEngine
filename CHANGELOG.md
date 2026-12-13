@@ -3,6 +3,12 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.59.6] - 2026-12-12
+
+Built on PM-GoldBoxGameEngine 0.72.7 and the CYD engine 0.275.7 - nothing of the app's own. The Character Editor:
+Strength's + dark at a member's top even when their in-use Strength differs from their own (Demeltina at 18/50);
+Most Hit Points the rulebook's figure alone (an 18-Constitution 8th-level cleric: 80, was 90).
+
 ## [0.59.5] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.6 and the CYD engine 0.275.6. Tom's notes on Secret's Character Editor.
