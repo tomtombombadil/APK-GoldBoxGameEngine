@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.60.0] - 2026-12-14
+
+Built on PM-GoldBoxGameEngine 0.73.0 and the CYD engine 0.276.0 - nothing of the app's own. Tom, 2026-12-14: a Game
+Fix for each Pool of Radiance mistake the engine had copied (from the poolrad-decomp audit): Magic Resistance,
+Mirror Image Blows, Giants vs Dwarves, Gnomes, Training's Experience, Haste / Slow on the Sheet, Selling a Stack,
+Random Treasure, Extra Healing's Name, Bracers AC 2, Script Dice, Script Damage Flags; Race Adjustments covers Pool
+of Radiance too. They come through the front end's Game Fixes page; settings.cfg keeps the fixes past 64 in
+`fixes_off2`.
+
 ## [0.59.7] - 2026-12-12
 
 Built on PM-GoldBoxGameEngine 0.72.9 and the CYD engine 0.275.8 - nothing of the app's own. The cluebook map's arrow

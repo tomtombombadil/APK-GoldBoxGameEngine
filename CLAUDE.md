@@ -836,6 +836,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **22:20 - the Ruins' arrow out of sync with his facing, then right again**: Secret's big areas are blocks laid
   turned in the book's world - the arrow takes the engine's `play::map_dir()` (the block's turn learnt at each step).
   Built 0.59.7 (PM 0.72.9, engine 0.275.8).
+- **Tom, 2026-12-14 - PoolRad set against poolrad-decomp** (github.com/episcopus/poolrad-decomp: a reference only, its
+  decompiled program SSI's - never copied into any repo): a Game Fix for each mistake the engine had copied; the twelve
+  it already did right get no switch ("let's not write code to break things we already deliberately fixed"); the
+  treasure quirks one switch. Built 0.60.0 (PM 0.73.0, engine 0.276.0) - nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
