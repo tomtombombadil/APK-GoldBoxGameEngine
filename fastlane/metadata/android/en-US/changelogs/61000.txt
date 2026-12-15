@@ -1,0 +1,1 @@
+Monsters with their own magic resistance now resist damage spells like Fireball too, as in the original games. The Dark Queen's mirror images now absorb weapon blows. New Game Fix "Mirror Image's Count" (Curse, Champions, Death Knights): each blow costs one image - in the originals three images lasted 42 blows. The Script Dice fix now covers The Dark Queen too.

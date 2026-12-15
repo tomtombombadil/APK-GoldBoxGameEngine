@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.61.0] - 2026-12-15
+
+Built on PM-GoldBoxGameEngine 0.74.0 and the CYD engine 0.278.0 - nothing of the app's own. Tom, 2026-12-15: magic
+resistance tested every way, then the rest of the open items: a creature's own magic resistance (Secret, Pools of
+Darkness, Treasures, the Krynn games) now stops damage spells too, as their originals do; the Dark Queen's Mirror Image
+takes weapon blows; new Game Fix Mirror Image's Count (Curse, Champions, Death Knights); Script Dice covers the Dark
+Queen; Training's Experience read in every original (no change).
+
 ## [0.60.1] - 2026-12-15
 
 Built on PM-GoldBoxGameEngine 0.73.1 and the CYD engine 0.277.0 - nothing of the app's own. Tom, 2026-12-15: each new
