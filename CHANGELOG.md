@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.60.1] - 2026-12-15
+
+Built on PM-GoldBoxGameEngine 0.73.1 and the CYD engine 0.277.0 - nothing of the app's own. Tom, 2026-12-15: each new
+Game Fix's effect checked in the games and every game read for the same mistakes: Race Adjustments for Curse, Gateway
+and Secret too; Magic Resistance as their programs in Darkness, Treasures and the Dark Queen; Mirror Image taking blows
+in Champions and Death Knights, the Mirror Image Blows fix covering Curse; the sheet's Haste / Slow right in every game
+but PoolRad, Curse and Gateway (their switch); Selling a Stack for Champions too.
+
 ## [0.60.0] - 2026-12-14
 
 Built on PM-GoldBoxGameEngine 0.73.0 and the CYD engine 0.276.0 - nothing of the app's own. Tom, 2026-12-14: a Game

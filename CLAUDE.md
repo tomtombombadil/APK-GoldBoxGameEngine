@@ -839,7 +839,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
 - **Tom, 2026-12-14 - PoolRad set against poolrad-decomp** (github.com/episcopus/poolrad-decomp: a reference only, its
   decompiled program SSI's - never copied into any repo): a Game Fix for each mistake the engine had copied; the twelve
   it already did right get no switch ("let's not write code to break things we already deliberately fixed"); the
-  treasure quirks one switch. Built 0.60.0 (PM 0.73.0, engine 0.276.0) - nothing of the app's own.
+  treasure quirks one switch. Built 0.60.0 (PM 0.73.0, engine 0.276.0) - nothing of the app's own. **Tom, 2026-12-15:
+  each fix's effect seen in the games and every game read for the same mistake** (the engine's CLAUDE.md rules) - built
+  0.60.1 (PM 0.73.1, engine 0.277.0).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
