@@ -1,0 +1,1 @@
+Magic resistance is now rolled for each target of a spell, against every spell's damage. A monster with magic resistance can now resist the damage from your Fire Shield. New Game Fix "Area Spells Hit Images": an area spell like Fireball destroys all of a target's mirror images and still harms it.

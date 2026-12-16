@@ -3,6 +3,12 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.63.0] - 2026-12-16
+
+Built on PM-GoldBoxGameEngine 0.76.0 and the CYD engine 0.280.0 - nothing of the app's own. Magic resistance rolled
+per target against every spell's damage; Fire Shield's damage resisted by an attacker's magic resistance; new Game Fix
+Area Spells Hit Images.
+
 ## [0.62.0] - 2026-12-16
 
 Built on PM-GoldBoxGameEngine 0.75.0 and the CYD engine 0.279.0 - nothing of the app's own. New Game Fix Resist

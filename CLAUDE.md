@@ -844,7 +844,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   0.60.1 (PM 0.73.1, engine 0.277.0). **12:33: magic resistance tested every way, then the rest of the open items** - built 0.61.0
   (PM 0.74.0, engine 0.278.0): a creature's own resistance stops damage spells too, the Dark Queen's images take blows,
   Game Fix Mirror Image's Count, Script Dice for the Queen - nothing of the app's own. **2026-12-16 "Continue"**: built 0.62.0 (PM 0.75.0,
-  engine 0.279.0) - Game Fix Resist Confusion/Cloudkill; the rest decoded and left to Tom (the engine's TODO).
+  engine 0.279.0) - Game Fix Resist Confusion/Cloudkill; the rest decoded and left to Tom (the engine's TODO). **13:36 - 13:46, Tom's
+  answers**: magic resistance rolled for each target on its own (never the originals' carried byte); Fire Shield's
+  damage resisted at the caster's level; an area spell takes every mirror image (Game Fix Area Spells Hit Images);
+  item powers use up images - built 0.63.0 (PM 0.76.0, engine 0.280.0), nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
