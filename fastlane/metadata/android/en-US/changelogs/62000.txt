@@ -1,0 +1,1 @@
+New Game Fix "Resist Confusion/Cloudkill" (Secret of the Silver Blades, Pools of Darkness, Treasures of the Savage Frontier and the Krynn games): monsters with their own magic resistance can now resist Confusion and Cloudkill like other spells. The original games let both spells through.

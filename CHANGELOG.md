@@ -3,6 +3,11 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.62.0] - 2026-12-16
+
+Built on PM-GoldBoxGameEngine 0.75.0 and the CYD engine 0.279.0 - nothing of the app's own. New Game Fix Resist
+Confusion/Cloudkill (Secret, Pools of Darkness, Treasures, the Krynn games).
+
 ## [0.61.0] - 2026-12-15
 
 Built on PM-GoldBoxGameEngine 0.74.0 and the CYD engine 0.278.0 - nothing of the app's own. Tom, 2026-12-15: magic
