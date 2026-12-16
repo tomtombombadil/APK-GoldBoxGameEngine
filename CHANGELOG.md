@@ -3,6 +3,12 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.63.1] - 2026-12-16
+
+Built on PM-GoldBoxGameEngine 0.76.1 and the CYD engine 0.280.1 - nothing of the app's own. A player's report
+(Pool of Radiance, Android): the lizard men's keep's no-magic no longer follows the party to other areas; the mummy's
+rot shows on the Map / Party panel as Diseased.
+
 ## [0.63.0] - 2026-12-16
 
 Built on PM-GoldBoxGameEngine 0.76.0 and the CYD engine 0.280.0 - nothing of the app's own. Magic resistance rolled

@@ -1,0 +1,1 @@
+Pool of Radiance: leaving the lizard men's keep no longer stops your party from casting spells and using items everywhere else. A character with mummy rot now shows as Diseased on the Map / Party panel, instead of looking fine until they suddenly die.

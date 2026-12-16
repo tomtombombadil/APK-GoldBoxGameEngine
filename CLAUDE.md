@@ -847,7 +847,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   engine 0.279.0) - Game Fix Resist Confusion/Cloudkill; the rest decoded and left to Tom (the engine's TODO). **13:36 - 13:46, Tom's
   answers**: magic resistance rolled for each target on its own (never the originals' carried byte); Fire Shield's
   damage resisted at the caster's level; an area spell takes every mirror image (Game Fix Area Spells Hit Images);
-  item powers use up images - built 0.63.0 (PM 0.76.0, engine 0.280.0), nothing of the app's own.
+  item powers use up images - built 0.63.0 (PM 0.76.0, engine 0.280.0), nothing of the app's own. **14:53: "Pick up the
+  engine changes from the PortMaster repo"** - built 0.63.1 (PM 0.76.1, engine 0.280.1: the keep's no-magic cleared
+  as each area starts, mummy rot shown as Diseased), nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
