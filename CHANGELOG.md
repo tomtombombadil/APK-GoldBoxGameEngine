@@ -3,6 +3,12 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.63.2] - 2026-12-21
+
+Built on PM-GoldBoxGameEngine 0.76.2 and the CYD engine 0.280.2 - nothing of the app's own. A player's Send Logs
+(Champions of Krynn, a handheld): Champions' 34 story experience awards, which the engine had passed over, are given
+as in the original.
+
 ## [0.63.1] - 2026-12-16
 
 Built on PM-GoldBoxGameEngine 0.76.1 and the CYD engine 0.280.1 - nothing of the app's own. A player's report

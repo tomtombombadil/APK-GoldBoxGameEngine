@@ -1,0 +1,1 @@
+Champions of Krynn: the game's story experience awards are given again. The engine had been skipping all of them (34, from 300 to 30,000 points each), so parties fell behind. Now "Congratulations the party gains experience!" shows and the points are shared out as in the original. Awards missed in a game saved before this version stay missed.
