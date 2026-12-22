@@ -865,6 +865,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   Voice Wood and the rest were in the book, their keys under them; the engine's search had scored them low and they were
   written off unlooked. Built 0.66.0 (PM 0.79.0, engine 0.283.0): Death Knights' six, Pools' Huts, Way House and
   Moander's Heart. **Never call a map or key missing from a book without looking at its page; say "not placed yet".**
+  **"Go ahead. Continue."** (13:33): the rest of the list - built 0.67.0 (PM 0.80.0, engine 0.284.0): the Cave of the Beholder,
+  Descent, Sorcerer's Island Level 1, keys for Hulderfolk Wood / the Abyss / Gateway's Final Combat; nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

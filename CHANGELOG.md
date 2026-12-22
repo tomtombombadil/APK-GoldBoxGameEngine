@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.67.0] - 2026-12-22
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 - nothing of the app's own. The rest of the cluebook
+key sections that had no map, each looked at on its page: Pools of Darkness's Cave of the Beholder (six drawings, each
+where it lies in the game's map) and Descent to the Depths; Pool of Radiance's Sorcerer's Island Level 1; keys with no
+grid map in the book shown by the star (the Dark Queen's Hulderfolk Wood and the Abyss, Gateway's Final Combat);
+Secret's Temple of Tyr key no longer listed twice. Not placed yet: Pools' Web Dimension and Moander minis, Dark Phlan,
+Hulderfolk Wood's picture.
+
 ## [0.66.0] - 2026-12-22
 
 Built on PM-GoldBoxGameEngine 0.79.0 and the CYD engine 0.283.0 - nothing of the app's own. Tom: "Why do you seem to
