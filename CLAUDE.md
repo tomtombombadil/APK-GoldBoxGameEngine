@@ -856,7 +856,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   folder were reported as the player's).
   **21:28 - "Prune the stale entries. Then get to work completing all those map functions"** (21:29: "continue on and
   complete as many of them as you can. Don't wait for me"): built 0.64.0 (PM 0.77.0, engine 0.281.1) - the Flying
-  Citadel's tower levels, Manshoon's 17 - 20; nothing of the app's own.
+  Citadel's tower levels, Manshoon's 17 - 20; nothing of the app's own. **Then, "Don't wait for me"**: built 0.65.0 (PM 0.78.0, engine 0.282.0) - stairs drawn as rungs on the
+  drawn map (the front end's), the Citadel's ground stairs found, the Queen's Tower of Flame Level 0; nothing of the app's own.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

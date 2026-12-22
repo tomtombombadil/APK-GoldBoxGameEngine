@@ -3,6 +3,14 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.65.0] - 2026-12-21
+
+Built on PM-GoldBoxGameEngine 0.78.0 and the CYD engine 0.282.0 - nothing of the app's own (the drawn map is the front
+end's picture). Tom: "continue on and complete as many of them as you can": stairs drawn on the drawn map (the wall
+opened, a ladder's rungs; a chevron for up / down where the squares are large enough - Tom's "option A's rungs"); the
+Flying Citadel's ground stairs found (they had been drawn as one-way doors); the Dark Queen's Tower of Flame Level 0
+its own map before the Abyss. The cluebook maps made again once at the next start.
+
 ## [0.64.0] - 2026-12-21
 
 Built on PM-GoldBoxGameEngine 0.77.0 and the CYD engine 0.281.1 - nothing of the app's own. Tom: "complete all those
