@@ -1,0 +1,1 @@
+Fixed: on slower devices the Processing Game Files page could stop updating and look frozen while the scan carried on in the background. The page now keeps up with the scan, and scanning should be quicker on those devices.

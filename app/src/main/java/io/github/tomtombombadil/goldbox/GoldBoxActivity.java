@@ -282,8 +282,26 @@ public class GoldBoxActivity extends SDLActivity {
 
     /** The front end: what one of its own screens shows (Shell.text's channels; its game thread). */
     public void onShellText(int channel, byte[] text) {
+        if (channel == 3) {
+            // The scan's page (Tom, 2026-12-22, Tab S2: the page stood at "Curse, map 6 of 14" while the scan went on
+            // to the Dark Queen's 10th map): the front end sends the whole page with each counter, up to 20 a second;
+            // each was queued and drawn in turn, so a slow device fell minutes behind (and held every copy). Only the
+            // newest page is drawn: one waits on the UI thread at most, taking the latest text when it runs.
+            scanText.set(text);
+            if (scanPosted.compareAndSet(false, true))
+                runOnUiThread(() -> {
+                    scanPosted.set(false);
+                    final byte[] t = scanText.getAndSet(null);
+                    if (t != null && shell != null) shell.text(3, t);
+                });
+            return;
+        }
         runOnUiThread(() -> { if (shell != null) shell.text(channel, text); });
     }
+
+    private final java.util.concurrent.atomic.AtomicReference<byte[]> scanText =
+            new java.util.concurrent.atomic.AtomicReference<>();
+    private final java.util.concurrent.atomic.AtomicBoolean scanPosted = new java.util.concurrent.atomic.AtomicBoolean();
 
     /**
      * The scan's step for the game chooser (its game thread, while the scan's page is up): the

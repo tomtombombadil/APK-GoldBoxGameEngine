@@ -275,7 +275,15 @@ final class Screens {
             // (the lines as the scan wrote them: each game's one heading gold - "Found <game>" / "Updating <game>"
             // (Tom, 2026-12-06: one gold line at the beginning of each game's section) - what is made for it under
             // it, indented)
-            final int have = list.getChildCount();
+            // (only the log's own lines are reused: a page left from an earlier scan's summary - its gold rule, Your
+            // Games - is cleared from the first of those on)
+            int have = list.getChildCount();
+            for (int k = 0; k < have; ++k)
+                if (!(list.getChildAt(k) instanceof TextView) || list.getChildAt(k).getTag() == null) {
+                    list.removeViews(k, have - k);
+                    have = k;
+                    break;
+                }
             for (int i = 1; i < logEnd; ++i) {
                 final String l = lines[i];
                 int indent = 0;
@@ -284,10 +292,14 @@ final class Screens {
                 TextView t;
                 if (i - 1 < have) {
                     t = (TextView) list.getChildAt(i - 1);
+                    // (a line already shown as it is: left alone - only the counter's line changes; every line set
+                    // again on each update cost the whole list's layout, the Tab S2 fell minutes behind: 2026-12-22)
+                    if (l.equals(t.getTag())) continue;
                 } else {
                     t = text(c, 14, CREAM, false);
                     list.addView(t);
                 }
+                t.setTag(l);
                 t.setText(l.trim());
                 t.setTextColor(found ? GOLD : indent >= 4 ? MUTED : CREAM);
                 t.setTypeface(Typeface.create(found ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));

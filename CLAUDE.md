@@ -858,6 +858,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   complete as many of them as you can. Don't wait for me"): built 0.64.0 (PM 0.77.0, engine 0.281.1) - the Flying
   Citadel's tower levels, Manshoon's 17 - 20; nothing of the app's own. **Then, "Don't wait for me"**: built 0.65.0 (PM 0.78.0, engine 0.282.0) - stairs drawn as rungs on the
   drawn map (the front end's), the Citadel's ground stairs found, the Queen's Tower of Flame Level 0; nothing of the app's own.
+  **2026-12-22, Tom's Tab S2: 0.65.0's scan page stood still at Curse's map 6 while the scan ran on** (the UI thread
+  drew every queued copy of the whole page) - 0.65.1: only the newest scan page is drawn, unchanged lines left alone.
+  **A channel's text that comes many times a second is drawn as its latest only, never queued copy by copy.**
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

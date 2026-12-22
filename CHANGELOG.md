@@ -3,6 +3,20 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.65.1] - 2026-12-22
+
+Built on PM-GoldBoxGameEngine 0.78.0 and the CYD engine 0.282.0 (unchanged). Tom's two reports from his Tab S2
+(0.65.0's update scan): the scan's page stood at "Curse of the Azure Bonds, map 6 of 14" as if frozen, while the scan
+itself went on through every game - its log reached the Dark Queen's 10th map before the tablet was restarted (so the
+next start had only the Dark Queen left to do - right). The cause, the app's: the front end sends the whole page with
+each counter (up to 20 a second); `onShellText` queued every one and `ScanView.update` set every line of the page
+again each time - the list laid out whole each time, so a slow device fell further and further behind, holding every
+queued copy (the tablet had 62 MB free). Now only the newest page waits on the UI thread (`GoldBoxActivity`: the scan's
+text kept in one place, one post at most), and a line already shown as it is is left alone (`ScanView`: each line's
+text kept as its tag). The UI thread's share of the processor no longer slows the scan. Also: a page left from an
+earlier scan's summary (its gold rule and Your Games) is cleared before a new scan's lines reuse the list.
+Not seen on a device or the emulator - built and linted only.
+
 ## [0.65.0] - 2026-12-21
 
 Built on PM-GoldBoxGameEngine 0.78.0 and the CYD engine 0.282.0 - nothing of the app's own (the drawn map is the front
