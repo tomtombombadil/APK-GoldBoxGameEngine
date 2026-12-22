@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.66.0] - 2026-12-22
+
+Built on PM-GoldBoxGameEngine 0.79.0 and the CYD engine 0.283.0 - nothing of the app's own. Tom: "Why do you seem to
+think there are map keys without maps? ... The Death Knights Graveyard map is on page 27, the map key for it starts
+right below the map" - the maps were in the book; the engine's search had missed them. Death Knights: the Graveyard,
+Voice Wood, Dulcimer, the Shipwreck, Father of Trees and the Cursed Village; Pools of Darkness: the Small Set of Huts,
+the Way House and Moander's Heart - each with its key and markers. The cluebook maps are made again once at the next
+start. The rest still to do: the engine's docs/TODO.md.
+
 ## [0.65.1] - 2026-12-22
 
 Built on PM-GoldBoxGameEngine 0.78.0 and the CYD engine 0.282.0 (unchanged). Tom's two reports from his Tab S2

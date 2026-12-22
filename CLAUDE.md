@@ -861,6 +861,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **2026-12-22, Tom's Tab S2: 0.65.0's scan page stood still at Curse's map 6 while the scan ran on** (the UI thread
   drew every queued copy of the whole page) - 0.65.1: only the newest scan page is drawn, unchanged lines left alone.
   **A channel's text that comes many times a second is drawn as its latest only, never queued copy by copy.**
+  **2026-12-22 (11:41), Tom: "Why do you seem to think there are map keys without maps?"** - Death Knights' Graveyard,
+  Voice Wood and the rest were in the book, their keys under them; the engine's search had scored them low and they were
+  written off unlooked. Built 0.66.0 (PM 0.79.0, engine 0.283.0): Death Knights' six, Pools' Huts, Way House and
+  Moander's Heart. **Never call a map or key missing from a book without looking at its page; say "not placed yet".**
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
