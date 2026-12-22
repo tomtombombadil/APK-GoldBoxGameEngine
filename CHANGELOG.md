@@ -3,6 +3,13 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.64.0] - 2026-12-21
+
+Built on PM-GoldBoxGameEngine 0.77.0 and the CYD engine 0.281.1 - nothing of the app's own. Tom: "complete all those
+map functions": the Flying Citadel's seventeen tower levels each their own map (the level's drawing, marker and key in
+the Map / Party display and Map Markers), Manshoon's Tower's markers 17 - 20; the cluebook maps made again once at the
+next start.
+
 ## [0.63.2] - 2026-12-21
 
 Built on PM-GoldBoxGameEngine 0.76.2 and the CYD engine 0.280.2 - nothing of the app's own. A player's Send Logs

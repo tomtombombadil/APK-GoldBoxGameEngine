@@ -1,0 +1,1 @@
+Champions of Krynn: in the Flying Citadel, each tower level now has its own map, showing the cluebook's drawing of the level you are on, with its marker and Map Markers entry. Pools of Darkness: Manshoon's Tower now marks 17 to 20 on its map. The cluebook maps are prepared again once when the app next starts.
