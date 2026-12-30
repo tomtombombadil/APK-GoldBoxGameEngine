@@ -22,6 +22,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
       main.cpp's direct fopen / opendir) on it; the PDF viewer, Report, the folder check, shortcuts; the screens
       round Android's folder picker (Documents › New Folder › GoldBox › Use This Folder); players on All Files
       Access asked once. The scan slower (listing through Android). Sized 2026-11-29: ~600 - 700 lines, two releases.
+- [ ] **With the next release** (Tom, 2026-12-30: not a release on its own): take the "Swipe sideways for the other
+      games" hint out of the chooser's cards (`ChooserView.buildCards`) - unnecessary; the card gets its room.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
