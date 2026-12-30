@@ -877,6 +877,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   hidden** (the immersive mode). Built 0.68.1: **the chooser keeps its buttons clear of the navigation bar's room, shown
   or hidden** (`navRoom`). **A layout fix for one device is built from that device's numbers** (the Layout line), not a
   guess - ask Tom for Device Info's Layout line first.
+  **13:20 Tom: 0.68.1 still shows the black bar.** Built 0.68.2: **the navigation bar's background see-through**
+  (`clearNavBar` - the old full-screen theme made it black; the Thor paints the bar though it is reported hidden); the
+  Layout line gives the bar's colour.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

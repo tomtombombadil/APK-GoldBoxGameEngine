@@ -1,0 +1,1 @@
+On the AYN Thor the black strip across the bottom of the game chooser is gone: the screen's navigation bar no longer paints black over the app.

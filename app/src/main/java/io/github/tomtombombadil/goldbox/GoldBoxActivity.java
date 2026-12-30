@@ -56,6 +56,7 @@ public class GoldBoxActivity extends SDLActivity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         if (mBrokenLibraries || mLayout == null) return;
+        clearNavBar();
         shell = new Shell(this);
         now = new java.lang.ref.WeakReference<>(this);
         updateBack();
@@ -70,6 +71,22 @@ public class GoldBoxActivity extends SDLActivity {
                 (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
         if (dm != null) dm.registerDisplayListener(displays, new android.os.Handler(getMainLooper()));
         ui.post(this::syncSecond);
+    }
+
+    /**
+     * The navigation bar's background see-through (Android 5 and later): the AYN Thor paints its bar over the app though
+     * Android reports it hidden, and in the old full-screen theme that bar's colour is black - a black band across the
+     * chooser's foot (issue #2; 0.68.0 / 0.68.1 hadn't cleared it - Tom, 2026-12-30). Clear, the app's own colours show
+     * under the gesture line, as the home screen's wallpaper does; Android's contrast scrim off (10 and later).
+     */
+    private void clearNavBar() {
+        final android.view.Window w = getWindow();
+        if (w == null || Build.VERSION.SDK_INT < 21) return;
+        w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        w.addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        w.setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false);
+        if (Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(android.graphics.Color.TRANSPARENT);
     }
 
     // ---- Two screens (Tom, 2026-12-04: the AYN Thor, the RG DS, a Retroid with its add-on)
@@ -631,6 +648,8 @@ public class GoldBoxActivity extends SDLActivity {
              .append(" (hidden ones too: ").append(h.left).append('/').append(h.top).append('/').append(h.right).append('/')
              .append(h.bottom).append(')');
         }
+        if (Build.VERSION.SDK_INT >= 21 && getWindow() != null)
+            b.append(", nav colour ").append(String.format("%08X", getWindow().getNavigationBarColor()));
         final int[] ins = cutoutInsets();
         b.append(", kept clear ").append(ins[0]).append('/').append(ins[1]).append('/').append(ins[2]).append('/').append(ins[3]);
         return b.toString();

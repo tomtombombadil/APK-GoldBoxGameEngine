@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.68.2] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The Thor's black band still there in
+0.68.1** (Tom). The Thor paints its navigation bar over the app though Android reports it hidden, and the bar's
+background is the window's navigation-bar colour - black in the old full-screen theme the game's activity uses. It is
+now see-through (`GoldBoxActivity.clearNavBar`: `setNavigationBarColor(TRANSPARENT)`, the contrast scrim off), so
+the app's own colours show under the gesture line as the home screen's wallpaper does; 0.68.1's room for the bar
+keeps the chooser's buttons above that line. The Layout line gains the bar's colour.
+
 ## [0.68.1] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The AYN Thor's chooser: 0.68.0 had not
