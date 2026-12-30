@@ -25,6 +25,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.68.3 (Tom, 2026-12-30: 0.68.2's band still there, nav colour see-through): the chooser out of the immersive
+      mode - its bar shown, see-through, the chooser to the screen's edge; a game immersive as before.
 - [x] 0.68.2 (Tom, 2026-12-30: 0.68.1 still had the Thor's black band): the navigation bar's background see-through.
 - [x] 0.68.1 (Tom, 2026-12-30): the Thor's chooser clear of the black strip - 0.68.0's fix hadn't worked; its Layout line
       showed the bar painted while reported hidden (0/55/0/55). The chooser keeps clear of the bar's room, shown or not.

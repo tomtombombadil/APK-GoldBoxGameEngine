@@ -1,0 +1,1 @@
+On the AYN Thor the game chooser now reaches the bottom of the screen, as the home screen does, instead of stopping above a black strip. The chooser shows Android's navigation bar over its own colours; a game still uses the whole screen.

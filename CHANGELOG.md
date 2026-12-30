@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.68.3] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The Thor's black band, 0.68.2** (Tom:
+the chooser now fits above it, but the band is still there). 0.68.2's Layout line: window 1080 high, the bar's colour
+see-through (00000000) - the black is not the app's. The Thor paints it for an app in Android's full-screen
+(immersive) mode, where its hidden navigation bar would be; its home screen, not immersive, shows the wallpaper to the
+bezel. **The chooser now leaves the immersive mode**: its navigation bar shown, see-through, the chooser drawn under it
+to the screen's edge, the status bar still hidden (`GoldBoxActivity.chooserBars`, called as the chooser comes up and
+goes); SDL's own re-hiding held off while the chooser is up (`onSystemUiVisibilityChange`), the bar put back after
+another window had the focus. A game goes back to SDL's immersive mode as before. On other phones the chooser shows
+the navigation bar (gesture line or buttons) over its own colours.
+
 ## [0.68.2] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The Thor's black band still there in

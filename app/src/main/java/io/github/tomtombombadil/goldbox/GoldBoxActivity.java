@@ -89,6 +89,45 @@ public class GoldBoxActivity extends SDLActivity {
         if (Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(android.graphics.Color.TRANSPARENT);
     }
 
+    /**
+     * The chooser out of the full-screen (immersive) mode: its navigation bar shown, see-through, the chooser drawn under
+     * it to the screen's edge (the status bar stays hidden). The AYN Thor paints a black strip over an immersive app
+     * where its hidden bar would be - 0.68.2's Layout line: window 1080 high, nav colour 00000000, the strip still
+     * there - while its home screen, not immersive, shows the wallpaper to the bezel (issue #2, Tom 2026-12-30). A game
+     * goes back to SDL's immersive mode. SDL re-hides the bars 2 s after any change while its full-screen flag is on -
+     * not while the chooser is up (onSystemUiVisibilityChange below).
+     */
+    private boolean barsShown;
+
+    void chooserBars(boolean show) {
+        if (barsShown == show && !show) return;
+        barsShown = show;
+        final android.view.Window w = getWindow();
+        if (w == null || Build.VERSION.SDK_INT < 19) return;
+        final View d = w.getDecorView();
+        if (show) {
+            d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        } else {
+            d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        }
+    }
+
+    @Override
+    public void onSystemUiVisibilityChange(int visibility) {
+        if (barsShown) return;          // (the chooser's bar stays: SDL would hide it again)
+        super.onSystemUiVisibilityChange(visibility);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        // (back from another window - the update's installer, the email app - the chooser's bar as it was)
+        if (hasFocus && barsShown) ui.postDelayed(() -> { if (barsShown) chooserBars(true); }, 150);
+    }
+
     // ---- Two screens (Tom, 2026-12-04: the AYN Thor, the RG DS, a Retroid with its add-on)
 
     private SecondScreen presentation;

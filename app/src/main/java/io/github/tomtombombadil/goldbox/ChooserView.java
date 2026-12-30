@@ -97,6 +97,7 @@ final class ChooserView extends FrameLayout {
         if (mode.equals("off")) {
             up = false;
             setVisibility(GONE);
+            ((GoldBoxActivity) getContext()).chooserBars(false);
             return;
         }
         games.clear();
@@ -124,6 +125,7 @@ final class ChooserView extends FrameLayout {
         }
         up = true;
         setVisibility(VISIBLE);
+        ((GoldBoxActivity) getContext()).chooserBars(true);
         rebuild(false);
     }
 

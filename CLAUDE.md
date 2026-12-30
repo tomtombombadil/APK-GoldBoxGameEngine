@@ -880,6 +880,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **13:20 Tom: 0.68.1 still shows the black bar.** Built 0.68.2: **the navigation bar's background see-through**
   (`clearNavBar` - the old full-screen theme made it black; the Thor paints the bar though it is reported hidden); the
   Layout line gives the bar's colour.
+  **13:41 Tom: 0.68.2 - the chooser fits above the band now, the band still there; its Layout line: nav colour
+  00000000** - the black is the Thor's own, painted for an immersive app. Built 0.68.3: **the chooser leaves the
+  immersive mode** - the navigation bar shown, see-through, the chooser to the screen's edge (`chooserBars`; SDL's
+  re-hide held off while it is up); a game immersive as before.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.
