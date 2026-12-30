@@ -166,6 +166,11 @@ final class ChooserView extends FrameLayout {
         final LinearLayout page = new LinearLayout(getContext());
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(ins[0], ins[1], ins[2], ins[3]);
+        // (a sideways swipe anywhere but on a button steps through the games - the bar and the side panel too, not
+        // only the picture: Tom, 2026-12-30; the tiles have none)
+        swiper = null;
+        pageView = page;
+        page.setOnTouchListener((pv, pe) -> swiper != null && swiper.onTouch(pv, pe));
         addView(page, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         page.addView(appBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, px(60)));
         final FrameLayout body = new FrameLayout(getContext());
@@ -341,6 +346,7 @@ final class ChooserView extends FrameLayout {
             step = cw + px(14);
             final Carousel cs = new Carousel();
             body.setOnTouchListener(cs);
+            swiper = cs;
 
             dots = new LinearLayout(c);
             dots.setGravity(Gravity.CENTER);
@@ -375,6 +381,8 @@ final class ChooserView extends FrameLayout {
             card.setClickable(false);
             final Swipe sw = new Swipe();
             card.setOnTouchListener(sw);
+            body.setOnTouchListener(sw);         // (the side panel's words and dots: not buttons - the swipe's)
+            swiper = sw;
             final LinearLayout side = new LinearLayout(c);
             side.setOrientation(LinearLayout.VERTICAL);
             side.setPadding(px(24), px(4), px(24), px(16));
@@ -487,6 +495,8 @@ final class ChooserView extends FrameLayout {
     }
 
     private int step;       // (the carousel: one card's width and its gap)
+    private OnTouchListener swiper;     // (the layout's swipe: the carousel's or the sideways one's; null on the tiles)
+    private View pageView;              // (the whole page under the bar: its swipes the layout's, no hold there)
 
     /**
      * The carousel (Tom, 2026-11-24: "respond to swipe gestures and scroll through the games easily and
@@ -591,6 +601,7 @@ final class ChooserView extends FrameLayout {
 
     private void holdFor(View v) {
         held = false;
+        if (v == pageView) return;      // (a hold on the bar opens no game menu)
         holdView = v;
         ui.removeCallbacks(hold);
         ui.postDelayed(hold, android.view.ViewConfiguration.getLongPressTimeout());
@@ -628,7 +639,8 @@ final class ChooserView extends FrameLayout {
                     x0 = e.getRawX();
                     y0 = e.getRawY();
                     moved = false;
-                    holdFor(v);
+                    if (v == card) holdFor(v);   // (the game's menu: a hold on its picture)
+                    else held = false;
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     if (Math.hypot(e.getRawX() - x0, e.getRawY() - y0) > px(10)) holdCancel();

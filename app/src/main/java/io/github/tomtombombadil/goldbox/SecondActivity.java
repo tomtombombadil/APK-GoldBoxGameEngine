@@ -12,6 +12,7 @@ import android.widget.FrameLayout;
  */
 public final class SecondActivity extends Activity {
     static SecondActivity current;
+    static boolean exitAfter;              // (the app left: the process ends once this one is gone - GoldBoxActivity.onDestroy)
     private FrameLayout root;
 
     @Override
@@ -19,7 +20,9 @@ public final class SecondActivity extends Activity {
         super.onCreate(saved);
         final Shell s = GoldBoxActivity.shellNow();
         if (s == null) {
-            finish();
+            // (Android bringing it back with the app gone - its process ended under it: gone, its task too, so the
+            // screen goes back to what was there before)
+            finishAndRemoveTask();
             return;
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -38,5 +41,6 @@ public final class SecondActivity extends Activity {
             if (s != null) s.detachSecond(this);
         }
         super.onDestroy();
+        if (exitAfter) System.exit(0);
     }
 }

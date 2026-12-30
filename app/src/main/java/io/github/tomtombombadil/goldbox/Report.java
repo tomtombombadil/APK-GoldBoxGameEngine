@@ -169,6 +169,11 @@ final class Report {
         final DisplayMetrics m = c.getResources().getDisplayMetrics();
         o.add(new String[] {"Screen", m.widthPixels + " x " + m.heightPixels + " pixels, " + m.densityDpi
                 + " dpi, smallest width " + c.getResources().getConfiguration().smallestScreenWidthDp + " dp"});
+        if (c instanceof GoldBoxActivity) {
+            String lay = "";
+            try { lay = ((GoldBoxActivity) c).layoutInfo(); } catch (RuntimeException e) { /* (never stops the report) */ }
+            if (!lay.isEmpty()) o.add(new String[] {"Layout", lay});
+        }
         final ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
         if (am != null) {
             final ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();

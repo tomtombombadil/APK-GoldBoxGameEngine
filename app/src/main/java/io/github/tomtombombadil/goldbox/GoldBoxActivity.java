@@ -137,7 +137,9 @@ public class GoldBoxActivity extends SDLActivity {
             }
             presentation = null;
         }
-        if (SecondActivity.current != null) SecondActivity.current.finish();
+        // (its task gone with it: a plain finish left the Thor's bottom screen showing the app after Back left it - the
+        // process ended before Android had taken the activity down; Tom, 2026-12-30)
+        if (SecondActivity.current != null) SecondActivity.current.finishAndRemoveTask();
         if (shell != null) shell.detachSecond(null);
     }
 
@@ -585,7 +587,52 @@ public class GoldBoxActivity extends SDLActivity {
             bars[3] = Math.max(0, cy + content.getHeight() - (v.getHeight() - bars[3]));
         }
         for (int i = 0; i < 4; ++i) r[i] = Math.max(r[i], bars[i]);
+        // (and what Android leaves out of the window's visible part though it reports no bar there - the AYN Thor's top
+        // screen: a window 1920 x 1025 on a 1080 screen, the chooser's foot under a black strip with no inset given;
+        // issue #2, Tom 2026-12-30. Not while the keyboard is up - its room is the typing box's business, not a layout's)
+        if (Build.VERSION.SDK_INT >= 30 && content != null && content.getWidth() > 0 && !wi.isVisible(WindowInsets.Type.ime())) {
+            final android.graphics.Rect vis = new android.graphics.Rect();
+            v.getWindowVisibleDisplayFrame(vis);
+            final int[] cs = new int[2];
+            content.getLocationOnScreen(cs);
+            if (!vis.isEmpty()) {
+                r[0] = Math.max(r[0], vis.left - cs[0]);
+                r[1] = Math.max(r[1], vis.top - cs[1]);
+                r[2] = Math.max(r[2], cs[0] + content.getWidth() - vis.right);
+                r[3] = Math.max(r[3], cs[1] + content.getHeight() - vis.bottom);
+            }
+        }
         return r;
+    }
+
+    /** What the layout is told and why (Report a Problem's DEVICE.TXT / Device Info): the window, the screen, the bars. */
+    String layoutInfo() {
+        final StringBuilder b = new StringBuilder();
+        final View v = getWindow() != null ? getWindow().getDecorView() : null;
+        final View content = findViewById(android.R.id.content);
+        if (v == null || content == null) return "";
+        final android.util.DisplayMetrics real = new android.util.DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getRealMetrics(real);
+        b.append("screen ").append(real.widthPixels).append(" x ").append(real.heightPixels);
+        b.append(", window ").append(v.getWidth()).append(" x ").append(v.getHeight());
+        final int[] cs = new int[2];
+        content.getLocationOnScreen(cs);
+        b.append(", app ").append(content.getWidth()).append(" x ").append(content.getHeight())
+         .append(" at ").append(cs[0]).append(',').append(cs[1]);
+        final android.graphics.Rect vis = new android.graphics.Rect();
+        v.getWindowVisibleDisplayFrame(vis);
+        b.append(", visible ").append(vis.left).append(',').append(vis.top).append(" - ").append(vis.right).append(',').append(vis.bottom);
+        final WindowInsets wi = Build.VERSION.SDK_INT >= 23 ? v.getRootWindowInsets() : null;
+        if (wi != null && Build.VERSION.SDK_INT >= 30) {
+            final android.graphics.Insets s = wi.getInsets(WindowInsets.Type.systemBars());
+            final android.graphics.Insets h = wi.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars());
+            b.append(", bars ").append(s.left).append('/').append(s.top).append('/').append(s.right).append('/').append(s.bottom)
+             .append(" (hidden ones too: ").append(h.left).append('/').append(h.top).append('/').append(h.right).append('/')
+             .append(h.bottom).append(')');
+        }
+        final int[] ins = cutoutInsets();
+        b.append(", kept clear ").append(ins[0]).append('/').append(ins[1]).append('/').append(ins[2]).append('/').append(ins[3]);
+        return b.toString();
     }
 
     /**
@@ -621,11 +668,19 @@ public class GoldBoxActivity extends SDLActivity {
         if (dm != null) dm.unregisterDisplayListener(displays);
         ui.removeCallbacksAndMessages(null);
         moving = -1;
+        final boolean second = SecondActivity.current != null;
         closeSecond();
         super.onDestroy();
         // The front end keeps its state in statics, as a program does: a fresh
         // process for the next start, not this one's leftovers (the folder
-        // screen runs in a process of its own, so it stays)
-        if (isFinishing()) System.exit(0);
+        // screen runs in a process of its own, so it stays). With the second screen an activity of its own, the
+        // process ends once Android has taken that one down (SecondActivity.onDestroy), or after a second at most
+        if (isFinishing()) {
+            if (!second) System.exit(0);
+            else {
+                SecondActivity.exitAfter = true;
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> System.exit(0), 1000);
+            }
+        }
     }
 }

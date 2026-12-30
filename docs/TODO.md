@@ -25,6 +25,9 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.68.0 (Tom, 2026-12-30): the Thor's chooser clear of the bottom strip (issue #2), the second screen cleared on
+      leaving, the chooser's swipe anywhere but on a button. Its Java compiled here (CI builds the APK); not run on a Thor or the
+      emulator - Tom's Thor is the test (its Report a Problem's Layout line says what the layout was told).
 - [x] 2026-12-21: the list pruned (Tom: "Prune the stale entries") - the device checks of 0.1.0 - 0.56.0's features he
       has used since (the battle map and the Map Markers on the Thor's two screens 2026-12-11, Developer Mode
       2026-11-30, the first-start screens and updates 2026-11-29, Report a Problem 2026-11-28), the Map / Party name

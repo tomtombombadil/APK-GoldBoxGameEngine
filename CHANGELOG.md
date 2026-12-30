@@ -3,6 +3,22 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.68.0] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). The app's own (Tom, 2026-12-30):
+
+- **The AYN Thor's top screen: the chooser's foot no longer under a black strip** (issue #2). Android gives the app a
+  window 1920 x 1025 there but reports no bar over the 55 pixels it leaves out, so the chooser was laid out to the
+  screen's foot. `GoldBoxActivity.cutoutInsets` now also keeps clear of what lies outside the window's visible part
+  (Android 11 and later; never while the keyboard is up). Device Info / DEVICE.TXT gain a Layout line - the screen,
+  the window, the app's view, the visible part, the bars (hidden ones too) and what is kept clear - for the next
+  report from such a device.
+- **Leaving the app clears the second screen** (the Thor's bottom screen kept showing the app after Back left it at
+  the chooser): the second screen's activity is taken down with its task (`finishAndRemoveTask`), and the process
+  ends once Android has removed it (at most a second later), not before.
+- **The chooser's swipe works anywhere but on a button** (cards and the sideways layout - not only on the picture):
+  the side panel's words and dots, the bar; a hold still opens the game's menu only on its picture.
+
 ## [0.67.0] - 2026-12-22
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 - nothing of the app's own. The rest of the cluebook

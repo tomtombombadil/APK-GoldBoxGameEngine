@@ -1,0 +1,1 @@
+On the AYN Thor the game chooser is no longer partly hidden under a black strip at the bottom of the top screen. Leaving the app now clears its picture from a second screen too. In the game chooser you can swipe to the next or previous game anywhere on the screen except on a button, not only on the game's picture.
