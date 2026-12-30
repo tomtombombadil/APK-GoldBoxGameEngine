@@ -587,21 +587,22 @@ public class GoldBoxActivity extends SDLActivity {
             bars[3] = Math.max(0, cy + content.getHeight() - (v.getHeight() - bars[3]));
         }
         for (int i = 0; i < 4; ++i) r[i] = Math.max(r[i], bars[i]);
-        // (and what Android leaves out of the window's visible part though it reports no bar there - the AYN Thor's top
-        // screen: a window 1920 x 1025 on a 1080 screen, the chooser's foot under a black strip with no inset given;
-        // issue #2, Tom 2026-12-30. Not while the keyboard is up - its room is the typing box's business, not a layout's)
-        if (Build.VERSION.SDK_INT >= 30 && content != null && content.getWidth() > 0 && !wi.isVisible(WindowInsets.Type.ime())) {
-            final android.graphics.Rect vis = new android.graphics.Rect();
-            v.getWindowVisibleDisplayFrame(vis);
-            final int[] cs = new int[2];
-            content.getLocationOnScreen(cs);
-            if (!vis.isEmpty()) {
-                r[0] = Math.max(r[0], vis.left - cs[0]);
-                r[1] = Math.max(r[1], vis.top - cs[1]);
-                r[2] = Math.max(r[2], cs[0] + content.getWidth() - vis.right);
-                r[3] = Math.max(r[3], cs[1] + content.getHeight() - vis.bottom);
-            }
-        }
+        return r;
+    }
+
+    /**
+     * The navigation bar's room even while it is hidden (Android 11 and later; 0s before): the AYN Thor's top screen
+     * paints its bar black over the app though Android reports it hidden (issue #2, Tom 2026-12-30: window 1080 high,
+     * bars 0, hidden ones 0/55/0/55). The app's own pages - the chooser - keep their buttons above it.
+     */
+    int[] navRoom() {
+        final int[] r = new int[4];
+        if (Build.VERSION.SDK_INT < 30) return r;
+        final View v = getWindow() != null ? getWindow().getDecorView() : null;
+        final WindowInsets wi = v != null ? v.getRootWindowInsets() : null;
+        if (wi == null) return r;
+        final android.graphics.Insets n = wi.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars());
+        r[0] = n.left; r[1] = n.top; r[2] = n.right; r[3] = n.bottom;
         return r;
     }
 

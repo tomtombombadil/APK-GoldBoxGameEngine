@@ -868,10 +868,15 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   **"Go ahead. Continue."** (13:33): the rest of the list - built 0.67.0 (PM 0.80.0, engine 0.284.0): the Cave of the Beholder,
   Descent, Sorcerer's Island Level 1, keys for Hulderfolk Wood / the Abyss / Gateway's Final Combat; nothing of the app's own.
   **2026-12-30 (Tom)**: issue #4 (PoolRad's magic-users and Intelligence) closed - no bonus spells for Intelligence, in
-  the books and in the original (checked in DOSBox: Intelligence 9 and 18 trained alike). Built 0.68.0: **the Thor's top
-  screen kept clear of what Android leaves out of the window** (`cutoutInsets` - the visible frame; issue #2; DEVICE.TXT's
-  Layout line), **leaving the app takes the second screen's activity and task down** (the Thor's bottom screen had
+  the books and in the original (checked in DOSBox: Intelligence 9 and 18 trained alike). Built 0.68.0: DEVICE.TXT's /
+  Device Info's **Layout line** (screen, window, app, visible part, bars shown and hidden, kept clear; its visible-frame
+  check for the Thor's strip did nothing - taken out in 0.68.1), **leaving the app takes the second screen's activity and task down** (the Thor's bottom screen had
   kept the app's picture), **the chooser's swipe anywhere but on a button** (not only the picture).
+  **13:01 - 13:05, Tom's photos: 0.68.0 had not fixed the Thor's chooser; its Layout line**: window and app 1080 high,
+  bars 0, hidden ones 0/55/0/55 - **the Thor paints a black navigation bar over the app while Android reports it
+  hidden** (the immersive mode). Built 0.68.1: **the chooser keeps its buttons clear of the navigation bar's room, shown
+  or hidden** (`navRoom`). **A layout fix for one device is built from that device's numbers** (the Layout line), not a
+  guess - ask Tom for Device Info's Layout line first.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

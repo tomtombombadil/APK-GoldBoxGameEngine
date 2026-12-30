@@ -3,6 +3,17 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.68.1] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The AYN Thor's chooser: 0.68.0 had not
+fixed it** (Tom's photo of the top screen, a black band still over the chooser's foot). 0.68.0's Layout line told why:
+window and app 1920 x 1080, the visible part the whole screen, bars 0/0/0/0 - but hidden ones 0/55/0/55. Android
+reports the navigation bar hidden (the game's immersive mode) while the Thor paints a black bar 55 pixels high over the
+app's foot. The chooser now keeps its buttons clear of the navigation bar's room whether it is shown or hidden
+(`GoldBoxActivity.navRoom` - `getInsetsIgnoringVisibility(navigationBars())`, Android 11 and later); the strip under
+them is the chooser's navy. 0.68.0's visible-frame check (it never saw the strip) taken out. On other phones the
+chooser's foot keeps the gesture area's height clear too.
+
 ## [0.68.0] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). The app's own (Tom, 2026-12-30):

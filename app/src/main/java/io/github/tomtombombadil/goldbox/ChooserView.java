@@ -152,6 +152,9 @@ final class ChooserView extends FrameLayout {
         final boolean land = W >= H;
         final boolean tiles = tiles();
         final int[] ins = ((GoldBoxActivity) getContext()).cutoutInsets();
+        // (clear of the navigation bar's room too, shown or hidden: the Thor paints it black over a hidden bar)
+        final int[] nav = ((GoldBoxActivity) getContext()).navRoom();
+        for (int i = 0; i < 4; ++i) ins[i] = Math.max(ins[i], nav[i]);
         final StringBuilder key = new StringBuilder(mode).append(tiles).append(W).append('x').append(H).append(folder)
                 .append(java.util.Arrays.toString(ins));
         for (Game g : games) key.append('|').append(g.name).append(g.art).append(g.playable).append(g.cont);

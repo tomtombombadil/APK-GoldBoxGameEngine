@@ -1,0 +1,1 @@
+On the AYN Thor the game chooser's buttons are no longer cut off by the black strip at the bottom of the top screen (0.68.0 hadn't fixed it).

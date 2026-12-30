@@ -25,6 +25,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.68.1 (Tom, 2026-12-30): the Thor's chooser clear of the black strip - 0.68.0's fix hadn't worked; its Layout line
+      showed the bar painted while reported hidden (0/55/0/55). The chooser keeps clear of the bar's room, shown or not.
 - [x] 0.68.0 (Tom, 2026-12-30): the Thor's chooser clear of the bottom strip (issue #2), the second screen cleared on
       leaving, the chooser's swipe anywhere but on a button. Its Java compiled here (CI builds the APK); not run on a Thor or the
       emulator - Tom's Thor is the test (its Report a Problem's Layout line says what the layout was told).
