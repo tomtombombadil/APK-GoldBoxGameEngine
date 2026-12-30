@@ -326,14 +326,36 @@ final class ChooserView extends FrameLayout {
         final Context c = getContext();
         body.post(() -> {
             final int bw = body.getWidth(), bh = body.getHeight();
-            final int foot = px(150);
-            int cw = Math.round(bw * 0.74f), chh = bh - foot - px(16);
+            // The foot (the buttons and the hint) first, measured with both buttons shown: the card takes what is left.
+            // (A fixed 150dp foot ran past the screen's bottom on a tablet upright - the S2 - when the card was held by
+            // the height, not the width: the hint's tops of letters showed as a line of stray pixels at the edge -
+            // Tom, 2026-12-30.)
+            final LinearLayout acts = new LinearLayout(c);
+            acts.setOrientation(LinearLayout.VERTICAL);
+            acts.setGravity(Gravity.CENTER_HORIZONTAL);
+            playButton = Screens.button(c, "Play", true, v -> primary(sel));
+            acts.addView(playButton, new LinearLayout.LayoutParams(Math.min(bw - px(48), px(340)), px(56)));
+            startButton = Screens.button(c, "Play", false, v -> play(sel));
+            final LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(Math.min(bw - px(48), px(340)), px(48));
+            sp.topMargin = px(10);
+            acts.addView(startButton, sp);
+            final TextView hint = Screens.text(c, 12, MUTED, false);
+            hint.setText("Swipe sideways for the other games");
+            hint.setPadding(0, px(10), 0, 0);
+            hint.setGravity(Gravity.CENTER);
+            acts.addView(hint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            acts.measure(MeasureSpec.makeMeasureSpec(bw, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            final int actsH = acts.getMeasuredHeight();
+            final int y0 = px(8);
+            // (under the card: 14dp to the dots, 26dp to the buttons; 12dp kept clear under the foot)
+            int cw = Math.round(bw * 0.74f);
+            final int cardRoom = bh - y0 - px(40) - actsH - px(12);
             // (the card: the art upright, 4:5 - the Steam pictures are wide, so a 4:5 window keeps the heart of
             // them - and its name under it)
-            final int artH = Math.min(chh - px(76), cw * 5 / 4);
+            final int artH = Math.max(px(60), Math.min(cardRoom - px(76), cw * 5 / 4));
             cw = Math.min(cw, artH * 4 / 5);
             final int cardH = artH + px(76);
-            final int x0 = (bw - cw) / 2, y0 = px(8);
+            final int x0 = (bw - cw) / 2;
             // (the neighbours whole cards, dimmed: in a swipe one glides into the middle as itself)
             cardPrev = new Card(c, null, -1, Card.CARD);
             cardNext = new Card(c, null, -1, Card.CARD);
@@ -356,20 +378,6 @@ final class ChooserView extends FrameLayout {
             dots = new LinearLayout(c);
             dots.setGravity(Gravity.CENTER);
             body.addView(dots, frame(0, y0 + cardH + px(14), bw, px(10)));
-            final LinearLayout acts = new LinearLayout(c);
-            acts.setOrientation(LinearLayout.VERTICAL);
-            acts.setGravity(Gravity.CENTER_HORIZONTAL);
-            playButton = Screens.button(c, "Play", true, v -> primary(sel));
-            acts.addView(playButton, new LinearLayout.LayoutParams(Math.min(bw - px(48), px(340)), px(56)));
-            startButton = Screens.button(c, "Play", false, v -> play(sel));
-            final LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(Math.min(bw - px(48), px(340)), px(48));
-            sp.topMargin = px(10);
-            acts.addView(startButton, sp);
-            final TextView hint = Screens.text(c, 12, MUTED, false);
-            hint.setText("Swipe sideways for the other games");
-            hint.setPadding(0, px(10), 0, 0);
-            hint.setGravity(Gravity.CENTER);
-            acts.addView(hint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             body.addView(acts, frame(0, y0 + cardH + px(40), bw, ViewGroup.LayoutParams.WRAP_CONTENT));
             showSel();
         });

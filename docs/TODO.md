@@ -25,6 +25,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.68.4 (Tom, 2026-12-30, S2 upright): the carousel's foot measured, the card sized to the rest - no stray
+      pixels at the screen's bottom.
 - [x] 0.68.3 (Tom, 2026-12-30: 0.68.2's band still there, nav colour see-through): the chooser out of the immersive
       mode - its bar shown, see-through, the chooser to the screen's edge; a game immersive as before.
 - [x] 0.68.2 (Tom, 2026-12-30: 0.68.1 still had the Thor's black band): the navigation bar's background see-through.

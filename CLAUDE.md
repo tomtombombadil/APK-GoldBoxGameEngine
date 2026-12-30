@@ -884,6 +884,10 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   00000000** - the black is the Thor's own, painted for an immersive app. Built 0.68.3: **the chooser leaves the
   immersive mode** - the navigation bar shown, see-through, the chooser to the screen's edge (`chooserBars`; SDL's
   re-hide held off while it is up); a game immersive as before.
+  **14:28 Tom: the Thor fixed. His S2 upright, cards: a line of stray white pixels at the foot** (in 0.63.2 too) - the
+  foot under the card a fixed 150dp, the card held by the height on a tablet upright: the hint ran past the bottom,
+  its letters' tops showing. Built 0.68.4: the foot measured first, the card sized to what is left. **A view's room
+  is measured from what it holds, never a fixed allowance** (as the strip's rule, 2026-12-07).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

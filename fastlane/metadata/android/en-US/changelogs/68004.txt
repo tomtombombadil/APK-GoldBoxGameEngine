@@ -1,0 +1,1 @@
+On a tablet held upright, the game chooser's card view no longer leaves a line of stray pixels at the bottom of the screen: the card is sized so the buttons and the swipe hint below it always fit.

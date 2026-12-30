@@ -3,6 +3,15 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.68.4] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **A line of stray pixels at the foot
+of the chooser's carousel on a tablet held upright** (Tom's Galaxy Tab S2, there since 0.63.2 at least): the
+carousel's foot (Play, Continue from Last Save, the swipe hint) was allowed a fixed 150dp, about 140dp of it buttons
+- and on a tablet upright the card is held by the screen's height, so it took the rest: the foot ran past the bottom
+and the hint's tops of letters showed at the edge. `ChooserView.buildCards` now measures the foot (both buttons
+shown) before sizing the card, and keeps 12dp clear under it. Phones (the card held by the width) unchanged.
+
 ## [0.68.3] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **The Thor's black band, 0.68.2** (Tom:
