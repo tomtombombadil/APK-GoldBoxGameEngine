@@ -25,6 +25,8 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.70.0 (PM 0.81.4, engine 0.286.1; Tom, 2026-12-30): Darkness's Continue from the chooser; the pad's diagonals on
+      the Krynn / Darkness overland maps.
 - [x] 0.69.0 (PM 0.81.3, engine 0.285.1): the PortMaster repo's fixes; the carousel's swipe hint out (Tom, 2026-12-30).
 - [x] 0.68.4 (Tom, 2026-12-30, S2 upright): the carousel's foot measured, the card sized to the rest - no stray
       pixels at the screen's bottom.

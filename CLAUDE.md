@@ -890,6 +890,9 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   is measured from what it holds, never a fixed allowance** (as the strip's rule, 2026-12-07).
   **15:07 Tom: the carousel's swipe hint unnecessary - out with the next release.** **20:01: "Incorporate the latest
   fixes from the PortMaster repo"** - built 0.69.0 (PM 0.81.3, engine 0.285.1), the hint gone.
+  **21:24 Tom: the pad's overland diagonals - yes; Darkness's Continue from the chooser gave an error and started the
+  game as usual** - its intro movie before the titles (engine 0.286.1 ends it). Built 0.70.0 (PM 0.81.4): the front
+  end's `State::Overland` (4), the pad's corners sent as L1 / R1 / L2 / R2 there (`Shell.OVER_CORNER`).
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

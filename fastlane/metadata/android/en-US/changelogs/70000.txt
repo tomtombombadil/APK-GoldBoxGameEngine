@@ -1,0 +1,1 @@
+Continue from Last Save now works in Pools of Darkness - it used to show an error and start the game from the beginning. On the overland maps of Pools of Darkness and the Krynn games, the on-screen pad's corners now move the party diagonally.

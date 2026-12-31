@@ -3,6 +3,18 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.70.0] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.81.4 (was 0.81.3) and the CYD engine 0.286.1 (was 0.285.1).
+
+- **Continue from Last Save works in Pools of Darkness** (Tom: an error, then the game started as usual): Darkness's intro
+  movie comes before its titles and the engine's `continue_game` ended only the titles - engine 0.286.1 ends the movie
+  first. Checked on the PortMaster PC build with the GOG and Steam editions: the newest save loads, its script runs.
+- **The pad's diagonals on the overland maps** of Pools of Darkness and the Krynn games: the front end tells the app the
+  party walks one (`State::Overland`, 4 - PM 0.81.4), the pad shows its corners there and sends them as the overland's
+  L1 / R1 / L2 / R2 (north-west, north-east, south-west, south-east) - a controller's way since PM 0.81.2
+  (`Shell.OVER_CORNER`). A corner steps once a press (the buttons don't repeat when held; the arrows do).
+
 ## [0.69.0] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.81.3 (was 0.80.0) and the CYD engine 0.285.1 (was 0.284.0).

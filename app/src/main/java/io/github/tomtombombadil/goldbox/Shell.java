@@ -26,7 +26,7 @@ import java.util.Collections;
  * and the Enhanced Map/Party Display's pictures in the rectangles this gives it (GoldBoxActivity.
  * nativeLayout; the front end's src/shell.*); everything else here is the app's.
  *
- * - The pad: 8 ways (the corners only in a fight), OK in its centre, Back, a pin.
+ * - The pad: 8 ways (the corners only in a fight and on a Krynn / Darkness overland), OK in its centre, Back, a pin.
  * - The Enhanced Map/Party Display: the front end's pictures in the room given; a tap flips the map
  *   and the party when only one fits; a pin.
  * - Handles on the edges: left - the menu, right - the Enhanced Map/Party Display, bottom - the pad.
@@ -43,9 +43,9 @@ import java.util.Collections;
 final class Shell {
 
     // The front end's buttons (main.cpp's Btn order)
-    static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, A = 4, B = 5, START = 12;
+    static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, A = 4, B = 5, L1 = 8, R1 = 9, L2 = 10, R2 = 11, START = 12;
     // What the front end has on screen (shell.h State)
-    static final int PAGES = 0, TITLES = 1, PLAY = 2, FIGHT = 3;
+    static final int PAGES = 0, TITLES = 1, PLAY = 2, FIGHT = 3, OVERLAND = 4;    // (OVERLAND: a Krynn / Darkness overland walked by the pad)
 
     static final int NAVY = 0xFF0B1024, SURFACE = 0xFF141B36, KEY = 0xFF26305A, EDGE = 0xFF3A4A86,
             GOLD = 0xFFE8B840, CREAM = 0xFFF0E6C8, MUTED = 0xFF9AA3C2;
@@ -391,7 +391,7 @@ final class Shell {
         comp.invalidate();
     }
 
-    private boolean playing() { return state == PLAY || state == FIGHT; }
+    private boolean playing() { return state == PLAY || state == FIGHT || state == OVERLAND; }
 
     private static void place(View v, int x, int y, int w, int h) {
         final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) v.getLayoutParams();
@@ -2070,7 +2070,7 @@ final class Shell {
     }
 
     /**
-     * The pad: 8 ways (corners in a fight), OK in the middle; beside the keys a column of small buttons - the
+     * The pad: 8 ways (corners in a fight and on those overlands), OK in the middle; beside the keys a column of small buttons - the
      * pin, Back, put away (and the swap arrow when no Enhanced Map/Party Display is out). No drag bar (Tom, 2026-11-24): the keys
      * larger; a swipe still puts it away.
      */
@@ -2086,6 +2086,7 @@ final class Shell {
 
         // The grid's keys: up-left, up, up-right, left, OK, right, down-left, down, down-right
         private final int[][] keyButtons = {{UP, LEFT}, {UP}, {UP, RIGHT}, {LEFT}, {A}, {RIGHT}, {DOWN, LEFT}, {DOWN}, {DOWN, RIGHT}};
+        private final int[] OVER_CORNER = {L1, -1, R1, -1, -1, -1, L2, -1, R2};
         private final int[] keyAngle = {-45, 0, 45, -90, 0, 90, -135, 180, 135};
 
         PadView(Context c) {
@@ -2112,7 +2113,7 @@ final class Shell {
             return keysLeft ? gx() + gw + m() + sideW() / 2 : gx() - m() - sideW() / 2;
         }
 
-        private boolean diagonals() { return state == FIGHT; }
+        private boolean diagonals() { return state == FIGHT || state == OVERLAND; }
 
         private RectF keyRect(int i) {
             final float x = gx() + (i % 3) * (btn + gap()), y = gy() + (i / 3) * (btn + gap());
@@ -2220,7 +2221,10 @@ final class Shell {
             if (k == 9) {
                 GoldBoxActivity.nativeButton(B, down);
             } else {
-                for (int b : keyButtons[k]) GoldBoxActivity.nativeButton(b, down);
+                // (a Krynn / Darkness overland: the corners are its diagonals, L1 / R1 north-west / north-east, L2 / R2
+                // south-west / south-east - two directions together turn and step there; Tom, 2026-12-30)
+                final int[] b0 = state == OVERLAND && OVER_CORNER[k] >= 0 ? new int[] {OVER_CORNER[k]} : keyButtons[k];
+                for (int b : b0) GoldBoxActivity.nativeButton(b, down);
             }
             if (down) performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         }
