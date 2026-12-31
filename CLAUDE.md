@@ -888,6 +888,8 @@ https://claude.ai/artifact/RRdN3okeHz21B9hQMBorqB. Tom accepted every suggestion
   foot under the card a fixed 150dp, the card held by the height on a tablet upright: the hint ran past the bottom,
   its letters' tops showing. Built 0.68.4: the foot measured first, the card sized to what is left. **A view's room
   is measured from what it holds, never a fixed allowance** (as the strip's rule, 2026-12-07).
+  **15:07 Tom: the carousel's swipe hint unnecessary - out with the next release.** **20:01: "Incorporate the latest
+  fixes from the PortMaster repo"** - built 0.69.0 (PM 0.81.3, engine 0.285.1), the hint gone.
 - Also accepted: edge-to-edge and immersive, predictive Back, haptics on the pad, Continue (the last save)
   first, a home-screen shortcut per game, layouts by window size (foldables, split screen), a splash screen
   and adaptive icon, Android backup of saves, a controller hides the pad.

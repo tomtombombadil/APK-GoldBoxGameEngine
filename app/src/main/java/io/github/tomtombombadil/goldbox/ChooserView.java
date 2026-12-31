@@ -326,7 +326,7 @@ final class ChooserView extends FrameLayout {
         final Context c = getContext();
         body.post(() -> {
             final int bw = body.getWidth(), bh = body.getHeight();
-            // The foot (the buttons and the hint) first, measured with both buttons shown: the card takes what is left.
+            // The foot (the buttons) first, measured with both buttons shown: the card takes what is left.
             // (A fixed 150dp foot ran past the screen's bottom on a tablet upright - the S2 - when the card was held by
             // the height, not the width: the hint's tops of letters showed as a line of stray pixels at the edge -
             // Tom, 2026-12-30.)
@@ -339,11 +339,7 @@ final class ChooserView extends FrameLayout {
             final LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(Math.min(bw - px(48), px(340)), px(48));
             sp.topMargin = px(10);
             acts.addView(startButton, sp);
-            final TextView hint = Screens.text(c, 12, MUTED, false);
-            hint.setText("Swipe sideways for the other games");
-            hint.setPadding(0, px(10), 0, 0);
-            hint.setGravity(Gravity.CENTER);
-            acts.addView(hint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            // (no "Swipe sideways" hint under them: Tom, 2026-12-30 - unnecessary)
             acts.measure(MeasureSpec.makeMeasureSpec(bw, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
             final int actsH = acts.getMeasuredHeight();
             final int y0 = px(8);

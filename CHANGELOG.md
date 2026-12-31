@@ -3,6 +3,24 @@
 Every version of Gold Box Game Engine for Android. A release's notes are its
 part of this file.
 
+## [0.69.0] - 2026-12-30
+
+Built on PM-GoldBoxGameEngine 0.81.3 (was 0.80.0) and the CYD engine 0.285.1 (was 0.284.0).
+
+- From the engine / front end (PM 0.81.0 - 0.81.3, engine 0.285.0 - 0.285.1; the PortMaster repo's issues #1 - #9): the
+  Krynn hoopak kept when shot and striking a foe next to its holder; View names a mage's robe (Fighter/White Mage)
+  and the Dark Queen's clerics' gods; Champions' and Death Knights' loot screens show the treasure; Game Fix Free
+  Attacks (a free attack on a foe moving away no longer uses up a fighter's own attacks) and Game Fix Traned's Shield
+  (Manshoon's Gelt); Darkness's and Treasures' moving pictures move after a load; Darkness's overland camp its own
+  screen; Thorne, the red dragon and Freezfire take their six squares; **Darkness's overland walked the way pressed**
+  (it turned the party before), Move kept on until B on Darkness's and the Krynn overlands; L2 / R2 the southern
+  diagonals there (a controller's); the Healer / Merchant cheats framed on an overland. The handhelds' X-closes-the-
+  display change (0.81.1) is theirs alone - the app's display is its own (`shell::on()`).
+- **The chooser's cards: no "Swipe sideways for the other games" hint** (Tom, 2026-12-30: unnecessary) - the card
+  gets its room (`ChooserView.buildCards`).
+- Nothing else of the app's own: no new screen, menu line or file of the front end's needs a view here; the build's
+  source list unchanged.
+
 ## [0.68.4] - 2026-12-30
 
 Built on PM-GoldBoxGameEngine 0.80.0 and the CYD engine 0.284.0 (unchanged). **A line of stray pixels at the foot

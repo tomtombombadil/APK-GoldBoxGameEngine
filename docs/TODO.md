@@ -22,11 +22,10 @@ Tick off with the version that did it. Never ask Tom the same thing twice.
       main.cpp's direct fopen / opendir) on it; the PDF viewer, Report, the folder check, shortcuts; the screens
       round Android's folder picker (Documents › New Folder › GoldBox › Use This Folder); players on All Files
       Access asked once. The scan slower (listing through Android). Sized 2026-11-29: ~600 - 700 lines, two releases.
-- [ ] **With the next release** (Tom, 2026-12-30: not a release on its own): take the "Swipe sideways for the other
-      games" hint out of the chooser's cards (`ChooserView.buildCards`) - unnecessary; the card gets its room.
 - [ ] **The cluebook maps' open work** is the engine's (its docs/TODO.md "The cluebook maps"); the app moves its pin.
 
 ## Done
+- [x] 0.69.0 (PM 0.81.3, engine 0.285.1): the PortMaster repo's fixes; the carousel's swipe hint out (Tom, 2026-12-30).
 - [x] 0.68.4 (Tom, 2026-12-30, S2 upright): the carousel's foot measured, the card sized to the rest - no stray
       pixels at the screen's bottom.
 - [x] 0.68.3 (Tom, 2026-12-30: 0.68.2's band still there, nav colour see-through): the chooser out of the immersive
